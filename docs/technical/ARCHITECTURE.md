@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **Proposition — aucune décision n'est définitive avant validation (voir §10)**
+> Statut : **En cours de validation** — D-01 (stack front) est **approuvée** depuis le 2026-12-17 ; les décisions D-02 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-17
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)

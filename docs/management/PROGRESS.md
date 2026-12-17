@@ -1,17 +1,32 @@
 # Suivi d'avancement — EasyPay
 
-> Mettre à jour à chaque PR fusionnée ou décision prise. Entrées les plus récentes en haut.
+> Mettre à jour à chaque tâche intégrée à `main` ou décision prise. Entrées les plus récentes en haut.
 
 ## État actuel
 
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | ⬜ **Prochaine étape** : trancher les décisions D-01 à D-15 |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée et intégrée à `main` (commit `b60788a`) ; D-02 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-17 — Phase 2 : approbation de la décision D-01
+
+**Décision**
+- **D-01 (stack front) approuvée** par le Product Owner et le chef de projet : React, TypeScript en mode strict, Vite (SPA). Les principes associés sont les composants réutilisables et la séparation entre interface, logique métier et stockage. Détail : [ARCHITECTURE.md §10.1](../technical/ARCHITECTURE.md#101-d-01--stack-front--approuvée).
+
+**Chronologie Git**
+1. PR #2 (clôture de la phase 1) fusionnée dans `main` par le Product Owner (commit de fusion `d865dc8`).
+2. Commit `b60788a` (`docs(architecture): approbation de la décision D-01 (stack front)`) créé sur la branche `docs/decision-d01-stack`. La PR prévue pour ce commit n'a pas été créée.
+3. Changement de workflow décidé par le Product Owner : abandon des PR pour le travail courant, commits directs sur `main` (un commit par tâche, Conventional Commits, sans réécriture de l'historique).
+4. `b60788a` intégré à `main` en avance rapide (« fast-forward »), sans commit de fusion, après vérification du contenu.
+5. Commit de mise à jour de ce journal, de TASKS et de l'en-tête d'ARCHITECTURE directement sur `main`.
+
+**Prochaine étape**
+- Poursuivre la phase 2 : trancher D-02 à D-15. Aucun développement avant leur validation.
 
 ### 2026-12-17 — Phase 1 : audit et initialisation documentaire
 
