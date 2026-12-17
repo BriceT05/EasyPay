@@ -6,7 +6,7 @@
 
 | Phase | Statut |
 |---|---|
-| 1 — Cadrage | 🟦 Documents rédigés et poussés sur la branche `docs/phase-1-cadrage` ; structure validée comme base de travail par le PM ; **PR pas encore créée** |
+| 1 — Cadrage | 🟦 Documents rédigés et poussés sur la branche `docs/phase-1-cadrage` ; structure validée comme base de travail par le PM ; **[PR #1](https://github.com/BriceT05/EasyPay/pull/1) créée et ouverte, en attente de revue** |
 | 2 — Revue et décisions | ⬜ À démarrer |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
@@ -31,9 +31,11 @@
 4. Création locale de la branche `docs/phase-1-cadrage` depuis `e68f1b3`, puis commit `7ae9adc` : les 11 documents de référence. *Le message de ce commit indique « 10 documents et le modèle de PR » : le modèle de PR fait partie des 11 documents. Le décompte correct est celui de ce fichier.*
 5. Envoi des deux branches vers GitHub en une seule opération (`git push`). `main` ne contient que `.gitignore` ; tous les documents restent sur la branche de cadrage en attente de revue.
 6. Commit de corrections sur `docs/phase-1-cadrage` après la revue du PM (ce journal, TASKS, REQUIREMENTS §3.1).
+7. Création de la PR #1 (`docs/phase-1-cadrage` → `main`) par le Product Owner à partir du formulaire prérempli, le 2026-12-17.
+8. Commit de mise à jour de ce journal et de TASKS (statut de la PR #1) après la revue du PM.
 
 **Pull request**
-- Un formulaire de création de PR (`docs/phase-1-cadrage` → `main`) a été **prérempli** dans l'application. **La PR n'existe pas encore** : elle sera créée uniquement quand le Product Owner soumettra le formulaire.
+- [PR #1](https://github.com/BriceT05/EasyPay/pull/1) : **créée et ouverte**, en attente de revue et de validation. Elle n'est pas fusionnée.
 
 **Non réalisé (volontairement)**
 - Aucun code, aucune dépendance installée, aucun backend, aucun paiement.
