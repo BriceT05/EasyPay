@@ -1,0 +1,75 @@
+# Règles UI/UX — EasyPay
+
+> Statut : **Proposition — à valider**
+> Dernière mise à jour : 2026-12-17
+> Documents liés : [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · [REQUIREMENTS.md](../product/REQUIREMENTS.md)
+
+## 1. Principes d'expérience
+
+1. **Répondre en 5 secondes à « combien je dépense ? »** : le montant mensuel est l'élément le plus visible du tableau de bord.
+2. **Ajouter un abonnement en moins de 30 secondes** : 4 champs obligatoires visibles (nom, prix + devise, cycle, prochaine date), le reste replié ou pré-rempli.
+3. **Honnêteté** : les montants sont « estimés » ; les limites (rappels, stockage local) sont dites clairement, au bon moment, sans alarmer.
+4. **Réversibilité** : toute action destructive est confirmée ou annulable.
+5. **Mobile d'abord**, desktop enrichi (plus de colonnes, pas plus de fonctionnalités).
+
+## 2. Architecture de l'information (proposition)
+
+| Section | Contenu | Mobile | Desktop |
+|---|---|---|---|
+| Tableau de bord | Totaux, prochaines échéances, répartition | Onglet 1 | Barre latérale |
+| Abonnements | Liste, recherche, filtres, détail | Onglet 2 | Barre latérale |
+| Calendrier | Vue mois / agenda, export .ics | Onglet 3 | Barre latérale |
+| Statistiques | Graphiques | Onglet 4 | Barre latérale |
+| Paramètres | Thème, devise principale, rappels, export/import, suppression, à propos | Icône en en-tête | Bas de barre latérale |
+
+Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tête ; pas de bouton flottant géant).
+
+## 3. Parcours clés (à détailler en phase 3)
+
+1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → choix de la devise principale → ajout du premier abonnement → tableau de bord.
+2. **Ajouter un abonnement** : formulaire → validation → toast « Netflix ajouté » → retour à la liste avec l'élément mis en évidence brièvement.
+3. **Vérifier les échéances de la semaine** : tableau de bord → section « Prochains renouvellements ».
+4. **Mettre en pause / annuler** : détail → changer le statut → les totaux se mettent à jour immédiatement.
+5. **Sauvegarder / restaurer** : Paramètres → Exporter (fichier JSON daté) / Importer (aperçu : « 12 abonnements trouvés » → Remplacer ou Fusionner).
+
+## 4. Formulaires
+
+- Ordre logique : nom → prix + devise → cycle → prochaine date → catégorie → statut → notes.
+- Devise par défaut = devise principale de l'utilisateur.
+- Cycle : choix rapides (Mensuel, Annuel, Hebdomadaire, Trimestriel) + « Personnalisé » (tous les N jours/semaines/mois/ans).
+- Bouton de soumission toujours actif ; les erreurs s'affichent à la soumission (un bouton désactivé n'explique pas pourquoi).
+- Après erreur de soumission : focus sur le premier champ en erreur.
+
+## 5. Formats
+
+- Montants : `Intl.NumberFormat` selon la locale et la devise (`5 000 F CFA`, `12,99 €`). Le code de devise est montré quand plusieurs devises coexistent.
+- Dates : format long lisible (« 3 janv. 2027 ») + délai relatif quand pertinent (« dans 3 jours »).
+- Jamais de date ambiguë du type `03/01/27`.
+
+## 6. Rédaction (microcopie)
+
+- Ton : clair, direct, vouvoiement (à confirmer — D-11), sans jargon ni familiarité excessive.
+- Verbes d'action sur les boutons (« Ajouter l'abonnement », pas « Valider »).
+- Pas de texte de remplissage, pas de lorem ipsum dans les maquettes livrées.
+- Terminologie fixe : *abonnement*, *renouvellement*, *prochaine échéance*, *cycle de facturation*, *coût mensuel estimé*.
+
+## 7. Accessibilité — check-list par écran
+
+- [ ] Navigation complète au clavier, ordre de tabulation logique, focus toujours visible.
+- [ ] Un seul `h1` par page, hiérarchie de titres respectée, landmarks (`header`, `nav`, `main`).
+- [ ] Libellés associés à tous les champs ; erreurs annoncées.
+- [ ] Contrastes conformes aux tokens (aucune couleur hors tokens).
+- [ ] Cibles tactiles ≥ 44 px sur mobile.
+- [ ] Graphiques doublés d'une alternative textuelle.
+- [ ] Zoom 200 % sans perte de contenu ; texte redimensionnable.
+- [ ] `prefers-reduced-motion` et `prefers-color-scheme` respectés.
+- [ ] Test lecteur d'écran (NVDA ou VoiceOver) sur les parcours clés.
+- [ ] Audit automatique axe sans erreur (ne remplace pas le test manuel).
+
+## 8. Responsive — vérifications
+
+Largeurs de test : 320, 375, 768, 1024, 1440 px. Orientation paysage mobile. Aucun défilement horizontal de page ; les tableaux larges deviennent des listes sur mobile.
+
+## 9. Anti-patterns interdits
+
+Dégradés décoratifs, glassmorphism, animations d'entrée en cascade, compteurs animés de montants, grilles de cartes identiques sans raison, boutons surdimensionnés, icônes de styles mélangés, emojis comme icônes d'interface, modales en chaîne, popups au premier chargement, textes « marketing » à l'intérieur de l'application.

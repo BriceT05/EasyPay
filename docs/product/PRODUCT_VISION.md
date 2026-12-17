@@ -1,0 +1,79 @@
+# Vision produit — EasyPay
+
+> Statut : **Proposition — en attente de validation du Product Owner**
+> Dernière mise à jour : 2026-12-17
+> Documents liés : [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
+
+## 1. Problème
+
+Une personne qui cumule plusieurs services payants (streaming, musique, logiciels, stockage cloud, outils professionnels) :
+
+- oublie les dates de renouvellement et se fait prélever pour un service qu'elle n'utilise plus ;
+- ne sait pas combien ses abonnements lui coûtent réellement par mois et par an, surtout quand les fréquences (mensuelle, annuelle, hebdomadaire) et les devises diffèrent ;
+- n'a pas de vue d'ensemble pour décider quoi garder, mettre en pause ou résilier.
+
+## 2. Vision
+
+Permettre à chacun de **reprendre le contrôle de ses dépenses récurrentes** grâce à un outil simple, fiable et respectueux de la vie privée.
+
+## 3. Proposition de valeur
+
+| Pour l'utilisateur | Ce qu'EasyPay apporte |
+|---|---|
+| « Combien je dépense vraiment ? » | Totaux mensuels et annuels normalisés, quelle que soit la fréquence de facturation. |
+| « Qu'est-ce qui arrive bientôt ? » | Liste et calendrier des prochains renouvellements. |
+| « Où part mon argent ? » | Répartition par catégorie et classement des abonnements les plus coûteux. |
+| « Je ne veux pas donner mes données bancaires. » | Saisie manuelle, données stockées sur l'appareil, aucun accès bancaire. |
+
+## 4. Positionnement
+
+EasyPay est un **outil de suivi semi-automatique** : l'utilisateur saisit ses abonnements, l'application calcule et suit.
+
+EasyPay **n'est pas** :
+
+- une application bancaire ou d'agrégation de comptes ;
+- un service de paiement ou de résiliation d'abonnements ;
+- un outil qui détecte automatiquement les prélèvements.
+
+L'interface et la communication ne doivent jamais laisser croire le contraire.
+
+### Différenciation envisagée (à confirmer)
+
+- **Confidentialité par défaut** : pas de compte obligatoire, données locales.
+- **Multi-devises dès le départ**, y compris les devises sans décimales (FCFA / XOF, XAF), souvent mal gérées par les outils existants.
+- **Qualité d'exécution** : interface sobre, rapide, accessible, utilisable sur mobile.
+
+> ⚠️ Une analyse concurrentielle (Bobby, Rocket Money, Subscriptions Tracker, TrackMySubs, tableurs personnels…) n'a **pas** été réalisée dans cette phase. Elle est recommandée avant de figer le positionnement (voir [TASKS.md](../management/TASKS.md)).
+
+## 5. Public cible
+
+Étudiants, particuliers, freelances, professionnels, familles : toute personne ayant plusieurs abonnements. Marché international.
+
+### Personas de travail (hypothèses, non validées par des entretiens)
+
+| Persona | Contexte | Besoin principal |
+|---|---|---|
+| Awa, étudiante | 3–5 abonnements, budget serré, paie en FCFA | Savoir ce qui sera prélevé ce mois-ci |
+| Marc, freelance | 10+ outils SaaS en USD et EUR | Vue mensuelle/annuelle multi-devises, notes par outil |
+| Famille Ndiaye | Abonnements partagés (streaming, cloud) | Vision commune des dépenses (→ nécessite synchronisation, hors MVP) |
+
+## 6. Modèle économique
+
+Freemium envisagé, tarifs non définis.
+
+**Point d'attention technique majeur** : une offre Premium payante **ne peut pas être protégée de manière fiable sans backend**. Toute vérification côté client peut être contournée. La recommandation est donc de **ne pas commercialiser de Premium dans le MVP local-first** et de concevoir la monétisation avec l'arrivée d'un backend (voir [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend)).
+
+## 7. Indicateurs de succès (proposition)
+
+Sans backend ni analytics, ces indicateurs ne sont mesurables qu'avec un outil d'analytics respectueux de la vie privée (décision en attente).
+
+- Activation : % de visiteurs ajoutant au moins 3 abonnements.
+- Rétention : % d'utilisateurs revenant à 7 et 30 jours.
+- Utilité perçue : retours qualitatifs (formulaire de feedback).
+
+## 8. Hors périmètre de la première phase
+
+- Assistant IA (étudié plus tard).
+- Connexion bancaire, détection automatique.
+- Comptes utilisateurs, synchronisation, partage familial.
+- Paiements Premium.
