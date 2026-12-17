@@ -10,7 +10,7 @@
 |---|---|---|---|
 | T-001 | Auditer le dépôt GitHub | P0 | ✅ |
 | T-002 | Rédiger les 11 documents de référence (+ `.gitignore`) | P0 | ✅ |
-| T-003 | Présenter le cadrage pour revue — [PR #1](https://github.com/BriceT05/EasyPay/pull/1) créée, en attente de revue (terminée après validation et fusion) | P0 | 🟦 |
+| T-003 | Présenter le cadrage pour revue — [PR #1](https://github.com/BriceT05/EasyPay/pull/1) validée et fusionnée le 2026-12-17 (commit `2f062d9`) | P0 | ✅ |
 
 ## Phase 2 — Revue et décisions
 

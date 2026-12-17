@@ -6,8 +6,8 @@
 
 | Phase | Statut |
 |---|---|
-| 1 — Cadrage | 🟦 Documents rédigés et poussés sur la branche `docs/phase-1-cadrage` ; structure validée comme base de travail par le PM ; **[PR #1](https://github.com/BriceT05/EasyPay/pull/1) créée et ouverte, en attente de revue** |
-| 2 — Revue et décisions | ⬜ À démarrer |
+| 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
+| 2 — Revue et décisions | ⬜ **Prochaine étape** : trancher les décisions D-01 à D-15 |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
@@ -33,9 +33,15 @@
 6. Commit de corrections sur `docs/phase-1-cadrage` après la revue du PM (ce journal, TASKS, REQUIREMENTS §3.1).
 7. Création de la PR #1 (`docs/phase-1-cadrage` → `main`) par le Product Owner à partir du formulaire prérempli, le 2026-12-17.
 8. Commit de mise à jour de ce journal et de TASKS (statut de la PR #1) après la revue du PM.
+9. Mise à jour du titre (« docs: revue et validation du cadrage initial ») et de la description de la PR #1 par le Product Owner.
+10. Fusion de la PR #1 dans `main` par le Product Owner le 2026-12-17 à 15:48 UTC. Commit de fusion : `2f062d901daacec3ade64fa07a4c0b3f7e4fe94d`. La PR contenait 3 commits (`7ae9adc`, `0e59eaa`, `2c1dfcc`) et 11 fichiers.
+11. Création de la branche `docs/cloture-phase-1` depuis `2f062d9` pour enregistrer la clôture de la phase 1 (ce journal et TASKS), via une nouvelle PR soumise à revue.
 
 **Pull request**
-- [PR #1](https://github.com/BriceT05/EasyPay/pull/1) : **créée et ouverte**, en attente de revue et de validation. Elle n'est pas fusionnée.
+- [PR #1](https://github.com/BriceT05/EasyPay/pull/1) : **fusionnée** dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`).
+
+**Prochaine étape**
+- Phase 2 — Revue et décisions : trancher les décisions D-01 à D-15 (tâches T-010 à T-016 de [TASKS.md](TASKS.md)). Aucun développement avant leur validation.
 
 **Non réalisé (volontairement)**
 - Aucun code, aucune dépendance installée, aucun backend, aucun paiement.
