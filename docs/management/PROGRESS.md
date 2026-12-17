@@ -16,7 +16,7 @@
 ### 2026-12-17 — Phase 2 : approbation de la décision D-01
 
 **Décision**
-- **D-01 (stack front) approuvée** par le Product Owner et le chef de projet : React, TypeScript en mode strict, Vite (SPA). Les principes associés sont les composants réutilisables et la séparation entre interface, logique métier et stockage. Détail : [ARCHITECTURE.md §10.1](../technical/ARCHITECTURE.md#101-d-01--stack-front--approuvée).
+- **D-01 (stack front) approuvée officiellement par le Product Owner** : React, TypeScript en mode strict, Vite (SPA). Les principes associés sont les composants réutilisables et la séparation entre interface, logique métier et stockage. Détail : [ARCHITECTURE.md §10.1](../technical/ARCHITECTURE.md#101-d-01--stack-front--approuvée).
 
 **Chronologie Git**
 1. PR #2 (clôture de la phase 1) fusionnée dans `main` par le Product Owner (commit de fusion `d865dc8`).

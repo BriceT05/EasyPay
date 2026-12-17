@@ -22,7 +22,7 @@
 | T-013 | Analyse concurrentielle courte (5 produits) | P1 | PM / Dev | ⬜ |
 | T-014 | Valider les personas par 3–5 entretiens utilisateurs | P1 | PO | ⬜ |
 | T-015 | Choisir la licence du dépôt — D-13 | P2 | PO | ⬜ |
-| T-016 | Activer la protection de la branche `main` sur GitHub | P1 | PO | ⬜ |
+| T-016 | Étudier des protections de `main` compatibles avec le commit direct : bloquer le `push --force` et la suppression de `main`, **sans exiger de Pull Request ni de revue avant fusion** (sinon le workflow courant serait bloqué). Proposition à valider par le PO ; aucun paramètre GitHub activé à ce stade. | P1 | PO | ⏸ |
 
 ## Phase 3 — Conception
 

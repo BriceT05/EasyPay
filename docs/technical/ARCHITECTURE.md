@@ -54,7 +54,7 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 | **Recharts** | ✅ Acceptable | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
 | **date-fns** | ✅ Recommandé | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. | Temporal API (pas encore disponible partout) ; Day.js. |
 | **PWA** | ✅ Recommandé | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
-| **Vercel** | ✅ Acceptable | Déploiement Git simple, prévisualisation par PR. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
+| **Vercel** | ✅ Acceptable | Déploiement Git simple : chaque push sur `main` peut déclencher un déploiement automatique. Les déploiements de prévisualisation (par branche ou PR) existent mais ne font pas partie du workflow courant, qui se fait directement sur `main`. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
 
 ### Outillage complémentaire proposé
 
@@ -64,11 +64,13 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 | **Testing Library** | Tests de composants orientés utilisateur. |
 | **Playwright** + **@axe-core/playwright** | Tests de bout en bout et audit d'accessibilité automatisé (clair et sombre, mobile et desktop). |
 | **ESLint + Prettier** (ou Biome) | Qualité et format. |
-| **GitHub Actions** | CI : lint, typecheck, tests, build sur chaque PR. |
+| **GitHub Actions** | CI : lint, typecheck, tests, build à chaque push sur `main`. La CI s'exécute après le push : les vérifications lancées localement avant chaque commit restent la première barrière, et un échec de CI se corrige par un nouveau commit. |
 | **Lucide** | Icônes. |
 | Bibliothèque i18n légère (ex. `i18next` ou fichiers de messages typés) | Externalisation des textes (NFR-12). À choisir en 4.0. |
 
-Chaque dépendance sera justifiée dans la PR qui l'ajoute (voir [PROJECT_RULES.md](../../PROJECT_RULES.md)).
+Chaque dépendance sera justifiée dans le message du commit qui l'ajoute et dans le compte rendu de la tâche (voir [PROJECT_RULES.md](../../PROJECT_RULES.md)).
+
+**Revue technique** : le travail courant est commité directement sur `main`. Le chef de projet relit chaque commit à partir de son compte rendu ; une correction se fait par un nouveau commit, sans réécriture de l'historique. Les choix architecturaux majeurs restent soumis à la validation préalable du Product Owner (§10).
 
 ## 4. Structure du code proposée
 
