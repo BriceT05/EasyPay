@@ -139,7 +139,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 
 | ID | Décision | Recommandation | Bloquant pour |
 |---|---|---|---|
-| D-01 | Stack front | React + TypeScript + Vite (SPA) | Phase 4.0 |
+| D-01 | Stack front | ✅ **APPROUVÉE** le 2026-12-17 : React + TypeScript (mode strict) + Vite (SPA). Détail en §10.1. | Phase 4.0 |
 | D-02 | Stockage | IndexedDB via Dexie | 4.2 |
 | D-03 | État global | Zustand limité à l'UI, ou aucun (Context) — à trancher en 4.0 | 4.0 |
 | D-04 | Devises : conversion | MVP : totaux par devise + taux saisis manuellement (optionnel). API de taux plus tard. | 4.1 |
@@ -154,6 +154,27 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-13 | Licence du dépôt | Dépôt public sans licence = tous droits réservés (souvent l'intention pour un produit commercial). À confirmer explicitement. | Aucun |
 | D-14 | Analytics | Aucun au MVP, ou outil sans cookie (Plausible, Umami, Vercel Analytics) après validation | 4.6 |
 | D-15 | Gestionnaire de paquets | pnpm (rapide, strict) ou npm (par défaut) | 4.0 |
+
+### 10.1 D-01 — Stack front : APPROUVÉE
+
+- **Statut** : APPROUVÉE le 2026-12-17 par le Product Owner et le chef de projet.
+- **Technologies retenues** :
+  - **React** pour l'interface ;
+  - **TypeScript en mode strict** (`"strict": true`) ;
+  - **Vite** comme outil de build. L'application est une SPA statique.
+- **Justification** :
+  - React offre l'écosystème le plus large pour l'accessibilité, les graphiques et les tests.
+  - Le mode strict de TypeScript détecte à la compilation les erreurs de types et de valeurs nulles. C'est essentiel pour des calculs financiers.
+  - Vite produit un site statique sans serveur, adapté à l'architecture local-first sans backend, avec un build rapide.
+  - Next.js et le rendu serveur n'apportent rien tant qu'il n'y a ni backend ni besoin de référencement de l'application (§3).
+- **Principes d'architecture associés** :
+  1. **Composants réutilisables** : l'interface est construite à partir de composants génériques du design system (`components/ui/`). Ces composants sont composés dans les écrans des fonctionnalités (`features/`).
+  2. **Séparation en trois couches**, avec des dépendances dans un seul sens (§2, §4) :
+     - **Interface utilisateur** (`app/`, `features/`, `components/`) : affichage et interactions. Elle ne contient aucune règle métier.
+     - **Logique métier** (`domain/`) : fonctions TypeScript pures (calculs, validation, devises, échéances). Elle ne dépend ni de React ni du navigateur et est testable isolément.
+     - **Couche de stockage** (`data/`) : persistance derrière une interface de repository. On peut remplacer le stockage sans modifier l'interface ni la logique métier.
+  3. **Règle de dépendance** : l'interface dépend du métier et du stockage ; le stockage dépend du métier ; le métier ne dépend de rien.
+- **Hors périmètre de cette décision** : le choix du stockage (D-02), de la gestion d'état (D-03), de l'hébergement (D-09) et du gestionnaire de paquets (D-15). Ces décisions restent ouvertes.
 
 ## 11. Risques techniques
 
