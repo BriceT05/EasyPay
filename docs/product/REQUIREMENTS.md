@@ -118,7 +118,8 @@ Facteur « nombre de facturations par an » :
 - Coût annuel = `amountMinor × facturations/an`.
 - Coût mensuel = coût annuel / 12.
 - Les calculs intermédiaires se font en entiers / rationnels ; **l'arrondi n'intervient qu'à l'affichage**, à l'unité mineure la plus proche (arrondi bancaire à confirmer — D-08).
-- Hypothèse : 52 semaines et 365 jours par an (convention simple et explicable). À afficher dans une aide (« montants estimés »).
+- **Les cycles en jours et en semaines donnent des estimations conventionnelles, pas des montants exacts.** La convention est de 52 semaines et 365 jours par an. Le nombre réel de prélèvements sur une année civile varie : 52 ou 53 pour un cycle hebdomadaire, et l'année peut compter 366 jours. Le coût réellement payé une année donnée peut donc différer légèrement du montant affiché. L'interface présente ces montants comme « estimés » et l'explique dans une aide.
+- Les cycles en mois et en années sont exacts sur l'année (12 / n et 1 / n prélèvements). Seul l'arrondi d'affichage intervient (D-08).
 
 **Exemple de référence (test d'acceptation obligatoire)** :
 

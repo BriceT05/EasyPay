@@ -6,7 +6,7 @@
 
 | Phase | Statut |
 |---|---|
-| 1 — Cadrage | ✅ Documents livrés, **en revue** |
+| 1 — Cadrage | 🟦 Documents rédigés et poussés sur la branche `docs/phase-1-cadrage` ; structure validée comme base de travail par le PM ; **PR pas encore créée** |
 | 2 — Revue et décisions | ⬜ À démarrer |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
@@ -20,10 +20,20 @@
 - Aucun code existant, aucune contrainte héritée.
 
 **Réalisé**
-- Création de la branche `main` par un commit initial minimal, puis de la branche `docs/phase-1-cadrage`.
-- Rédaction de 11 documents : README, PROJECT_RULES, PRODUCT_VISION, REQUIREMENTS, ROADMAP, DESIGN_SYSTEM, UI_UX_GUIDELINES, ARCHITECTURE, TASKS, PROGRESS, modèle de PR.
+- Rédaction de **11 documents de référence** : README, PROJECT_RULES, PRODUCT_VISION, REQUIREMENTS, ROADMAP, DESIGN_SYSTEM, UI_UX_GUIDELINES, ARCHITECTURE, TASKS, PROGRESS et le modèle de PR (`.github/pull_request_template.md`).
+- Ajout de **1 fichier technique** : `.gitignore` (exclut notamment les fichiers `.env` pour éviter toute fuite de secrets).
 - Contrastes de la palette proposée **calculés** (formule WCAG) et reportés dans DESIGN_SYSTEM.
-- Ouverture d'une PR pour revue.
+
+**Chronologie Git**
+1. Tentative de création de `main` via le connecteur GitHub : refusée (403, droits en lecture seule). Aucun effet sur le dépôt.
+2. Dépôt Git initialisé localement sur la branche `main`.
+3. Commit `e68f1b3` sur `main` : `.gitignore` uniquement. Il était nécessaire pour créer `main`, puisque le dépôt distant n'avait aucune branche.
+4. Création locale de la branche `docs/phase-1-cadrage` depuis `e68f1b3`, puis commit `7ae9adc` : les 11 documents de référence. *Le message de ce commit indique « 10 documents et le modèle de PR » : le modèle de PR fait partie des 11 documents. Le décompte correct est celui de ce fichier.*
+5. Envoi des deux branches vers GitHub en une seule opération (`git push`). `main` ne contient que `.gitignore` ; tous les documents restent sur la branche de cadrage en attente de revue.
+6. Commit de corrections sur `docs/phase-1-cadrage` après la revue du PM (ce journal, TASKS, REQUIREMENTS §3.1).
+
+**Pull request**
+- Un formulaire de création de PR (`docs/phase-1-cadrage` → `main`) a été **prérempli** dans l'application. **La PR n'existe pas encore** : elle sera créée uniquement quand le Product Owner soumettra le formulaire.
 
 **Non réalisé (volontairement)**
 - Aucun code, aucune dépendance installée, aucun backend, aucun paiement.

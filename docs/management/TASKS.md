@@ -9,8 +9,8 @@
 | ID | Tâche | Prio | Statut |
 |---|---|---|---|
 | T-001 | Auditer le dépôt GitHub | P0 | ✅ |
-| T-002 | Rédiger les documents de référence (11 fichiers) | P0 | ✅ |
-| T-003 | Présenter le cadrage pour revue (PR) | P0 | ✅ |
+| T-002 | Rédiger les 11 documents de référence (+ `.gitignore`) | P0 | ✅ |
+| T-003 | Présenter le cadrage pour revue (PR) — formulaire prérempli, PR pas encore créée | P0 | ⏸ |
 
 ## Phase 2 — Revue et décisions
 
