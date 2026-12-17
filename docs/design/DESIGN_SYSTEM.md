@@ -1,0 +1,189 @@
+# Design system — EasyPay
+
+> Statut : **Proposition v0.1 — à valider en phase 3 avec maquettes**
+> Dernière mise à jour : 2026-12-17
+> Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
+
+## 0. Principes
+
+1. **Chaque élément a une fonction.** Pas de décoration gratuite : pas de dégradés de fond, pas de glassmorphism, pas d'animation décorative, pas d'illustration générique.
+2. **Les chiffres sont le contenu principal.** La typographie des montants (chiffres tabulaires, alignement, hiérarchie) prime sur tout le reste.
+3. **Un seul système, deux thèmes.** Les composants ne référencent que des **tokens sémantiques** (`--color-surface`, jamais `#FFFFFF`). Changer de thème = changer les valeurs des tokens, rien d'autre.
+4. **Sobriété assumée.** Une couleur d'accent, utilisée avec parcimonie pour l'action principale et l'état sélectionné.
+5. **Accessible par construction.** Les contrastes ci-dessous sont calculés (formule WCAG 2.x), pas estimés.
+
+## 1. Couleurs
+
+### 1.1 Tokens sémantiques
+
+Valeurs proposées. Les ratios de contraste ont été **calculés** le 2026-12-17 avec la formule de luminance relative WCAG.
+
+| Token | Usage | Clair | Sombre |
+|---|---|---|---|
+| `bg` | Fond de l'application | `#F7F8FA` | `#0B1220` (bleu nuit) |
+| `surface` | Cartes, panneaux, modales | `#FFFFFF` | `#121B2E` |
+| `surface-raised` | Menus, popovers, survol de ligne | `#FFFFFF` + ombre | `#18233A` |
+| `border` | Séparateurs, contours décoratifs | `#E4E7EC` | `#243049` |
+| `border-strong` | Contour des champs de formulaire (≥ 3:1 requis) | `#7D8799` (3,62:1) | `#5E6C8C` (3,27:1) |
+| `text` | Texte principal | `#101828` (16,70:1 sur bg) | `#E6EAF2` (14,25:1 sur surface) |
+| `text-muted` | Texte secondaire, libellés | `#475467` (7,69:1) | `#9AA4B8` (6,85:1) |
+| `text-subtle` | Métadonnées, aide | `#667085` (4,97:1 surface / 4,68:1 bg) | `#9AA4B8` |
+| `primary` | Action principale, lien, sélection | `#2563EB` (5,17:1) | `#6B96FF` (6,08:1) |
+| `on-primary` | Texte sur `primary` | `#FFFFFF` (5,17:1) | `#0B1220` (6,63:1) |
+| `accent` | Accent secondaire (graphiques, badge Premium futur) | `#6D28D9` (7,10:1) | `#A594F9` (6,71:1) |
+| `success` | Actif, réussite | `#067647` (5,69:1) | `#4ADE80` (9,86:1) |
+| `warning` | Échéance proche, en pause | `#B54708` (5,43:1) | `#FBBF24` (10,29:1) |
+| `danger` | Erreur, suppression, annulé | `#D92D20` (4,83:1) | `#F87171` (6,21:1) |
+| `focus-ring` | Anneau de focus | `primary` 2 px + décalage 2 px | `primary` 2 px + décalage 2 px |
+
+Ratios mesurés sur `surface` sauf mention contraire. Tous les textes atteignent ≥ 4,5:1 (AA).
+
+Notes :
+
+- `border` (1,47:1 clair / 1,85:1 sombre) est **réservé aux séparateurs décoratifs** ; un champ de formulaire utilise toujours `border-strong` (WCAG 1.4.11).
+- En sombre, `primary` est éclairci et le texte posé dessus devient foncé : c'est volontaire pour conserver le contraste.
+- Les couleurs sémantiques ne portent **jamais seules** une information : elles sont toujours accompagnées d'un texte ou d'une icône (daltonisme).
+- Variantes « fond doux » (`success-soft`, etc., pour badges) : à définir en phase 3 avec vérification de contraste.
+
+### 1.2 Palette des graphiques
+
+6 couleurs catégorielles distinguables en clair et en sombre, ordre fixe, au-delà de 6 catégories : regroupement « Autres ». Valeurs à définir et valider en phase 3 (contraste ≥ 3:1 avec la surface, test de simulation daltonisme).
+
+## 2. Typographie
+
+| Élément | Proposition |
+|---|---|
+| Police | **Inter** (variable, auto-hébergée) — proposition, décision D-10. Raisons : excellente lisibilité aux petites tailles, chiffres tabulaires (`font-variant-numeric: tabular-nums`), large couverture de langues. Alternative : pile système (zéro téléchargement). |
+| Chiffres | Toujours `tabular-nums` pour les montants et les dates. |
+
+Échelle (rem, base 16 px) :
+
+| Token | Taille / interligne | Graisse | Usage |
+|---|---|---|---|
+| `display` | 2,25 / 2,5 | 600 | Montant principal du tableau de bord |
+| `h1` | 1,5 / 2 | 600 | Titre de page |
+| `h2` | 1,125 / 1,5 | 600 | Titre de section, de carte |
+| `body` | 1 / 1,5 | 400 | Texte courant, champs (16 px minimum sur mobile pour éviter le zoom iOS) |
+| `body-sm` | 0,875 / 1,25 | 400 / 500 | Tableaux, libellés |
+| `caption` | 0,75 / 1 | 500 | Métadonnées, axes de graphiques |
+
+Pas plus de 3 graisses (400, 500, 600). Pas de texte en capitales sur plus de 2 mots.
+
+## 3. Espacements et mise en page
+
+- Échelle sur base **4 px** : `0, 1 (4), 2 (8), 3 (12), 4 (16), 5 (20), 6 (24), 8 (32), 10 (40), 12 (48), 16 (64)`.
+- Gouttière de page : 16 px mobile, 24 px tablette, 32 px desktop.
+- Largeur de contenu max : 1200 px.
+- Points de rupture : `sm 640`, `md 768`, `lg 1024`, `xl 1280`.
+- Navigation : barre inférieure (4 entrées max) sur mobile, barre latérale sur `lg+`.
+
+## 4. Bordures, rayons, ombres
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `radius-sm` | 6 px | Badges, cases |
+| `radius-md` | 8 px | Boutons, champs |
+| `radius-lg` | 12 px | Cartes, modales |
+| `border-width` | 1 px | Partout |
+| `shadow-sm` | `0 1px 2px rgb(16 24 40 / 0.06)` | Cartes en clair |
+| `shadow-md` | `0 4px 12px rgb(16 24 40 / 0.10)` | Menus, popovers |
+| `shadow-lg` | `0 12px 32px rgb(16 24 40 / 0.16)` | Modales |
+
+En sombre, l'élévation est exprimée par une **surface plus claire** (`surface-raised`) plutôt que par l'ombre, peu visible sur fond foncé.
+
+## 5. Mouvement
+
+- Durées : `fast 120 ms` (survol, pression), `base 200 ms` (ouverture menu/modale).
+- Courbe : `cubic-bezier(0.2, 0, 0, 1)`.
+- Uniquement pour expliquer un changement d'état (apparition, fermeture). **Aucune animation décorative.**
+- `prefers-reduced-motion: reduce` → transitions supprimées ou réduites à un fondu.
+
+## 6. Composants
+
+Les composants s'appuient sur des primitives accessibles (Radix UI via shadcn/ui — voir [ARCHITECTURE.md](../technical/ARCHITECTURE.md)) **restylées avec nos tokens** : l'apparence shadcn par défaut n'est pas conservée telle quelle.
+
+### 6.1 Bouton
+
+| Variante | Usage |
+|---|---|
+| `primary` | Une seule action principale par écran (ex. « Ajouter »). |
+| `secondary` | Actions de soutien (« Exporter »). |
+| `ghost` | Actions tertiaires, barres d'outils. |
+| `danger` | Suppression, uniquement dans un contexte de confirmation. |
+
+Tailles : `sm` 32 px, `md` 40 px (défaut), `lg` 48 px. Cible tactile minimale 44 × 44 px sur mobile (zone cliquable étendue si besoin).
+États : défaut, survol, pressé, focus (anneau visible), désactivé (avec raison explicite à proximité si possible), chargement (libellé conservé + indicateur, bouton non cliquable).
+Bouton icône seul : `aria-label` obligatoire + infobulle.
+
+### 6.2 Champs de formulaire
+
+- Libellé visible **au-dessus** du champ (pas de placeholder comme libellé).
+- Texte d'aide sous le champ ; erreur sous le champ en `danger` + icône, reliée par `aria-describedby`, `aria-invalid="true"`.
+- Montant : champ texte avec `inputmode="decimal"`, saisie tolérante (« 5 000 », « 5000 », « 12,99 », « 12.99 »), devise sélectionnable à côté.
+- Date : sélecteur accessible + saisie clavier.
+- Validation à la perte de focus puis à la soumission ; jamais pendant la frappe initiale.
+
+### 6.3 Carte
+
+Conteneur `surface`, `radius-lg`, `border`, padding 16/24 px. Une carte = **une information ou une action cohérente**. Pas de grille de cartes identiques quand un tableau ou une liste est plus lisible.
+
+### 6.4 Tableau / liste d'abonnements
+
+- Desktop : tableau (nom + catégorie, montant, cycle, prochaine échéance, statut, actions). Montants alignés à droite, chiffres tabulaires.
+- Mobile : liste de lignes (pas un tableau compressé) : nom, montant normalisé, échéance.
+- En-têtes de tri accessibles (`aria-sort`).
+
+### 6.5 Modale / panneau
+
+- Desktop : modale centrée (max 560 px) pour formulaires courts.
+- Mobile : feuille plein écran ou panneau bas.
+- Focus piégé, fermeture par Échap, retour du focus à l'élément déclencheur, titre relié par `aria-labelledby`.
+- Les confirmations destructives nomment l'objet (« Supprimer Netflix ? »).
+
+### 6.6 Notifications (toasts) et messages
+
+| Type | Composant | Règle |
+|---|---|---|
+| Confirmation d'action | Toast (bas d'écran) | 5 s, action « Annuler » si réversible, `role="status"`. |
+| Erreur bloquante | Message en ligne | Reste affiché tant que le problème existe, `role="alert"`. |
+| Information contextuelle | Bandeau en ligne | Ex. limites des rappels, rappel de sauvegarde. |
+
+### 6.7 Badges de statut
+
+`Actif` (success), `En pause` (warning), `Annulé` (texte muted, barré non utilisé), `Non suivi` (neutre). Toujours texte + couleur.
+
+### 6.8 États de chargement
+
+Les données étant locales, le chargement est en général < 100 ms : **pas de squelette affiché avant 300 ms** (évite le clignotement). Squelettes reproduisant la forme réelle du contenu, sans animation « shimmer » si `prefers-reduced-motion`.
+
+### 6.9 États vides
+
+Chaque état vide contient : une phrase qui explique, **une** action principale. Pas d'illustration générique.
+Ex. : « Aucun abonnement pour l'instant. Ajoutez vos services pour voir combien ils vous coûtent chaque mois. » → [Ajouter un abonnement]
+
+### 6.10 Messages d'erreur
+
+Format : **ce qui s'est passé + comment corriger**, sans jargon technique ni faute à l'utilisateur.
+Ex. : « Le montant doit être supérieur à 0. » / « Ce fichier n'est pas une sauvegarde EasyPay valide. Aucune donnée n'a été modifiée. »
+
+### 6.11 Graphiques
+
+- Toujours un titre, une légende lisible, et une **alternative textuelle** (tableau de données accessible ou résumé).
+- Pas de graphique 3D, pas de camembert au-delà de 5 parts (préférer barres horizontales).
+- Montants formatés avec la devise.
+
+## 7. Iconographie
+
+Une seule bibliothèque : **Lucide** (proposition, cohérente avec shadcn/ui). Trait 1,5–2 px, tailles 16/20/24 px. Pas de logos de marques tiers dans le MVP (droits d'usage) — utiliser l'initiale du service sur pastille neutre.
+
+## 8. Thème
+
+- Trois choix : Clair, Sombre, Système (défaut).
+- Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash.
+- Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`, Tailwind configuré pour lire ces variables.
+
+## 9. Gouvernance
+
+- Toute nouvelle couleur, taille ou espacement passe par un token documenté ici.
+- Valeurs « en dur » dans les composants interdites (règle de lint à mettre en place si possible).
+- Version de ce document incrémentée à chaque changement de token.

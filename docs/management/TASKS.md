@@ -1,0 +1,61 @@
+# Tâches — EasyPay
+
+> Dernière mise à jour : 2026-12-17
+> Priorités : **P0** bloquant · **P1** nécessaire au MVP · **P2** après MVP
+> Statuts : ⬜ à faire · 🟦 en cours · ✅ terminé · ⏸ en attente de décision
+
+## Phase 1 — Cadrage
+
+| ID | Tâche | Prio | Statut |
+|---|---|---|---|
+| T-001 | Auditer le dépôt GitHub | P0 | ✅ |
+| T-002 | Rédiger les 11 documents de référence (+ `.gitignore`) | P0 | ✅ |
+| T-003 | Présenter le cadrage pour revue — [PR #1](https://github.com/BriceT05/EasyPay/pull/1) créée, en attente de revue (terminée après validation et fusion) | P0 | 🟦 |
+
+## Phase 2 — Revue et décisions
+
+| ID | Tâche | Prio | Responsable | Statut |
+|---|---|---|---|---|
+| T-010 | Relire et valider les documents | P0 | PO + PM | ⬜ |
+| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) | P0 | PO | ⬜ |
+| T-012 | Vérification du nom « EasyPay » (marques, domaines) — D-12 | P0 avant lancement public | PO | ⬜ |
+| T-013 | Analyse concurrentielle courte (5 produits) | P1 | PM / Dev | ⬜ |
+| T-014 | Valider les personas par 3–5 entretiens utilisateurs | P1 | PO | ⬜ |
+| T-015 | Choisir la licence du dépôt — D-13 | P2 | PO | ⬜ |
+| T-016 | Activer la protection de la branche `main` sur GitHub | P1 | PO | ⬜ |
+
+## Phase 3 — Conception
+
+| ID | Tâche | Prio | Statut |
+|---|---|---|---|
+| T-020 | Détailler les parcours utilisateurs (5 parcours de UI_UX §3) | P0 | ⏸ |
+| T-021 | Maquettes mobile + desktop, clair + sombre : tableau de bord, liste, formulaire, calendrier, stats, paramètres | P0 | ⏸ |
+| T-022 | Valider palette graphique et variantes « soft » (contrastes) | P1 | ⏸ |
+| T-023 | Critères d'acceptation détaillés par exigence FR-xx du MVP | P0 | ⏸ |
+| T-024 | Finaliser l'architecture (statut « acceptée » des décisions) | P0 | ⏸ |
+
+## Phase 4 — Développement (après validation)
+
+| ID | Tâche | Exigences | Prio | Statut |
+|---|---|---|---|---|
+| T-100 | Socle : Vite + TS strict, lint, format, Vitest, Playwright, CI GitHub Actions | NFR-10 | P0 | ⏸ |
+| T-101 | Tokens CSS clair/sombre + bascule de thème sans flash | NFR-05, FR-63 | P0 | ⏸ |
+| T-102 | Déploiement de prévisualisation + en-têtes CSP | NFR-07 | P0 | ⏸ |
+| T-110 | Domaine `money` : unités mineures, ISO 4217, formatage | FR-23 | P0 | ⏸ |
+| T-111 | Domaine `billing` : normalisation mensuelle/annuelle (+ cas de référence 9 500 / 114 000 XOF) | FR-20 | P0 | ⏸ |
+| T-112 | Domaine `billing` : prochaine échéance, jour d'ancrage, avancement auto | FR-21, FR-22 | P0 | ⏸ |
+| T-113 | Schémas Zod du modèle | — | P0 | ⏸ |
+| T-120 | Persistance Dexie + repository + migrations | NFR-09 | P1 | ⏸ |
+| T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable) | FR-10…15 | P1 | ⏸ |
+| T-122 | Export / import JSON, suppression totale | FR-60…62, FR-65 | P1 | ⏸ |
+| T-130 | Tableau de bord | FR-01…05 | P1 | ⏸ |
+| T-140 | Calendrier (mois + agenda) | FR-30, FR-31 | P1 | ⏸ |
+| T-141 | Export .ics | FR-32 | P1 | ⏸ |
+| T-142 | Rappels in-app | FR-40 | P1 | ⏸ |
+| T-150 | Statistiques | FR-50…52 | P1 | ⏸ |
+| T-160 | PWA (installable, hors ligne, `storage.persist`) | NFR-06 | P1 | ⏸ |
+| T-170 | Audit final : Lighthouse, axe, lecteur d'écran, responsive | NFR-01…04 | P1 | ⏸ |
+| T-200 | Conversion de devises | FR-24 | P2 | ⏸ |
+| T-201 | Langue anglaise | FR-64 | P2 | ⏸ |
+| T-202 | Graphique d'évolution | FR-53 | P2 | ⏸ |
+| T-203 | Notifications système | FR-41 | P2 | ⏸ |

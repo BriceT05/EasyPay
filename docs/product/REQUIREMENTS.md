@@ -1,0 +1,164 @@
+# Exigences — EasyPay
+
+> Statut : **Proposition — en attente de validation**
+> Dernière mise à jour : 2026-12-17
+> Priorités : **M** = MVP obligatoire · **S** = souhaitable après MVP · **L** = plus tard (nécessite souvent un backend)
+
+Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TASKS.md](../management/TASKS.md), les PR et les tests.
+
+## 1. Modèle de données d'un abonnement
+
+| Champ | Type | Obligatoire | Règles |
+|---|---|---|---|
+| `id` | UUID | oui | Généré localement (`crypto.randomUUID()`). |
+| `name` | texte | oui | 1 à 80 caractères, espaces de début/fin supprimés. |
+| `amountMinor` | entier | oui | Montant en **unités mineures** de la devise (centimes ; pour XOF, l'unité elle-même). Strictement > 0. **Jamais de nombre flottant.** |
+| `currency` | code ISO 4217 | oui | Ex. `XOF`, `EUR`, `USD`. Le nombre de décimales vient de la norme (XOF = 0, EUR = 2). |
+| `billingCycle` | objet | oui | `{ unit: "day" \| "week" \| "month" \| "year", interval: entier ≥ 1 }`. Couvre mensuel, trimestriel (3 mois), semestriel, annuel, hebdomadaire. |
+| `nextRenewalDate` | date locale `YYYY-MM-DD` | oui | Date civile sans heure ni fuseau, pour éviter les décalages. |
+| `anchorDay` | entier 1–31 | oui | Jour du mois d'origine, dérivé de la première date saisie ; sert au calcul des échéances en fin de mois (§3.2). Non saisi par l'utilisateur. |
+| `category` | identifiant | oui | Liste par défaut (Streaming, Musique, Logiciels, Cloud, Productivité, Jeux, Actualités, Éducation, Santé/Sport, Autre). Catégories personnalisées : **S**. |
+| `status` | énuméré | oui | `active`, `paused`, `cancelled`. |
+| `tracked` | booléen | oui | Si `false`, l'abonnement est exclu des totaux et rappels sans être supprimé. |
+| `notes` | texte | non | ≤ 500 caractères. |
+| `createdAt` / `updatedAt` | horodatage ISO | oui | Gestion technique. |
+
+> Question ouverte : `status = paused` et `tracked = false` se recouvrent partiellement. Recommandation : garder les deux mais documenter clairement (statut = réalité du service ; suivi = choix d'affichage de l'utilisateur). À valider (D-07).
+
+## 2. Exigences fonctionnelles
+
+### A. Tableau de bord
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-01 | Afficher le nombre total d'abonnements, et le nombre par statut (actifs / en pause / annulés). | M |
+| FR-02 | Afficher la dépense mensuelle estimée et la dépense annuelle estimée (abonnements actifs et suivis uniquement). | M |
+| FR-03 | Afficher les 5 prochains renouvellements (nom, date, montant, délai en jours). | M |
+| FR-04 | Afficher la répartition des dépenses mensuelles par catégorie. | M |
+| FR-05 | État vide explicite avec action « Ajouter un premier abonnement ». | M |
+
+### B. Gestion des abonnements
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-10 | Ajouter un abonnement via un formulaire validé (messages d'erreur par champ). | M |
+| FR-11 | Modifier un abonnement. | M |
+| FR-12 | Supprimer un abonnement, avec confirmation et possibilité d'annuler (« Annuler » pendant quelques secondes). | M |
+| FR-13 | Consulter le détail d'un abonnement. | M |
+| FR-14 | Activer / désactiver le suivi d'un abonnement. | M |
+| FR-15 | Lister, rechercher par nom, filtrer par statut/catégorie, trier par montant, date ou nom. | M |
+| FR-16 | Suggestions de services courants (nom + catégorie pré-remplis, **sans prix imposé** car les prix varient par pays). | S |
+| FR-17 | Catégories personnalisées. | S |
+
+### C. Calculs
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-20 | Normaliser chaque abonnement en coût mensuel et annuel (règles §3). | M |
+| FR-21 | Calculer la prochaine échéance à partir de la date et du cycle, y compris en fin de mois (règles §3). | M |
+| FR-22 | Avancer automatiquement `nextRenewalDate` quand la date est passée (au chargement de l'app). | M |
+| FR-23 | Gérer plusieurs devises : affichage correct de chaque devise ; totaux **par devise** (aucune conversion implicite). | M |
+| FR-24 | Conversion vers une devise principale choisie par l'utilisateur. Source des taux : **décision en attente (D-04)**. | S |
+
+### D. Calendrier
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-30 | Vue mensuelle des renouvellements, navigable mois par mois. | M |
+| FR-31 | Vue liste chronologique (« agenda ») — vue par défaut sur mobile. | M |
+| FR-32 | Export `.ics` (iCalendar) des renouvellements avec alarmes, importable dans Google Agenda / Apple Calendrier / Outlook. | M (recommandé, cf. rappels) |
+
+### E. Rappels
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-40 | Indicateur visuel in-app des renouvellements dans les N jours (N configurable : 1, 3, 7). | M |
+| FR-41 | Notification système lorsque l'app est ouverte ou installée (PWA), **sans garantie de délivrance**. | S |
+| FR-42 | Rappels fiables (e-mail / push) même application fermée. | L — nécessite un backend |
+
+Les limites sont documentées dans [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend) et doivent être expliquées à l'utilisateur dans l'interface.
+
+### F. Statistiques
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-50 | Graphique des dépenses par catégorie. | M |
+| FR-51 | Classement des abonnements les plus coûteux (coût mensuel normalisé). | M |
+| FR-52 | Comparaison mensuel / annuel. | M |
+| FR-53 | Évolution des dépenses dans le temps. Nécessite un **historique** des modifications (prix, statut) : à concevoir dans le modèle de données dès le MVP, graphique en **S**. | S |
+
+### G. Données et paramètres
+
+| ID | Exigence | Prio |
+|---|---|---|
+| FR-60 | Export complet des données (JSON versionné). | M |
+| FR-61 | Import d'un export JSON, avec validation et aperçu avant remplacement/fusion. | M |
+| FR-62 | Suppression de toutes les données, avec double confirmation. | M |
+| FR-63 | Choix du thème : clair, sombre, système. | M |
+| FR-64 | Choix de la langue et du format régional. | S (FR uniquement au MVP — D-05) |
+| FR-65 | Rappel régulier de sauvegarde (aucune sauvegarde automatique hors appareil). | M |
+
+### H. Hors périmètre
+
+Assistant IA, connexion bancaire, comptes, synchronisation, partage familial, paiements Premium.
+
+## 3. Règles de calcul (référence pour les tests)
+
+### 3.1 Normalisation
+
+Facteur « nombre de facturations par an » :
+
+| Unité | Facturations/an pour `interval = n` |
+|---|---|
+| day | 365 / n |
+| week | 52 / n |
+| month | 12 / n |
+| year | 1 / n |
+
+- Coût annuel = `amountMinor × facturations/an`.
+- Coût mensuel = coût annuel / 12.
+- Les calculs intermédiaires se font en entiers / rationnels ; **l'arrondi n'intervient qu'à l'affichage**, à l'unité mineure la plus proche (arrondi bancaire à confirmer — D-08).
+- **Les cycles en jours et en semaines donnent des estimations conventionnelles, pas des montants exacts.** La convention est de 52 semaines et 365 jours par an. Le nombre réel de prélèvements sur une année civile varie : 52 ou 53 pour un cycle hebdomadaire, et l'année peut compter 366 jours. Le coût réellement payé une année donnée peut donc différer légèrement du montant affiché. L'interface présente ces montants comme « estimés » et l'explique dans une aide.
+- Les cycles en mois et en années sont exacts sur l'année (12 / n et 1 / n prélèvements). Seul l'arrondi d'affichage intervient (D-08).
+
+**Exemple de référence (test d'acceptation obligatoire)** :
+
+| Service | Prix | Cycle | Mensuel normalisé | Annuel normalisé |
+|---|---|---|---|---|
+| Netflix | 5 000 XOF | 1 mois | 5 000 | 60 000 |
+| Spotify | 2 000 XOF | 1 mois | 2 000 | 24 000 |
+| Canva | 30 000 XOF | 1 an | 2 500 | 30 000 |
+| **Total** | | | **9 500 XOF** | **114 000 XOF** |
+
+### 3.2 Prochaine échéance
+
+- Ajout d'un cycle mensuel à une date de fin de mois : on **conserve le jour d'ancrage** et on le borne à la fin du mois. Ex. ancrage 31 janvier → 28/29 février → 31 mars (et non 28 mars). Cela impose de stocker le **jour d'ancrage** (`anchorDay`) en plus de la prochaine date.
+- 29 février en cycle annuel → 28 février les années non bissextiles.
+- Toutes les dates sont des dates civiles locales ; « aujourd'hui » = date locale de l'appareil.
+
+### 3.3 Multi-devises
+
+- Un total n'additionne **que** des montants de même devise.
+- Sans taux de change, le tableau de bord affiche un total par devise (ex. « 9 500 XOF + 12,99 EUR »).
+- Formatage via `Intl.NumberFormat` (symbole, séparateurs, décimales selon la locale).
+
+## 4. Exigences non fonctionnelles
+
+| ID | Catégorie | Exigence |
+|---|---|---|
+| NFR-01 | Performance | LCP < 2,5 s et INP < 200 ms sur mobile milieu de gamme en 4G simulée (mesure Lighthouse). JS initial ≤ 200 Ko gzip (budget à confirmer). |
+| NFR-02 | Performance | Fluide avec 500 abonnements (aucune liste ne bloque l'UI > 100 ms). |
+| NFR-03 | Responsive | Utilisable de 320 px à 1920 px de large ; aucun défilement horizontal de page. |
+| NFR-04 | Accessibilité | Conformité visée **WCAG 2.2 niveau AA** : contrastes, navigation clavier complète, focus visible, libellés, alternatives textuelles des graphiques, respect de `prefers-reduced-motion`. |
+| NFR-05 | Thèmes | Clair et sombre avec la même structure ; respect de `prefers-color-scheme` par défaut ; pas de flash de mauvais thème au chargement. |
+| NFR-06 | Hors ligne | Après le premier chargement, l'application fonctionne sans réseau (PWA). |
+| NFR-07 | Sécurité | Aucun secret dans le dépôt ni dans le bundle ; Content Security Policy stricte ; aucune dépendance tierce chargée à l'exécution sans justification ; données validées à chaque frontière (formulaire, import, lecture IndexedDB). |
+| NFR-08 | Vie privée | Aucune donnée d'abonnement envoyée à un serveur dans le MVP. Toute collecte d'analytics doit être documentée et validée. |
+| NFR-09 | Fiabilité | Calculs couverts par des tests unitaires (dont tous les cas limites de §3) ; migrations de schéma IndexedDB testées. |
+| NFR-10 | Maintenabilité | TypeScript strict, lint et format automatiques, CI qui bloque la fusion si tests/lint/build échouent. |
+| NFR-11 | Compatibilité | Deux dernières versions de Chrome, Edge, Firefox, Safari (macOS et iOS), Samsung Internet. |
+| NFR-12 | Internationalisation | Textes externalisés dès le départ (pas de chaînes en dur dans les composants), même si seule la langue française est livrée au MVP. |
+
+## 5. Critères d'acceptation transverses (Definition of Done)
+
+Voir [PROJECT_RULES.md §5](../../PROJECT_RULES.md#5-definition-of-done).

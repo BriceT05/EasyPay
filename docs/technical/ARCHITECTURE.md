@@ -1,0 +1,168 @@
+# Architecture technique — EasyPay
+
+> Statut : **Proposition — aucune décision n'est définitive avant validation (voir §10)**
+> Dernière mise à jour : 2026-12-17
+> Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
+> Rédaction : Claude (développeur)
+
+## 1. Contexte et contraintes
+
+- Application web de suivi d'abonnements, saisie manuelle, calculs automatiques.
+- Première version **local-first, sans backend personnalisé** (décision de cadrage).
+- Exigences fortes : rapidité, responsive, accessibilité, maintenabilité, évolutivité vers un backend ultérieur.
+- Dépôt **public** : aucun secret, aucune donnée personnelle.
+- Équipe réduite : la simplicité et la quantité de dépendances comptent autant que la performance.
+
+## 2. Vue d'ensemble proposée
+
+```
+┌──────────────────────── Navigateur (PWA) ────────────────────────┐
+│                                                                  │
+│  UI (React + composants design system)                           │
+│     │  lit / déclenche                                           │
+│     ▼                                                            │
+│  Hooks applicatifs (features/*)  ──►  État UI (Zustand, minimal) │
+│     │                                                            │
+│     ▼                                                            │
+│  Domaine pur (TypeScript, sans React ni navigateur)              │
+│     • normalisation des coûts  • échéances  • devises  • schémas │
+│     │                                                            │
+│     ▼                                                            │
+│  Persistance (repository) ──► IndexedDB (via Dexie)              │
+│                                                                  │
+│  Service worker (cache hors ligne)                               │
+└──────────────────────────────────────────────────────────────────┘
+        ▲ fichiers statiques uniquement
+   Hébergement statique (Vercel ou équivalent)
+```
+
+Point clé : le **domaine métier est isolé** (fonctions pures, testables sans navigateur). La persistance passe par une interface `SubscriptionRepository` : remplacer IndexedDB par une API distante plus tard ne touchera ni l'UI ni les calculs.
+
+## 3. Analyse des technologies proposées
+
+| Techno proposée | Avis | Justification | Alternatives sérieuses |
+|---|---|---|---|
+| **React** | ✅ Recommandé | Écosystème le plus large (accessibilité, graphiques, tests), recrutement facile. | Svelte/SvelteKit (bundle plus léger, écosystème plus petit) ; Vue (équivalent, moins de primitives accessibles prêtes). |
+| **TypeScript** | ✅ Indispensable | Mode `strict` ; types du domaine partagés partout. | — |
+| **Vite** | ✅ Recommandé | SPA statique, build rapide, pas de serveur requis. | **Next.js** : SSR inutile sans backend ni SEO applicatif, ajoute de la complexité. À reconsidérer seulement si un site marketing + backend arrivent dans le même projet. |
+| **Tailwind CSS** | ✅ Recommandé, avec conditions | Rapide, cohérent si branché sur **nos tokens** (variables CSS). Risque : classes arbitraires qui contournent le design system → règle de lint. | CSS Modules + variables CSS (zéro dépendance, plus verbeux). |
+| **shadcn/ui** | ✅ Recommandé, avec conditions | Ce n'est pas une dépendance mais du code copié, basé sur **Radix UI** (accessibilité solide : focus, clavier, ARIA). **Risque majeur : l'aspect « shadcn par défaut » est exactement l'apparence générique que le PO veut éviter.** Les composants doivent être restylés avec nos tokens. | Radix seul + styles maison ; React Aria (Adobe, accessibilité excellente, plus verbeux) ; Mantine (complet mais style difficile à s'approprier). |
+| **Zustand** | ⚠️ Utile mais rôle réduit | Les données vivent dans IndexedDB ; les dupliquer dans un store global crée des incohérences. Recommandation : Zustand **uniquement pour l'état d'interface** (thème, filtres). Les données se lisent via les requêtes réactives de Dexie (`useLiveQuery`). Il est même possible que Zustand soit superflu (React Context suffit pour 2–3 valeurs) : à trancher en 4.0. | React Context ; TanStack Query (pertinent surtout avec une API distante). |
+| **IndexedDB** | ✅ Recommandé | Stockage durable, asynchrone, volumineux. `localStorage` est synchrone, limité, sans schéma. | localStorage (trop limité) ; OPFS + SQLite WASM (puissant, surdimensionné ici). |
+| *(ajout)* **Dexie.js** | ✅ Proposé | L'API IndexedDB brute est verbeuse et sujette aux erreurs. Dexie apporte versions de schéma, migrations, requêtes réactives. ~30 Ko gzip. | `idb` (plus léger, sans réactivité ni migrations structurées). |
+| *(ajout)* **Zod** | ✅ Proposé | Validation à chaque frontière : formulaires, **import de fichiers**, données relues depuis IndexedDB. Les types TS sont inférés des schémas. | Valibot (plus léger, API proche). |
+| **Recharts** | ✅ Acceptable | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
+| **date-fns** | ✅ Recommandé | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. | Temporal API (pas encore disponible partout) ; Day.js. |
+| **PWA** | ✅ Recommandé | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
+| **Vercel** | ✅ Acceptable | Déploiement Git simple, prévisualisation par PR. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
+
+### Outillage complémentaire proposé
+
+| Outil | Rôle |
+|---|---|
+| **Vitest** | Tests unitaires (domaine) et de composants. |
+| **Testing Library** | Tests de composants orientés utilisateur. |
+| **Playwright** + **@axe-core/playwright** | Tests de bout en bout et audit d'accessibilité automatisé (clair et sombre, mobile et desktop). |
+| **ESLint + Prettier** (ou Biome) | Qualité et format. |
+| **GitHub Actions** | CI : lint, typecheck, tests, build sur chaque PR. |
+| **Lucide** | Icônes. |
+| Bibliothèque i18n légère (ex. `i18next` ou fichiers de messages typés) | Externalisation des textes (NFR-12). À choisir en 4.0. |
+
+Chaque dépendance sera justifiée dans la PR qui l'ajoute (voir [PROJECT_RULES.md](../../PROJECT_RULES.md)).
+
+## 4. Structure du code proposée
+
+```
+src/
+├── app/            # Point d'entrée, routes, providers, layout
+├── domain/         # Métier pur : types, schémas Zod, calculs (aucun import React/DOM)
+│   ├── money/      # Montants en unités mineures, formatage, devises ISO 4217
+│   ├── billing/    # Normalisation des cycles, calcul des échéances
+│   └── subscription/
+├── data/           # Repository, Dexie, migrations, export/import
+├── features/       # dashboard/, subscriptions/, calendar/, stats/, settings/
+├── components/ui/  # Composants du design system (restylés)
+├── styles/         # Tokens CSS (clair/sombre), base
+├── i18n/           # Messages
+└── lib/            # Utilitaires génériques
+tests/e2e/          # Playwright
+```
+
+Règle de dépendance : `features → domain, data, components` ; `data → domain` ; `domain → rien`.
+
+## 5. Données
+
+- Modèle : voir [REQUIREMENTS.md §1](../product/REQUIREMENTS.md#1-modèle-de-données-dun-abonnement).
+- **Montants en entiers (unités mineures)** : élimine les erreurs d'arrondi des flottants (`0.1 + 0.2 ≠ 0.3`).
+- **Dates civiles `YYYY-MM-DD`** : évite qu'un abonnement « glisse » d'un jour selon le fuseau.
+- Préparation à la synchronisation future : UUID, `updatedAt`, suppression logique (`deletedAt`) avec purge différée, historique des changements de prix/statut (nécessaire aussi pour FR-53).
+- **Schéma versionné** (Dexie `version(n)`) ; chaque migration a un test.
+- **Export JSON** avec `schemaVersion` ; l'import valide avec Zod et refuse sans rien modifier en cas d'erreur.
+
+## 6. Sécurité (dans les limites d'une app côté client)
+
+- Aucune clé, token ou secret dans le dépôt ou le bundle. Tout ce qui est dans le bundle est public.
+- **Content Security Policy** stricte via en-têtes d'hébergement (`default-src 'self'`, pas de `unsafe-eval`). Le script anti-flash de thème doit être compatible (hash CSP).
+- Aucune injection HTML (`dangerouslySetInnerHTML` interdit sauf justification revue).
+- Fichiers importés traités comme non fiables : taille maximale, validation stricte.
+- Dépendances : versions verrouillées (lockfile), Dependabot, `npm audit` en CI.
+- **Limite assumée** : les données IndexedDB sont en clair sur l'appareil ; toute personne ayant accès à la session du navigateur peut les lire. Le chiffrement local par mot de passe est possible mais complexe (gestion de clé, perte de mot de passe = perte des données) → non recommandé pour le MVP.
+
+## 7. Performance
+
+- Code splitting par route ; Recharts et calendrier chargés à la demande.
+- Police auto-hébergée, `font-display: swap`, sous-ensemble latin.
+- Budgets vérifiés en CI (taille du bundle) et Lighthouse avant chaque jalon.
+
+## 8. Limites d'une architecture sans backend
+
+Ces limites doivent être **connues du PO et expliquées aux utilisateurs**.
+
+| Sujet | Ce qui est possible sans backend | Ce qui ne l'est pas | Solution future |
+|---|---|---|---|
+| **Synchronisation entre appareils** | Export/import manuel d'un fichier. | Synchronisation automatique ; les données d'un téléphone n'apparaissent pas sur l'ordinateur. | Backend (ex. Supabase, ou API maison) + comptes ; ou moteur de sync local-first (ex. ElectricSQL, Replicache) — à étudier. |
+| **Comptes utilisateurs** | Aucun compte (choix positif pour la vie privée). | Connexion, récupération de compte. | Fournisseur d'authentification (Supabase Auth, Clerk, Auth.js…). |
+| **Sauvegardes** | Export manuel ; rappel de sauvegarde. | Sauvegarde automatique. **Risque réel de perte** : effacement des données du navigateur, mode privé, changement d'appareil. Safari peut aussi purger le stockage d'un site non utilisé depuis 7 jours s'il n'est pas installé en PWA. `navigator.storage.persist()` réduit ce risque sans l'éliminer. | Sauvegarde serveur chiffrée. |
+| **Notifications** | Rappels visibles dans l'app ; notification système quand l'app est ouverte ; **export .ics** vers l'agenda de l'utilisateur (fiable : c'est son agenda qui alerte). | Notification fiable quand l'application est fermée : le Web Push exige un serveur d'envoi. Les API de déclenchement local (« Notification Triggers ») ont été abandonnées. Sur iOS, le push web n'existe que pour une PWA installée et nécessite aussi un serveur. | Backend + Web Push (VAPID) et/ou e-mails planifiés. |
+| **Paiements Premium** | Rien de fiable. | Encaisser un paiement et **vérifier** un droit d'accès. Tout drapeau « premium » stocké côté client se modifie en 1 minute via les outils du navigateur. Une clé de licence vérifiée côté client se partage et se contourne. | Backend + prestataire de paiement (Stripe, Paddle ; pour l'Afrique de l'Ouest, étudier Wave, Orange Money, CinetPay, PayDunya), webhooks, droits vérifiés côté serveur. |
+| **Protection des droits Premium** | — | **Aucune** protection possible. | Les fonctionnalités Premium doivent dépendre d'un service serveur (sync, rappels e-mail, sauvegarde) : ainsi, le Premium protège un **service rendu**, pas un simple affichage. |
+| **Taux de change** | Saisie manuelle par l'utilisateur, ou appel direct à une API publique gratuite depuis le navigateur. | Garantie de disponibilité, clé API privée (toute clé dans le bundle est publique). | Proxy serveur avec cache. |
+| **Analytics / support** | Outil d'analytics sans cookie appelé depuis le client (si validé). | Diagnostic des données d'un utilisateur. | — |
+
+**Conséquence recommandée** : le MVP est **entièrement gratuit**. Le Premium est conçu en même temps que le backend (phase 6), autour de services qui nécessitent réellement un serveur.
+
+## 9. Évolution vers un backend (aperçu, non décidé)
+
+L'interface `SubscriptionRepository` permet d'ajouter une implémentation distante. Options à comparer le moment venu : BaaS (Supabase : Postgres + Auth + fonctions ; Firebase) vs API maison. Recommandation préliminaire : BaaS Postgres pour la vitesse de mise en œuvre, avec règles d'accès (RLS) testées.
+
+## 10. Décisions en attente de validation
+
+| ID | Décision | Recommandation | Bloquant pour |
+|---|---|---|---|
+| D-01 | Stack front | React + TypeScript + Vite (SPA) | Phase 4.0 |
+| D-02 | Stockage | IndexedDB via Dexie | 4.2 |
+| D-03 | État global | Zustand limité à l'UI, ou aucun (Context) — à trancher en 4.0 | 4.0 |
+| D-04 | Devises : conversion | MVP : totaux par devise + taux saisis manuellement (optionnel). API de taux plus tard. | 4.1 |
+| D-05 | Langues au MVP | Français uniquement, textes externalisés ; anglais juste après le MVP (marché international) | 4.0 |
+| D-06 | Premium | Pas de Premium avant backend | Roadmap |
+| D-07 | Statut vs suivi | Garder `status` et `tracked`, rôles documentés | 4.1 |
+| D-08 | Arrondi d'affichage | Arrondi au plus proche, demi vers le pair (bancaire) | 4.1 |
+| D-09 | Hébergement | Vercel (ou Cloudflare Pages / Netlify, équivalents) | 4.0 |
+| D-10 | Police | Inter auto-hébergée | 3 |
+| D-11 | Ton | Vouvoiement | 3 |
+| D-12 | **Nom du produit** | « EasyPay » suggère un service de **paiement** (ce que le produit n'est pas) et est déjà utilisé par plusieurs sociétés de paiement → risque de confusion et de conflit de marque. Recommandation : vérification de marque (INPI/EUIPO/OAPI) avant tout lancement public, envisager un nom orienté « abonnements ». | Lancement public |
+| D-13 | Licence du dépôt | Dépôt public sans licence = tous droits réservés (souvent l'intention pour un produit commercial). À confirmer explicitement. | Aucun |
+| D-14 | Analytics | Aucun au MVP, ou outil sans cookie (Plausible, Umami, Vercel Analytics) après validation | 4.6 |
+| D-15 | Gestionnaire de paquets | pnpm (rapide, strict) ou npm (par défaut) | 4.0 |
+
+## 11. Risques techniques
+
+| Risque | Impact | Probabilité | Atténuation |
+|---|---|---|---|
+| Erreurs de calcul (flottants, fins de mois, fuseaux) | Élevé (perte de confiance) | Moyenne | Entiers, dates civiles, tests exhaustifs du domaine écrits en premier. |
+| Perte des données locales | Élevé | Moyenne | `storage.persist()`, rappel d'export, message clair, installation PWA encouragée. |
+| Attente d'utilisateurs de rappels « comme une vraie app » | Moyen | Élevée | Export .ics mis en avant, limites expliquées dans l'interface. |
+| Interface générique (look shadcn par défaut) | Moyen | Élevée | Tokens propres, maquettes validées avant code, revue design. |
+| Migrations de schéma cassantes | Élevé | Faible | Versionnement Dexie, tests de migration, export avant migration majeure. |
+| Poids du bundle (graphiques, calendrier) | Moyen | Moyenne | Lazy loading, budget en CI. |
+| Monétisation impossible en local-first | Élevé (business) | Certaine | Assumé : Premium lié au backend. |
