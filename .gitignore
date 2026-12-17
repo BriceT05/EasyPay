@@ -1,0 +1,21 @@
+# Dépendances et builds
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Variables d'environnement (ne jamais committer de secrets)
+.env
+.env.*
+!.env.example
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Journaux
+*.log
