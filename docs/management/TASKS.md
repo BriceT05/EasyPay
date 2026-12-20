@@ -17,7 +17,7 @@
 | ID | Tâche | Prio | Responsable | Statut |
 |---|---|---|---|---|
 | T-010 | Relire et valider les documents | P0 | PO + PM | ⬜ |
-| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 approuvée le 2026-12-20 (React natif + Zustand) ; D-04 approuvée le 2026-12-20 (totaux par devise, conversion manuelle facultative) ; documentation mise en cohérence avec D-01 à D-04 le 2026-12-20 ; D-05 approuvée le 2026-12-20 (français et anglais dès le MVP) ; D-06 approuvée le 2026-12-20 (MVP gratuit, Premium préparé pour le backend) ; D-07 approuvée le 2026-12-20 (`status` et `tracked` distincts) ; D-08 approuvée le 2026-12-20 (calculs exacts, arrondi Half Even au résultat final) ; D-09 approuvée le 2026-12-20 (Cloudflare Pages) ; D-10 approuvée le 2026-12-20 (Inter auto-hébergée) ; D-11 approuvée le 2026-12-20 (ton professionnel, vouvoiement) ; D-12 approuvée le 2026-12-20 (« EasyPay » nom de travail provisoire, nouvelle identité à rechercher) ; D-13 approuvée le 2026-12-20 (aucune licence pour le moment) ; D-14 approuvée le 2026-12-20 (aucun outil d'analytics au MVP) ; D-15 à trancher | P0 | PO | 🟦 |
+| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 approuvée le 2026-12-20 (React natif + Zustand) ; D-04 approuvée le 2026-12-20 (totaux par devise, conversion manuelle facultative) ; documentation mise en cohérence avec D-01 à D-04 le 2026-12-20 ; D-05 approuvée le 2026-12-20 (français et anglais dès le MVP) ; D-06 approuvée le 2026-12-20 (MVP gratuit, Premium préparé pour le backend) ; D-07 approuvée le 2026-12-20 (`status` et `tracked` distincts) ; D-08 approuvée le 2026-12-20 (calculs exacts, arrondi Half Even au résultat final) ; D-09 approuvée le 2026-12-20 (Cloudflare Pages) ; D-10 approuvée le 2026-12-20 (Inter auto-hébergée) ; D-11 approuvée le 2026-12-20 (ton professionnel, vouvoiement) ; D-12 approuvée le 2026-12-20 (« EasyPay » nom de travail provisoire, nouvelle identité à rechercher) ; D-13 approuvée le 2026-12-20 (aucune licence pour le moment) ; D-14 approuvée le 2026-12-20 (aucun outil d'analytics au MVP) ; D-15 approuvée le 2026-12-20 (pnpm) ; **toutes les décisions D-01 à D-15 sont tranchées** | P0 | PO | ✅ |
 | T-012 | Rechercher une nouvelle identité (« EasyPay » abandonné comme nom définitif, D-12) puis vérifier marques et domaines du nom choisi par le PO | P0 avant lancement public | PO | ⬜ |
 | T-013 | Analyse concurrentielle courte (5 produits) | P1 | PM / Dev | ⬜ |
 | T-014 | Valider les personas par 3–5 entretiens utilisateurs | P1 | PO | ⬜ |
@@ -38,7 +38,7 @@
 
 | ID | Tâche | Exigences | Prio | Statut |
 |---|---|---|---|---|
-| T-100 | Socle : Vite + TS strict, lint, format, Vitest, Playwright, CI GitHub Actions | NFR-10 | P0 | ⏸ |
+| T-100 | Socle : Vite + TS strict, lint, format, Vitest, Playwright, CI GitHub Actions — avec pnpm (D-15) ; versions de Node.js et pnpm à proposer et documenter au préalable | NFR-10 | P0 | ⏸ |
 | T-101 | Tokens CSS clair/sombre + bascule de thème sans flash | NFR-05, FR-63 | P0 | ⏸ |
 | T-102 | Déploiement sur Cloudflare Pages depuis `main` (D-09) + en-têtes CSP | NFR-07 | P0 | ⏸ |
 | T-110 | Domaine `money` : unités mineures, ISO 4217, formatage | FR-23 | P0 | ⏸ |

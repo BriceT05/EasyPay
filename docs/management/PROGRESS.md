@@ -7,11 +7,28 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-14 approuvées le 2026-12-20 ; D-15 reste à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; relecture finale des documents (T-010) et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-15
+
+**Décision**
+- **D-15 (gestionnaire de paquets) approuvée officiellement par le Product Owner** le 2026-12-20 : **option B, pnpm**. pnpm est le gestionnaire officiel ; `pnpm-lock.yaml` sera versionné ; installations et scripts (développement, tests, vérifications, build) avec pnpm ; npm et Yarn non utilisés ; versions de Node.js et pnpm à définir et documenter avant le démarrage du développement, sans être fixées par cette décision. Détail : [ARCHITECTURE.md §10.15](../technical/ARCHITECTURE.md#1015-d-15--gestionnaire-de-paquets--approuvée).
+- **Toutes les décisions D-01 à D-15 sont désormais approuvées.**
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-15, §10.15), TASKS (T-011 passée à ✅, T-100 précisée).
+- Corrections documentaires autorisées par le PO : §10.1 (D-09 n'est plus indiquée comme ouverte) et §10.9 point 6 (D-14 n'est plus indiquée comme en attente). Aucune décision modifiée.
+- Points signalés comme **propositions à valider** : versions de Node.js et pnpm, protection contre l'usage de npm ou Yarn, mention `npm audit` du §6.
+
+**État**
+- **Aucun `package.json` ni `pnpm-lock.yaml`** ; aucune installation ni configuration de Node.js ou de pnpm ; **aucun développement applicatif commencé**.
+
+**Prochaine étape**
+- Relecture et validation de fin de phase 2 par le PO et le chef de projet (T-010), avant toute phase 3.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-14
 

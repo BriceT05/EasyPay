@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20), D-13 (licence du dépôt, 2026-12-20) et D-14 (analytics, 2026-12-20) sont **approuvées** ; la décision D-15 reste une proposition à valider (voir §10)
+> Statut : **Décisions D-01 à D-15 approuvées** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20), D-13 (licence du dépôt, 2026-12-20), D-14 (analytics, 2026-12-20) et D-15 (gestionnaire de paquets, 2026-12-20) sont **approuvées** (voir §10) ; aucune décision du registre ne reste en attente. Le document reste soumis à la relecture de fin de phase 2 (T-010)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -155,7 +155,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-12 | **Nom du produit** | ✅ **APPROUVÉE** le 2026-12-20 (option B) : « EasyPay » est **abandonné comme nom définitif** ; il reste un **nom de travail provisoire**. Une nouvelle identité sera recherchée et choisie ultérieurement par le PO, après vérification des marques et domaines. Détail en §10.12. | Lancement public |
 | D-13 | Licence du dépôt | ✅ **APPROUVÉE** le 2026-12-20 (option D) : **aucune licence pour le moment** ; le dépôt peut rester public, aucun fichier de licence open source n'est ajouté, tous droits réservés au titulaire des droits d'auteur. Détail en §10.13. | Aucun |
 | D-14 | Analytics | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **aucun outil d'analytics au MVP**, aucun suivi statistique des visiteurs ni collecte comportementale par un tiers ; toute intégration future exigera une nouvelle décision du PO. Détail en §10.14. | 4.6 |
-| D-15 | Gestionnaire de paquets | pnpm (rapide, strict) ou npm (par défaut) | 4.0 |
+| D-15 | Gestionnaire de paquets | ✅ **APPROUVÉE** le 2026-12-20 (option B) : **pnpm**, gestionnaire officiel du projet ; `pnpm-lock.yaml` versionné ; npm et Yarn non utilisés ; versions de Node.js et pnpm à fixer avant l'initialisation technique. Détail en §10.15. | 4.0 |
 
 ### 10.1 D-01 — Stack front : APPROUVÉE
 
@@ -176,7 +176,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
      - **Logique métier** (`domain/`) : fonctions TypeScript pures (calculs, validation, devises, échéances). Elle ne dépend ni de React ni du navigateur et est testable isolément.
      - **Couche de stockage** (`data/`) : persistance derrière une interface de repository. On peut remplacer le stockage sans modifier l'interface ni la logique métier.
   3. **Règle de dépendance** : l'interface dépend du métier et du stockage ; le stockage dépend du métier ; le métier ne dépend de rien.
-- **Hors périmètre de cette décision** : le choix du stockage (D-02, approuvée depuis, §10.2), de la gestion d'état (D-03, approuvée depuis, §10.3), de l'hébergement (D-09) et du gestionnaire de paquets (D-15). D-09 et D-15 restent ouvertes.
+- **Hors périmètre de cette décision** : le choix du stockage (D-02, approuvée depuis, §10.2), de la gestion d'état (D-03, approuvée depuis, §10.3), de l'hébergement (D-09, approuvée depuis, §10.9) et du gestionnaire de paquets (D-15, approuvée depuis, §10.15).
 
 ### 10.2 D-02 — Stockage local : APPROUVÉE
 
@@ -425,7 +425,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   3. **Domaine personnalisé** : nom et achat à décider, en lien avec la vérification du nom du produit (D-12, T-012). En attendant, l'adresse fournie par Cloudflare Pages peut servir.
   4. **Configuration des en-têtes et du routage SPA** (fichiers de configuration de Cloudflare Pages, comportement des routes inconnues, mise en cache du service worker de la PWA) : à définir et vérifier lors de la mise en place.
   5. **Limites et conditions de l'offre gratuite** : à vérifier dans la documentation officielle de Cloudflare au moment de la configuration ; aucun chiffre n'est fixé ici.
-  6. **Mesure d'audience** : relève de D-14, toujours en attente ; l'adoption de Cloudflare Pages ne vaut pas adoption d'un outil d'analytics Cloudflare.
+  6. **Mesure d'audience** : relève de D-14, approuvée depuis (aucun outil d'analytics au MVP, §10.14) ; l'adoption de Cloudflare Pages ne vaut pas adoption d'un outil d'analytics Cloudflare.
 - **Hors périmètre de cette décision** : toute configuration réelle de Cloudflare Pages, Cloudflare Workers et les autres services Cloudflare, le choix du backend futur, et les décisions D-10 à D-15.
 
 ### 10.10 D-10 — Police de caractères : APPROUVÉE
@@ -589,6 +589,35 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   2. **Réglages de l'hébergeur** : vérifier lors de la configuration de Cloudflare Pages (T-102) qu'aucun outil d'analytics n'est activé par défaut côté client.
   3. **Mention dans l'interface ou une page de confidentialité** indiquant l'absence de suivi : à décider avec les textes (phase 3).
 - **Hors périmètre de cette décision** : le suivi d'erreurs externe, le gestionnaire de paquets (D-15) et tout futur backend.
+
+### 10.15 D-15 — Gestionnaire de paquets : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option B — pnpm**.
+- **Règles approuvées** :
+  1. **pnpm** est le **gestionnaire de paquets officiel** du projet.
+  2. Le fichier **`pnpm-lock.yaml` sera versionné** dans Git.
+  3. Les **installations de dépendances** devront utiliser pnpm.
+  4. **npm et Yarn ne seront pas utilisés** comme gestionnaires de paquets du projet.
+  5. Les scripts de **développement, de test, de vérification et de build** seront exécutés avec pnpm.
+  6. Les **versions de Node.js et de pnpm** devront être **définies et documentées avant le démarrage du développement**.
+- **Justification** : pnpm offre une gestion stricte des dépendances (un paquet ne peut utiliser que les dépendances qu'il déclare), de bonnes performances d'installation et une utilisation optimisée de l'espace disque.
+- **Versions** : **aucune version de Node.js ni de pnpm n'est fixée par cette décision.** Leur choix précis sera fait avant l'initialisation technique du projet (phase 4.0, T-100) et soumis au PO.
+- **Cohérence avec les décisions approuvées** :
+  - **D-01** : React, TypeScript et Vite s'installent et s'exécutent avec pnpm.
+  - **D-09** : le build déployé sur Cloudflare Pages devra utiliser pnpm et le fichier `pnpm-lock.yaml` ; la manière de le faire dépend du mode de déploiement encore à valider (§10.9, point 1).
+  - **D-13** : chaque dépendance installée avec pnpm conserve sa propre licence ; la justification exigée pour toute nouvelle dépendance reste obligatoire ([PROJECT_RULES.md §6](../../PROJECT_RULES.md#6-règles-de-code)).
+  - **D-14** : aucune bibliothèque d'analytics n'est installée.
+  - **D-02 à D-08, D-10 à D-12** : sans effet.
+- **Conséquences** :
+  - La CI GitHub Actions (§3) et les vérifications locales avant commit utiliseront pnpm.
+  - Le contrôle des vulnérabilités des dépendances (§6) se fera avec l'outil d'audit de pnpm.
+  - **Aucun `package.json`, aucun `pnpm-lock.yaml`, aucune installation ni configuration de Node.js ou de pnpm n'est faite à ce stade.**
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Versions de Node.js et de pnpm** et leur mode de fixation (par exemple le champ `packageManager` de `package.json`, un fichier de version de Node.js, le champ `engines`) : à proposer lors de T-100.
+  2. **Empêcher l'usage accidentel de npm ou Yarn** (vérification au moment de l'installation) : à proposer lors de T-100.
+  3. **Mention `npm audit` du §6** : à remplacer par l'équivalent pnpm lors de la mise en place de la CI ; non modifiée ici pour rester dans le périmètre de la décision.
+- **Hors périmètre de cette décision** : l'initialisation technique du projet (phase 4.0), le choix des versions et toute nouvelle dépendance.
 
 ## 11. Risques techniques
 
