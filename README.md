@@ -48,4 +48,4 @@ Ce dépôt est public. N'y ajoutez jamais de mot de passe, clé API, token ni do
 
 ## Licence
 
-Non définie (décision D-13). En l'absence de licence, tous droits réservés.
+Aucune licence pour le moment (décision D-13, approuvée le 2026-12-20 — voir [ARCHITECTURE.md §10.13](docs/technical/ARCHITECTURE.md#1013-d-13--licence-du-dépôt--approuvée)). Le dépôt est public, mais sa publication n'autorise ni la réutilisation, ni la modification, ni la redistribution du code : tous droits réservés au titulaire des droits d'auteur, sous réserve des droits prévus par la loi. Les dépendances conservent leurs propres licences.

@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20) et D-12 (nom du produit, 2026-12-20) sont **approuvées** ; les décisions D-13 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20) et D-13 (licence du dépôt, 2026-12-20) sont **approuvées** ; les décisions D-14 et D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -153,7 +153,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-10 | Police | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Inter auto-hébergée**, police principale, sans service tiers, licence SIL OFL 1.1 conservée avec les fichiers. Détail en §10.10. | 3 |
 | D-11 | Ton | ✅ **APPROUVÉE** le 2026-12-20 (option A) : ton **professionnel et formel**, **vouvoiement** systématique en français, formulations claires et courtoises, cohérence entre français et anglais. Détail en §10.11. | 3 |
 | D-12 | **Nom du produit** | ✅ **APPROUVÉE** le 2026-12-20 (option B) : « EasyPay » est **abandonné comme nom définitif** ; il reste un **nom de travail provisoire**. Une nouvelle identité sera recherchée et choisie ultérieurement par le PO, après vérification des marques et domaines. Détail en §10.12. | Lancement public |
-| D-13 | Licence du dépôt | Dépôt public sans licence = tous droits réservés (souvent l'intention pour un produit commercial). À confirmer explicitement. | Aucun |
+| D-13 | Licence du dépôt | ✅ **APPROUVÉE** le 2026-12-20 (option D) : **aucune licence pour le moment** ; le dépôt peut rester public, aucun fichier de licence open source n'est ajouté, tous droits réservés au titulaire des droits d'auteur. Détail en §10.13. | Aucun |
 | D-14 | Analytics | Aucun au MVP, ou outil sans cookie (Plausible, Umami, Vercel Analytics) après validation | 4.6 |
 | D-15 | Gestionnaire de paquets | pnpm (rapide, strict) ou npm (par défaut) | 4.0 |
 
@@ -525,6 +525,37 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   4. **Renommage éventuel du dépôt** après le choix du nom : décision du PO.
   5. **Périmètre de la vérification** (offices de marques, extensions de domaine, réseaux sociaux) : la ligne initiale citait INPI, EUIPO et OAPI ; périmètre exact à fixer par le PO.
 - **Hors périmètre de cette décision** : le choix du nouveau nom, la licence du dépôt (D-13) et les décisions D-13 à D-15.
+
+### 10.13 D-13 — Licence du dépôt : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option D — aucune licence pour le moment**.
+- **Règles approuvées** :
+  1. Le dépôt GitHub **peut rester public**.
+  2. **Aucun fichier de licence open source** n'est ajouté au dépôt.
+  3. La publication du code **ne constitue pas une autorisation générale** de réutilisation, de modification ou de redistribution.
+  4. **Tous les droits restent réservés au titulaire des droits d'auteur**, sous réserve des droits prévus par la loi et des licences des dépendances.
+  5. Les **dépendances conservent leurs propres licences**.
+  6. Une licence pourra être envisagée **ultérieurement**, après **décision explicite du Product Owner**.
+- **Justification** : le modèle économique et l'identité du produit ne sont pas encore fixés (D-06, D-12). Ne choisir aucune licence pour l'instant laisse toutes les options ouvertes, alors qu'une licence open source accordée ne pourrait pas être retirée pour les versions déjà publiées.
+- **Portée et limites** :
+  - Cette décision concerne **uniquement le droit d'auteur sur le contenu du dépôt** (code et documentation).
+  - Elle **ne protège ni la marque, ni le nom commercial, ni les idées** du produit. Le nom fait l'objet de D-12 et de la tâche T-012.
+  - Un dépôt public reste **lisible et copiable techniquement** par tous ; l'absence de licence n'empêche pas l'accès au code, elle n'en autorise simplement pas la réutilisation.
+  - Les conditions d'utilisation de GitHub s'appliquent au dépôt public (par exemple, la possibilité pour d'autres utilisateurs de consulter le dépôt et d'en créer une copie sur GitHub).
+- **Cohérence avec les décisions approuvées** :
+  - **D-10** : la licence SIL OFL 1.1 d'Inter s'applique aux fichiers de police et sera conservée avec eux ; elle ne s'étend pas au reste du dépôt.
+  - **D-01, D-02, D-03** : les bibliothèques retenues (React, Vite, Dexie, Zustand, etc.) gardent leurs licences ; leur compatibilité est vérifiée à chaque ajout de dépendance ([PROJECT_RULES.md §6](../../PROJECT_RULES.md#6-règles-de-code)).
+  - **D-06 / D-12** : sans incidence immédiate ; une licence future devra rester compatible avec le modèle économique et le nom retenus.
+  - **D-04, D-05, D-07, D-08, D-09, D-11** : sans effet.
+- **Conséquences** :
+  - Aucun fichier `LICENSE` n'est créé.
+  - Le README indique que le dépôt n'a pas de licence et que tous les droits sont réservés.
+  - Les contributions externes ne sont pas prévues ; leur accueil éventuel demanderait une décision du PO.
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Identification du titulaire des droits** (personne ou structure) dans le README ou une mention de droits d'auteur : à préciser par le PO.
+  2. **Liste des licences des dépendances** (fichier de notices tierces) à fournir avec l'application lors de la phase 4 : format et emplacement à définir.
+- **Hors périmètre de cette décision** : la protection de la marque et du nom (D-12, T-012), la mesure d'audience (D-14) et le gestionnaire de paquets (D-15).
 
 ## 11. Risques techniques
 

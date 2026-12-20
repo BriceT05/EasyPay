@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-12 approuvées le 2026-12-20 ; D-13 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-13 approuvées le 2026-12-20 ; D-14 et D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-13
+
+**Décision**
+- **D-13 (licence du dépôt) approuvée officiellement par le Product Owner** le 2026-12-20 : **option D, aucune licence pour le moment**. Le dépôt peut rester public ; aucun fichier de licence open source n'est ajouté ; la publication n'autorise ni réutilisation, ni modification, ni redistribution ; tous droits réservés au titulaire des droits d'auteur, sous réserve de la loi et des licences des dépendances, qui conservent les leurs ; une licence pourra être envisagée plus tard sur décision explicite du PO. Cette décision ne protège ni la marque, ni le nom, ni les idées du produit. Détail : [ARCHITECTURE.md §10.13](../technical/ARCHITECTURE.md#1013-d-13--licence-du-dépôt--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-13, §10.13), README (section Licence), TASKS (T-011, T-015 passée à ✅).
+- Points signalés comme **propositions à valider** : identification du titulaire des droits, notices des licences tierces.
+
+**État**
+- **Aucun fichier `LICENSE` créé** ; **aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-14.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-12
 
