@@ -47,7 +47,7 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 | **Vite** | ✅ Recommandé | SPA statique, build rapide, pas de serveur requis. | **Next.js** : SSR inutile sans backend ni SEO applicatif, ajoute de la complexité. À reconsidérer seulement si un site marketing + backend arrivent dans le même projet. |
 | **Tailwind CSS** | ✅ Recommandé, avec conditions | Rapide, cohérent si branché sur **nos tokens** (variables CSS). Risque : classes arbitraires qui contournent le design system → règle de lint. | CSS Modules + variables CSS (zéro dépendance, plus verbeux). |
 | **shadcn/ui** | ✅ Recommandé, avec conditions | Ce n'est pas une dépendance mais du code copié, basé sur **Radix UI** (accessibilité solide : focus, clavier, ARIA). **Risque majeur : l'aspect « shadcn par défaut » est exactement l'apparence générique que le PO veut éviter.** Les composants doivent être restylés avec nos tokens. | Radix seul + styles maison ; React Aria (Adobe, accessibilité excellente, plus verbeux) ; Mantine (complet mais style difficile à s'approprier). |
-| **Zustand** | ⚠️ Utile mais rôle réduit | Les données vivent dans IndexedDB ; les dupliquer dans un store global crée des incohérences. Recommandation : Zustand **uniquement pour l'état d'interface** (thème, filtres). Les données se lisent via les requêtes réactives de Dexie (`useLiveQuery`). Il est même possible que Zustand soit superflu (React Context suffit pour 2–3 valeurs) : à trancher en 4.0. | React Context ; TanStack Query (pertinent surtout avec une API distante). |
+| **Zustand** | ⚠️ Utile mais rôle réduit | Les données vivent dans IndexedDB ; les dupliquer dans un store global crée des incohérences. Recommandation : Zustand **uniquement pour l'état d'interface** (thème, filtres). Les données se lisent via les requêtes réactives de Dexie (`useLiveQuery`). *Analyse initiale : Zustand pouvait s'avérer superflu (React Context suffit pour 2–3 valeurs).* D-03 (§10.3) a depuis retenu Zustand pour l'état d'interface partagé. | React Context ; TanStack Query (pertinent surtout avec une API distante). |
 | **IndexedDB** | ✅ Recommandé | Stockage durable, asynchrone, volumineux. `localStorage` est synchrone, limité, sans schéma. | localStorage (trop limité) ; OPFS + SQLite WASM (puissant, surdimensionné ici). |
 | *(ajout)* **Dexie.js** | ✅ Proposé | L'API IndexedDB brute est verbeuse et sujette aux erreurs. Dexie apporte versions de schéma, migrations, requêtes réactives. ~30 Ko gzip. | `idb` (plus léger, sans réactivité ni migrations structurées). |
 | *(ajout)* **Zod** | ✅ Proposé | Validation à chaque frontière : formulaires, **import de fichiers**, données relues depuis IndexedDB. Les types TS sont inférés des schémas. | Valibot (plus léger, API proche). |
@@ -107,7 +107,7 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
 - **Content Security Policy** stricte via en-têtes d'hébergement (`default-src 'self'`, pas de `unsafe-eval`). Le script anti-flash de thème doit être compatible (hash CSP).
 - Aucune injection HTML (`dangerouslySetInnerHTML` interdit sauf justification revue).
 - Fichiers importés traités comme non fiables : taille maximale, validation stricte.
-- Dépendances : versions verrouillées (lockfile), Dependabot, `npm audit` en CI.
+- Dépendances : versions verrouillées (lockfile), Dependabot, `pnpm audit` en CI (D-15).
 - **Limite assumée** : les données IndexedDB sont en clair sur l'appareil ; toute personne ayant accès à la session du navigateur peut les lire. Le chiffrement local par mot de passe est possible mais complexe (gestion de clé, perte de mot de passe = perte des données) → non recommandé pour le MVP.
 
 ## 7. Performance
@@ -137,7 +137,7 @@ Ces limites doivent être **connues du PO et expliquées aux utilisateurs**.
 
 L'interface `SubscriptionRepository` permet d'ajouter une implémentation distante. Options à comparer le moment venu : BaaS (Supabase : Postgres + Auth + fonctions ; Firebase) vs API maison. Recommandation préliminaire : BaaS Postgres pour la vitesse de mise en œuvre, avec règles d'accès (RLS) testées.
 
-## 10. Décisions en attente de validation
+## 10. Registre des décisions techniques
 
 | ID | Décision | Recommandation | Bloquant pour |
 |---|---|---|---|
@@ -224,7 +224,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Le schéma du §2 reste valable : Zustand est limité à l'état d'interface, de façon minimale.
   - La séparation en trois couches (D-01) est préservée : Zustand appartient à la couche interface ; la logique métier ne dépend ni de React ni de Zustand.
   - La structure détaillée des stores n'est **pas définie par cette décision** : elle sera établie lors du développement, uniquement pour les besoins avérés. L'installation de Zustand interviendra à ce moment, avec la justification prévue par les règles du projet.
-- **Hors périmètre de cette décision** : la structure détaillée des stores, le mécanisme de lecture réactive des données Dexie dans l'interface, la gestion des devises (D-04, approuvée depuis, §10.4) et les décisions D-05 à D-15, qui restent en attente.
+- **Hors périmètre de cette décision** : la structure détaillée des stores, le mécanisme de lecture réactive des données Dexie dans l'interface, la gestion des devises (D-04, approuvée depuis, §10.4) et les décisions D-05 à D-15 (approuvées depuis, §10.5 à §10.15).
 
 ### 10.4 D-04 — Gestion des devises : APPROUVÉE
 
@@ -285,7 +285,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   4. **Format régional** : suivre la langue choisie, ou permettre de le choisir séparément (FR-64 mentionne « format régional » ; exemple : français avec conventions du Sénégal ou de la France). À valider.
   5. **Mécanisme de conservation du choix** : lecture du paramètre au démarrage sans afficher brièvement la mauvaise langue (le stockage IndexedDB étant asynchrone). À traiter en conception technique.
   6. **Repli en cas de traduction manquante** : langue de repli à désigner.
-- **Hors périmètre de cette décision** : les langues autres que le français et l'anglais, la traduction des données saisies par l'utilisateur (noms d'abonnements, notes) et les décisions D-06 à D-15.
+- **Hors périmètre de cette décision** : les langues autres que le français et l'anglais, la traduction des données saisies par l'utilisateur (noms d'abonnements, notes) et les décisions D-06 à D-15 (approuvées depuis, §10.6 à §10.15).
 
 ### 10.6 D-06 — Modèle économique Premium : APPROUVÉE
 
@@ -315,7 +315,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   2. **Tarifs, périodicité et éventuelle période d'essai** : non définis.
   3. **Prestataire de paiement** : les pistes citées en §8 (Stripe, Paddle ; Wave, Orange Money, CinetPay, PayDunya pour l'Afrique de l'Ouest) sont des **propositions à étudier**, non retenues.
   4. **Moment et forme de la spécification du modèle commercial** (principe 6) : à planifier par le PO, au plus tard avec le cadrage du backend (phase 6).
-- **Hors périmètre de cette décision** : le choix d'un backend (§9), la tarification, le prestataire de paiement et les décisions D-07 à D-15.
+- **Hors périmètre de cette décision** : le choix d'un backend (§9), la tarification, le prestataire de paiement et les décisions D-07 à D-15 (approuvées depuis, §10.7 à §10.15).
 
 ### 10.7 D-07 — Statut et suivi des abonnements : APPROUVÉE
 
@@ -350,7 +350,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   5. **Filtre par suivi** dans la liste (FR-15 ne prévoit qu'un filtre par statut/catégorie) et affichage par défaut des abonnements non suivis. À valider.
   6. **Historique** : principe 4 évoque la conservation de l'historique ; l'historique détaillé des modifications relève de FR-53 (priorité S) et du §5. Aucune règle supplémentaire n'est fixée ici.
   7. **Valeurs par défaut à la création** : proposition, `status = active` et `tracked = true`. À valider.
-- **Hors périmètre de cette décision** : tout champ `archived`, la suppression (FR-12, inchangée) et les décisions D-08 à D-15.
+- **Hors périmètre de cette décision** : tout champ `archived`, la suppression (FR-12, inchangée) et les décisions D-08 à D-15 (approuvées depuis, §10.8 à §10.15).
 
 ### 10.8 D-08 — Règles d'arrondi financier : APPROUVÉE
 
@@ -391,7 +391,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   4. **Formatage** : l'arrondi par défaut de `Intl.NumberFormat` n'est pas Half Even. Proposition : le domaine fournit au formatage un entier en unités mineures déjà arrondi, pour que l'affichage ne réarrondisse jamais. À valider.
   5. **Taux de change manuels (D-04)** : précision maximale d'un taux saisi et représentation exacte de ce taux. À préciser avec la structure des données de taux.
   6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : hors du champ de D-08 ; règle d'arrondi à définir si nécessaire.
-- **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15.
+- **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15 (approuvées depuis, §10.9 à §10.15).
 
 ### 10.9 D-09 — Hébergement : APPROUVÉE
 
@@ -426,7 +426,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   4. **Configuration des en-têtes et du routage SPA** (fichiers de configuration de Cloudflare Pages, comportement des routes inconnues, mise en cache du service worker de la PWA) : à définir et vérifier lors de la mise en place.
   5. **Limites et conditions de l'offre gratuite** : à vérifier dans la documentation officielle de Cloudflare au moment de la configuration ; aucun chiffre n'est fixé ici.
   6. **Mesure d'audience** : relève de D-14, approuvée depuis (aucun outil d'analytics au MVP, §10.14) ; l'adoption de Cloudflare Pages ne vaut pas adoption d'un outil d'analytics Cloudflare.
-- **Hors périmètre de cette décision** : toute configuration réelle de Cloudflare Pages, Cloudflare Workers et les autres services Cloudflare, le choix du backend futur, et les décisions D-10 à D-15.
+- **Hors périmètre de cette décision** : toute configuration réelle de Cloudflare Pages, Cloudflare Workers et les autres services Cloudflare, le choix du backend futur, et les décisions D-10 à D-15 (approuvées depuis, §10.10 à §10.15).
 
 ### 10.10 D-10 — Police de caractères : APPROUVÉE
 
@@ -455,7 +455,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   2. **Sous-ensemble de caractères** : §7 propose un sous-ensemble latin ; à vérifier qu'il couvre le français, l'anglais et les symboles monétaires affichés.
   3. **Stratégie de chargement** : `font-display: swap` (proposé en §7), préchargement éventuel, et pile de polices de repli à définir pour limiter le décalage visuel.
   4. **Source des fichiers** : distribution officielle d'Inter, version à figer ; emplacement exact des fichiers et de la licence dans le projet.
-- **Hors périmètre de cette décision** : l'échelle typographique et les graisses (déjà proposées dans DESIGN_SYSTEM §2), le ton éditorial (D-11) et les décisions D-11 à D-15.
+- **Hors périmètre de cette décision** : l'échelle typographique et les graisses (déjà proposées dans DESIGN_SYSTEM §2), le ton éditorial (D-11) et les décisions D-11 à D-15 (approuvées depuis, §10.11 à §10.15).
 
 ### 10.11 D-11 — Ton rédactionnel : APPROUVÉE
 
@@ -492,7 +492,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Points restant à préciser (propositions, non approuvées)** :
   1. **Variante d'anglais** (américain ou britannique) pour l'orthographe et les formats de date.
   2. **Glossaire bilingue** des termes fixes (*abonnement / subscription*, *prochaine échéance / next renewal*, etc.), à établir avec les maquettes.
-- **Hors périmètre de cette décision** : le nom du produit (D-12) et les décisions D-12 à D-15.
+- **Hors périmètre de cette décision** : le nom du produit (D-12) et les décisions D-12 à D-15 (approuvées depuis, §10.12 à §10.15).
 
 ### 10.12 D-12 — Nom du produit : APPROUVÉE
 
@@ -524,7 +524,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   3. **Identifiants techniques dérivés du nom** (nom de la base IndexedDB, format ou nom des fichiers d'export) : proposition, utiliser des identifiants neutres, indépendants du nom commercial, afin qu'un changement de nom n'impose pas de migration. À valider avant l'implémentation.
   4. **Renommage éventuel du dépôt** après le choix du nom : décision du PO.
   5. **Périmètre de la vérification** (offices de marques, extensions de domaine, réseaux sociaux) : la ligne initiale citait INPI, EUIPO et OAPI ; périmètre exact à fixer par le PO.
-- **Hors périmètre de cette décision** : le choix du nouveau nom, la licence du dépôt (D-13) et les décisions D-13 à D-15.
+- **Hors périmètre de cette décision** : le choix du nouveau nom, la licence du dépôt (D-13) et les décisions D-13 à D-15 (approuvées depuis, §10.13 à §10.15).
 
 ### 10.13 D-13 — Licence du dépôt : APPROUVÉE
 
@@ -616,7 +616,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Points restant à décider (propositions, non approuvées)** :
   1. **Versions de Node.js et de pnpm** et leur mode de fixation (par exemple le champ `packageManager` de `package.json`, un fichier de version de Node.js, le champ `engines`) : à proposer lors de T-100.
   2. **Empêcher l'usage accidentel de npm ou Yarn** (vérification au moment de l'installation) : à proposer lors de T-100.
-  3. **Mention `npm audit` du §6** : à remplacer par l'équivalent pnpm lors de la mise en place de la CI ; non modifiée ici pour rester dans le périmètre de la décision.
+  3. **Mention `npm audit` du §6** : corrigée le 2026-12-20 lors de la mise en cohérence finale ; le §6 mentionne désormais `pnpm audit`.
 - **Hors périmètre de cette décision** : l'initialisation technique du projet (phase 4.0), le choix des versions et toute nouvelle dépendance.
 
 ## 11. Risques techniques

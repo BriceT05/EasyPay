@@ -19,7 +19,7 @@ Le travail courant se fait **directement sur la branche `main`**, sans branche n
 1. **Pas de développement sans spécification validée** (exigence `FR-xx`/`NFR-xx` + critères d'acceptation).
 2. Avant chaque tâche : récupérer la dernière version de `main` et lire la documentation concernée.
 3. Réaliser **uniquement** la tâche demandée : aucun changement hors du périmètre.
-4. **Aucun changement architectural ou produit majeur sans validation du Product Owner.** Les décisions sont tracées dans [ARCHITECTURE.md §10](docs/technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation) (statut, date, décideur).
+4. **Aucun changement architectural ou produit majeur sans validation du Product Owner.** Les décisions sont tracées dans [ARCHITECTURE.md §10](docs/technical/ARCHITECTURE.md#10-registre-des-décisions-techniques) (statut, date, décideur).
 5. Lancer les **tests et vérifications appropriés avant chaque commit**, et vérifier précisément les fichiers modifiés.
 6. **Aucun push si une vérification échoue** : corriger d'abord, ou s'arrêter et signaler le blocage.
 7. **Une tâche terminée = un commit** au format Conventional Commits, poussé sur `main`.

@@ -281,6 +281,6 @@
 - Aucun code, aucune dépendance installée, aucun backend, aucun paiement.
 
 **Points en attente**
-- 15 décisions (D-01 à D-15) dans [ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation), dont le **nom du produit** (D-12) et le **Premium** (D-06).
+- 15 décisions (D-01 à D-15) dans [ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-registre-des-décisions-techniques), dont le **nom du produit** (D-12) et le **Premium** (D-06).
 
 **Skills consultés** : `engineering:architecture` (format des décisions et compromis), `design:design-system` (structure tokens / composants / états).

@@ -28,7 +28,7 @@ Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
 | [docs/product/ROADMAP.md](docs/product/ROADMAP.md) | Étapes de réalisation |
 | [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md) | Tokens (couleurs, typo, espacements…) et composants |
 | [docs/design/UI_UX_GUIDELINES.md](docs/design/UI_UX_GUIDELINES.md) | Règles d'expérience, accessibilité, microcopie |
-| [docs/technical/ARCHITECTURE.md](docs/technical/ARCHITECTURE.md) | Architecture proposée, limites sans backend, décisions en attente |
+| [docs/technical/ARCHITECTURE.md](docs/technical/ARCHITECTURE.md) | Architecture, limites sans backend, registre des décisions techniques (D-01 à D-15 approuvées) |
 | [docs/management/TASKS.md](docs/management/TASKS.md) | Tâches par priorité |
 | [docs/management/PROGRESS.md](docs/management/PROGRESS.md) | Journal d'avancement |
 
