@@ -7,11 +7,27 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; relecture finale des documents (T-010) et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 approuvés et documentés le 2026-12-20 ; autres corrections de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : documentation des arbitrages C1 et C2 de l'audit T-010
+
+**Arbitrages approuvés par le Product Owner**
+- **C1 — Gestion des devises** : totaux toujours présentés séparément par devise ; graphiques et répartitions sans mélange de devises ; classements et comparaisons mensuelles/annuelles séparés par devise ; conversion manuelle exclue du MVP et reportée en P2, avec des taux datés lorsqu'elle sera implémentée ; aucune conversion automatique par API dans le périmètre approuvé.
+- **C2 — Historique et suppression** : historique des changements de prix et de statut conservé dès le MVP, anciennes valeurs retrouvables ; graphique d'évolution reporté après le MVP ; aucun champ `deletedAt` ni suppression logique au MVP ; suppression annulable temporairement (FR-12) puis effective ; suppression totale (FR-62) avec effacement réel de toutes les données locales, historiques compris.
+
+**Documentation**
+- [REQUIREMENTS.md](../product/REQUIREMENTS.md) : nouvelle §1.1 (historique et suppression), FR-04, FR-12, FR-23, FR-24, FR-50 à FR-53, FR-62 et §3.3 (multi-devises).
+- [ARCHITECTURE.md](../technical/ARCHITECTURE.md) : §5 (données) et ligne « Taux de change » du §8. Le registre des décisions D-01 à D-15 n'est pas modifié.
+- [ROADMAP.md](../product/ROADMAP.md) : phases 4.2 et 4.5, principe 4, nouveau principe 5.
+- [TASKS.md](TASKS.md) : T-010, T-120, T-121, T-122, T-130, T-150, T-200 (passée de ⏸ à ⬜, P2), T-202.
+
+**État**
+- T-010 **non terminée** : les autres corrections de l'audit attendent la validation du PO et du chef de projet.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-15
 

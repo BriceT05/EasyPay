@@ -1,7 +1,7 @@
 # Feuille de route — EasyPay
 
 > Statut : **Proposition — en attente de validation**
-> Dernière mise à jour : 2026-12-17
+> Dernière mise à jour : 2026-12-20
 > Aucune date n'est fixée : le rythme dépend des validations. Chaque jalon se termine par une revue du Product Owner.
 
 ## Vue d'ensemble
@@ -13,10 +13,10 @@
 | **Phase 3 — Conception** | Parcours, maquettes, critères d'acceptation | Parcours utilisateurs, maquettes clair/sombre (mobile + desktop), architecture finalisée | Maquettes validées |
 | **Phase 4.0 — Socle** | Projet initialisé, outillé, sans fonctionnalité | Squelette Vite/TS, lint, tests, CI, tokens de design, thème clair/sombre, déploiement de prévisualisation | CI verte, page vide déployée |
 | **Phase 4.1 — Cœur métier** | Calculs fiables | Module `domain` (normalisation, échéances, devises) testé à 100 % des règles | Tous les cas de REQUIREMENTS §3 passent |
-| **Phase 4.2 — Gestion** | CRUD abonnements + stockage | FR-10 à FR-15, persistance IndexedDB, export/import (FR-60/61) | Recette PO |
+| **Phase 4.2 — Gestion** | CRUD abonnements + stockage | FR-10 à FR-15, persistance IndexedDB (dont l'historique des prix et statuts, REQUIREMENTS §1.1), export/import (FR-60/61) | Recette PO |
 | **Phase 4.3 — Tableau de bord** | Vue d'ensemble | FR-01 à FR-05 | Recette PO |
 | **Phase 4.4 — Calendrier & rappels** | Anticiper les échéances | FR-30 à FR-32, FR-40 | Recette PO |
-| **Phase 4.5 — Statistiques** | Comprendre ses dépenses | FR-50 à FR-52 | Recette PO |
+| **Phase 4.5 — Statistiques** | Comprendre ses dépenses | FR-50 à FR-52, séparément par devise (REQUIREMENTS §3.3) | Recette PO |
 | **Phase 4.6 — PWA & finitions** | Installable, hors ligne, audit qualité | NFR-01 à NFR-06 vérifiées, audit accessibilité | **MVP public (bêta)** |
 | **Phase 5 — Apprentissage** | Retours utilisateurs | Feedback, analyse concurrentielle, priorisation | Décision sur le backend |
 | **Phase 6 — Backend (optionnel)** | Comptes, synchronisation, rappels fiables, Premium | Selon décision | — |
@@ -27,4 +27,5 @@
 1. **Le cœur métier avant l'interface** : les calculs sont la promesse principale du produit ; ils sont développés et testés en premier, indépendamment de React.
 2. **Une tâche = une modification ciblée, vérifiée, enregistrée dans un commit sur `main` et soumise à une revue indépendante du chef de projet.** Les vérifications locales passent avant le commit ; une correction demandée en revue fait l'objet d'un nouveau commit (voir [PROJECT_RULES.md §2](../../PROJECT_RULES.md#2-processus-de-travail)).
 3. **Pas de Premium sans backend** (voir [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend)).
-4. **Le modèle de données anticipe la synchronisation** (UUID, `updatedAt`, suppression logique) pour ne pas bloquer une future phase 6.
+4. **Le modèle de données anticipe la synchronisation** (UUID, `updatedAt`) pour ne pas bloquer une future phase 6, et conserve dès le MVP l'historique des changements de prix et de statut. Aucune suppression logique au MVP ([REQUIREMENTS.md §1.1](REQUIREMENTS.md#11-historique-et-suppression-des-données), arbitrage C2).
+5. **Aucune conversion de devises au MVP** : tout est présenté séparément par devise ; la conversion manuelle est reportée en P2 ([REQUIREMENTS.md §3.3](REQUIREMENTS.md#33-multi-devises), arbitrage C1).

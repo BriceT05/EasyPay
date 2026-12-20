@@ -23,6 +23,15 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | `notes` | texte | non | ≤ 500 caractères. |
 | `createdAt` / `updatedAt` | horodatage ISO | oui | Gestion technique. |
 
+### 1.1 Historique et suppression des données
+
+Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-12-20 :
+
+- **Historique** : le modèle de données prévoit, **dès le MVP**, la conservation des **changements de prix et de statut** de chaque abonnement. Les anciennes valeurs doivent pouvoir être retrouvées. La structure détaillée de cet historique sera définie lors de la conception (phase 3). Le **graphique d'évolution des dépenses** (FR-53) est **reporté après le MVP** : conserver l'historique n'oblige pas à développer dès le MVP les graphiques qui l'exploitent.
+- **Pas de suppression logique** : aucun champ `deletedAt` n'est requis au MVP, et aucun mécanisme de suppression logique n'est prévu sans besoin fonctionnel approuvé.
+- **Suppression annulable** (FR-12) : la suppression d'un abonnement peut être annulée pendant une courte période ; une fois ce délai expiré, la suppression est **effective**.
+- **Suppression totale** (FR-62) : elle garantit l'**effacement réel de toutes les données locales** de l'utilisateur conservées dans IndexedDB : abonnements, historiques, paramètres et toute autre donnée. **Aucun historique ne subsiste** après cette opération.
+
 > Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Les points encore ouverts (calendrier, rappels, statistiques, compteurs pour les abonnements en pause, résiliés ou non suivis) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
 
 ## 2. Exigences fonctionnelles
@@ -34,7 +43,7 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | FR-01 | Afficher le nombre total d'abonnements, et le nombre par statut (actifs / en pause / annulés). | M |
 | FR-02 | Afficher la dépense mensuelle estimée et la dépense annuelle estimée (abonnements actifs et suivis uniquement). | M |
 | FR-03 | Afficher les 5 prochains renouvellements (nom, date, montant, délai en jours). | M |
-| FR-04 | Afficher la répartition des dépenses mensuelles par catégorie. | M |
+| FR-04 | Afficher la répartition des dépenses mensuelles par catégorie, **séparément pour chaque devise** (aucun mélange de devises, §3.3). | M |
 | FR-05 | État vide explicite avec action « Ajouter un premier abonnement ». | M |
 
 ### B. Gestion des abonnements
@@ -43,7 +52,7 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 |---|---|---|
 | FR-10 | Ajouter un abonnement via un formulaire validé (messages d'erreur par champ). | M |
 | FR-11 | Modifier un abonnement. | M |
-| FR-12 | Supprimer un abonnement, avec confirmation et possibilité d'annuler (« Annuler » pendant quelques secondes). | M |
+| FR-12 | Supprimer un abonnement, avec confirmation et possibilité d'annuler (« Annuler » pendant quelques secondes). Passé ce délai, la suppression est effective (§1.1). | M |
 | FR-13 | Consulter le détail d'un abonnement. | M |
 | FR-14 | Activer / désactiver le suivi d'un abonnement. | M |
 | FR-15 | Lister, rechercher par nom, filtrer par statut/catégorie, trier par montant, date ou nom. | M |
@@ -57,8 +66,8 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | FR-20 | Normaliser chaque abonnement en coût mensuel et annuel (règles §3). | M |
 | FR-21 | Calculer la prochaine échéance à partir de la date et du cycle, y compris en fin de mois (règles §3). | M |
 | FR-22 | Avancer automatiquement `nextRenewalDate` quand la date est passée (au chargement de l'app). | M |
-| FR-23 | Gérer plusieurs devises : affichage correct de chaque devise ; totaux **par devise** (aucune conversion implicite). | M |
-| FR-24 | Conversion **facultative** vers une devise de référence choisie par l'utilisateur, à partir de **taux saisis manuellement**, chacun associé à sa **date de mise à jour**. Les montants convertis sont présentés comme des **estimations** ; les montants d'origine restent toujours accessibles. Aucun taux automatique ni API de change dans le MVP (décision D-04, [ARCHITECTURE.md §10.4](../technical/ARCHITECTURE.md#104-d-04--gestion-des-devises--approuvée)). | S |
+| FR-23 | Gérer plusieurs devises : affichage correct de chaque devise ; totaux **toujours présentés séparément par devise** (aucune conversion implicite, §3.3). | M |
+| FR-24 | Conversion **facultative** vers une devise de référence choisie par l'utilisateur, à partir de **taux saisis manuellement**, chacun associé à sa **date de mise à jour**. Les montants convertis sont présentés comme des **estimations** ; les montants d'origine restent toujours accessibles (décision D-04, [ARCHITECTURE.md §10.4](../technical/ARCHITECTURE.md#104-d-04--gestion-des-devises--approuvée)). **Exclue du MVP et reportée en P2** (T-200) ; les taux manuels devront être datés lorsque la conversion sera implémentée. Aucune conversion automatique par API n'est prévue dans le périmètre actuellement approuvé (arbitrage C1 de l'audit T-010, approuvé par le PO le 2026-12-20, §3.3). | S |
 
 ### D. Calendrier
 
@@ -82,10 +91,10 @@ Les limites sont documentées dans [ARCHITECTURE.md §8](../technical/ARCHITECTU
 
 | ID | Exigence | Prio |
 |---|---|---|
-| FR-50 | Graphique des dépenses par catégorie. | M |
-| FR-51 | Classement des abonnements les plus coûteux (coût mensuel normalisé). | M |
-| FR-52 | Comparaison mensuel / annuel. | M |
-| FR-53 | Évolution des dépenses dans le temps. Nécessite un **historique** des modifications (prix, statut) : à concevoir dans le modèle de données dès le MVP, graphique en **S**. | S |
+| FR-50 | Graphique des dépenses par catégorie, **séparément pour chaque devise** (§3.3). | M |
+| FR-51 | Classement des abonnements les plus coûteux (coût mensuel normalisé), **établi séparément pour chaque devise** (§3.3). | M |
+| FR-52 | Comparaison mensuel / annuel, **effectuée séparément pour chaque devise** (§3.3). | M |
+| FR-53 | Évolution des dépenses dans le temps. S'appuie sur l'**historique** des changements de prix et de statut, conservé dans le modèle de données **dès le MVP** (§1.1) ; le graphique d'évolution est **reporté après le MVP**. | S |
 
 ### G. Données et paramètres
 
@@ -93,7 +102,7 @@ Les limites sont documentées dans [ARCHITECTURE.md §8](../technical/ARCHITECTU
 |---|---|---|
 | FR-60 | Export complet des données (JSON versionné). | M |
 | FR-61 | Import d'un export JSON, avec validation et aperçu avant remplacement/fusion. | M |
-| FR-62 | Suppression de toutes les données, avec double confirmation. | M |
+| FR-62 | Suppression de toutes les données, avec double confirmation. Effacement **réel** de toutes les données locales conservées dans IndexedDB (abonnements, historiques, paramètres et autres données) ; aucun historique ne subsiste (§1.1). | M |
 | FR-63 | Choix du thème : clair, sombre, système. | M |
 | FR-64 | Choix de la langue dans les paramètres : **français** ou **anglais** dès le MVP. Le choix est conservé après actualisation de l'application. Les dates, nombres et montants respectent les conventions régionales appropriées ; le lien exact entre langue et format régional reste à valider (D-05, [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée)). | M |
 | FR-65 | Rappel régulier de sauvegarde (aucune sauvegarde automatique hors appareil). | M |
@@ -140,8 +149,14 @@ Facteur « nombre de facturations par an » :
 
 ### 3.3 Multi-devises
 
-- Un total n'additionne **que** des montants de même devise.
-- Sans taux de change, le tableau de bord affiche un total par devise (ex. « 9 500 XOF + 12,99 EUR »).
+Règles issues de l'arbitrage C1 de l'audit T-010, approuvé par le PO le 2026-12-20 (cohérentes avec la décision D-04) :
+
+- Un total n'additionne **que** des montants de même devise. Les totaux sont **toujours présentés séparément par devise** : le tableau de bord affiche un total par devise (ex. « 9 500 XOF + 12,99 EUR »).
+- Les **graphiques et répartitions** ne mélangent jamais des montants de devises différentes.
+- Les **classements** d'abonnements sont établis **séparément pour chaque devise**.
+- Les **comparaisons mensuelles et annuelles** sont effectuées **séparément par devise**.
+- La **conversion manuelle** (FR-24) est **exclue du MVP** et **reportée en P2**. Lorsqu'elle sera implémentée, les taux manuels devront être **datés**.
+- **Aucune conversion automatique par API** n'est prévue dans le périmètre actuellement approuvé.
 - Formatage via `Intl.NumberFormat` (symbole, séparateurs, décimales selon la locale).
 
 ## 4. Exigences non fonctionnelles
