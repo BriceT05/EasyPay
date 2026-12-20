@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02, D-03 et D-04 approuvées le 2026-12-20 ; D-05 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-05 approuvées le 2026-12-20 ; D-06 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-05
+
+**Décision**
+- **D-05 (langues de l'application) approuvée officiellement par le Product Owner** le 2026-12-20 : **option B, français et anglais dès le MVP**. Langue choisie dans les paramètres et conservée après actualisation ; traductions centralisées ; aucun texte d'interface en dur ; formats régionaux respectés ; ajout futur d'autres langues possible. Détail : [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-05, §10.5), REQUIREMENTS (FR-64 passe en priorité **M** ; NFR-12 actualisée), TASKS (T-011, T-201).
+- Points techniques signalés comme **propositions à valider** : bibliothèque i18n, organisation des fichiers de traduction, langue au premier lancement, format régional, conservation du choix au démarrage, langue de repli.
+
+**État**
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-06.
 
 ### 2026-12-20 — Phase 2 : mise en cohérence documentaire après D-04
 

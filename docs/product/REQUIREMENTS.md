@@ -95,7 +95,7 @@ Les limites sont documentées dans [ARCHITECTURE.md §8](../technical/ARCHITECTU
 | FR-61 | Import d'un export JSON, avec validation et aperçu avant remplacement/fusion. | M |
 | FR-62 | Suppression de toutes les données, avec double confirmation. | M |
 | FR-63 | Choix du thème : clair, sombre, système. | M |
-| FR-64 | Choix de la langue et du format régional. | S (FR uniquement au MVP — D-05) |
+| FR-64 | Choix de la langue dans les paramètres : **français** ou **anglais** dès le MVP. Le choix est conservé après actualisation de l'application. Les dates, nombres et montants respectent les conventions régionales appropriées ; le lien exact entre langue et format régional reste à valider (D-05, [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée)). | M |
 | FR-65 | Rappel régulier de sauvegarde (aucune sauvegarde automatique hors appareil). | M |
 
 ### H. Hors périmètre
@@ -157,7 +157,7 @@ Facteur « nombre de facturations par an » :
 | NFR-09 | Fiabilité | Calculs couverts par des tests unitaires (dont tous les cas limites de §3) ; migrations de schéma IndexedDB testées. |
 | NFR-10 | Maintenabilité | TypeScript strict, lint et format automatiques. Vérifications locales (lint, typecheck, tests, build) **obligatoires avant chaque commit**. Une CI s'exécute **après chaque push sur `main`** : elle vérifie automatiquement la qualité du code et signale tout échec, qui se corrige par un nouveau commit. |
 | NFR-11 | Compatibilité | Deux dernières versions de Chrome, Edge, Firefox, Safari (macOS et iOS), Samsung Internet. |
-| NFR-12 | Internationalisation | Textes externalisés dès le départ (pas de chaînes en dur dans les composants), même si seule la langue française est livrée au MVP. |
+| NFR-12 | Internationalisation | Français et anglais livrés au MVP (D-05). Traductions centralisées dans des fichiers dédiés ; **aucun texte d'interface codé en dur dans les composants** ; formats de dates et de nombres via les API `Intl` selon la langue ; architecture permettant d'ajouter d'autres langues sans modifier les composants. |
 
 ## 5. Critères d'acceptation transverses (Definition of Done)
 

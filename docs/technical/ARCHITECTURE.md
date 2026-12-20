@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20) et D-04 (devises, 2026-12-20) sont **approuvées** ; les décisions D-05 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20) et D-05 (langues, 2026-12-20) sont **approuvées** ; les décisions D-06 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -145,7 +145,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-02 | Stockage | ✅ **APPROUVÉE** le 2026-12-20 : IndexedDB avec Dexie. Détail en §10.2. | 4.2 |
 | D-03 | État global | ✅ **APPROUVÉE** le 2026-12-20 : React natif (`useState`, `useReducer`) + Zustand pour l'état d'interface partagé ; Dexie reste la source de vérité des données métier. Détail en §10.3. | 4.0 |
 | D-04 | Devises : conversion | ✅ **APPROUVÉE** le 2026-12-20 : totaux séparés par devise ; conversion facultative vers une devise de référence, avec des taux saisis manuellement et datés ; aucune API de change au MVP. Détail en §10.4. | 4.1 |
-| D-05 | Langues au MVP | Français uniquement, textes externalisés ; anglais juste après le MVP (marché international) | 4.0 |
+| D-05 | Langues au MVP | ✅ **APPROUVÉE** le 2026-12-20 (option B) : français et anglais dès le MVP, langue choisie dans les paramètres et conservée, traductions centralisées, formats régionaux respectés. Détail en §10.5. | 4.0 |
 | D-06 | Premium | Pas de Premium avant backend | Roadmap |
 | D-07 | Statut vs suivi | Garder `status` et `tracked`, rôles documentés | 4.1 |
 | D-08 | Arrondi d'affichage | Arrondi au plus proche, demi vers le pair (bancaire) | 4.1 |
@@ -254,6 +254,38 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - La devise de référence et les taux manuels sont des données persistantes de l'utilisateur : ils relèvent du stockage local (D-02) et ne sont pas dupliqués dans un store d'interface (D-03).
   - Aucun appel réseau n'est introduit par cette décision ; le fonctionnement hors ligne n'est pas affecté.
 - **Hors périmètre de cette décision** : le choix d'une bibliothèque de change ou d'un fournisseur externe de taux, le mode d'arrondi d'affichage (D-08), la structure détaillée des données de taux et l'interface de saisie, définies lors du développement.
+
+### 10.5 D-05 — Langues de l'application : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option B — français et anglais dès le MVP**. L'application est accessible dans ces deux langues dès son lancement. (La proposition initiale, français seul au MVP puis anglais juste après, n'est pas retenue.)
+- **Principes approuvés** :
+  1. Les langues disponibles au lancement sont le **français** et l'**anglais**.
+  2. L'utilisateur **choisit sa langue dans les paramètres**.
+  3. Les traductions sont **centralisées dans des fichiers dédiés**.
+  4. **Aucun texte d'interface n'est codé directement dans les composants**.
+  5. Les **dates, nombres et formats régionaux** respectent les paramètres linguistiques appropriés.
+  6. Le **choix de langue est conservé** après actualisation de l'application.
+  7. L'architecture permet l'**ajout futur d'autres langues**.
+- **Justification** : ouvrir le produit à un public international dès le lancement ; externaliser les textes dès le départ (déjà exigé par NFR-12) rend le coût de la seconde langue limité et évite une reprise de tous les composants après le MVP.
+- **Cohérence avec les décisions approuvées** :
+  - **D-01** : les textes relèvent de la couche interface ; la logique métier (`domain/`) ne produit pas de texte traduit et reste indépendante de la langue.
+  - **D-02** : la langue choisie est un paramètre persistant de l'utilisateur ; elle relève du stockage local, qui couvre les paramètres.
+  - **D-03** : la langue étant un paramètre persistant, elle n'est pas dupliquée comme donnée métier dans un store d'interface ; seule la langue active nécessaire à l'affichage est exposée à l'interface.
+  - **D-04** : le formatage des montants reste fondé sur le code ISO 4217 de chaque devise ; la langue change la présentation (séparateurs, position du symbole), jamais le montant, la devise ni le nombre de décimales.
+- **Conséquences** :
+  - Tout nouveau texte d'interface est ajouté dans les deux langues ; une traduction manquante est une anomalie à corriger avant le commit.
+  - Le formatage des dates et des nombres s'appuie sur les API natives du navigateur (`Intl`), déjà prévues ([REQUIREMENTS.md §3.3](../product/REQUIREMENTS.md#33-multi-devises)).
+  - Les messages d'erreur, d'aide et d'accessibilité (libellés ARIA) sont traduits comme le reste de l'interface.
+  - Les tâches de conception (maquettes) et de recette couvrent les deux langues, en particulier la longueur des textes.
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Bibliothèque i18n** : `i18next` (avec son intégration React) ou de simples fichiers de messages typés sans dépendance (§3, « Outillage complémentaire proposé »). Choix à valider avant la phase 4.0.
+  2. **Organisation des fichiers de traduction** : par exemple un fichier par langue dans `i18n/` (§4), éventuellement découpé par fonctionnalité. À valider.
+  3. **Langue au premier lancement** : par exemple la langue du navigateur si elle est le français ou l'anglais, sinon une langue par défaut à désigner par le PO.
+  4. **Format régional** : suivre la langue choisie, ou permettre de le choisir séparément (FR-64 mentionne « format régional » ; exemple : français avec conventions du Sénégal ou de la France). À valider.
+  5. **Mécanisme de conservation du choix** : lecture du paramètre au démarrage sans afficher brièvement la mauvaise langue (le stockage IndexedDB étant asynchrone). À traiter en conception technique.
+  6. **Repli en cas de traduction manquante** : langue de repli à désigner.
+- **Hors périmètre de cette décision** : les langues autres que le français et l'anglais, la traduction des données saisies par l'utilisateur (noms d'abonnements, notes) et les décisions D-06 à D-15.
 
 ## 11. Risques techniques
 
