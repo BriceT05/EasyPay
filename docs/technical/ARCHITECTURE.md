@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20) et D-05 (langues, 2026-12-20) sont **approuvées** ; les décisions D-06 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20) et D-06 (modèle économique, 2026-12-20) sont **approuvées** ; les décisions D-07 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -131,7 +131,7 @@ Ces limites doivent être **connues du PO et expliquées aux utilisateurs**.
 | **Taux de change** | MVP : **saisie manuelle uniquement**, chaque taux étant daté par l'utilisateur (D-04, §10.4). Aucune API de change ni conversion automatique externe. | Taux à jour automatiquement ; garantie de disponibilité ; clé API privée (toute clé dans le bundle est publique). | Éventuellement, des taux automatiques fournis par un service serveur (proxy avec cache) : à décider ultérieurement, hors MVP. |
 | **Analytics / support** | Outil d'analytics sans cookie appelé depuis le client (si validé). | Diagnostic des données d'un utilisateur. | — |
 
-**Conséquence recommandée** : le MVP est **entièrement gratuit**. Le Premium est conçu en même temps que le backend (phase 6), autour de services qui nécessitent réellement un serveur.
+**Conséquence (décision D-06, approuvée le 2026-12-20, §10.6)** : le MVP est **entièrement gratuit**. Le Premium est conçu en même temps que le backend (phase 6), autour de services qui nécessitent réellement un serveur.
 
 ## 9. Évolution vers un backend (aperçu, non décidé)
 
@@ -146,7 +146,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-03 | État global | ✅ **APPROUVÉE** le 2026-12-20 : React natif (`useState`, `useReducer`) + Zustand pour l'état d'interface partagé ; Dexie reste la source de vérité des données métier. Détail en §10.3. | 4.0 |
 | D-04 | Devises : conversion | ✅ **APPROUVÉE** le 2026-12-20 : totaux séparés par devise ; conversion facultative vers une devise de référence, avec des taux saisis manuellement et datés ; aucune API de change au MVP. Détail en §10.4. | 4.1 |
 | D-05 | Langues au MVP | ✅ **APPROUVÉE** le 2026-12-20 (option B) : français et anglais dès le MVP, langue choisie dans les paramètres et conservée, traductions centralisées, formats régionaux respectés. Détail en §10.5. | 4.0 |
-| D-06 | Premium | Pas de Premium avant backend | Roadmap |
+| D-06 | Premium | ✅ **APPROUVÉE** le 2026-12-20 (option C) : MVP entièrement gratuit, sans paiement ni Premium actif ; modèle Premium anticipé et développé seulement après validation du périmètre backend. Détail en §10.6. | Roadmap |
 | D-07 | Statut vs suivi | Garder `status` et `tracked`, rôles documentés | 4.1 |
 | D-08 | Arrondi d'affichage | Arrondi au plus proche, demi vers le pair (bancaire) | 4.1 |
 | D-09 | Hébergement | Vercel (ou Cloudflare Pages / Netlify, équivalents) | 4.0 |
@@ -286,6 +286,36 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   5. **Mécanisme de conservation du choix** : lecture du paramètre au démarrage sans afficher brièvement la mauvaise langue (le stockage IndexedDB étant asynchrone). À traiter en conception technique.
   6. **Repli en cas de traduction manquante** : langue de repli à désigner.
 - **Hors périmètre de cette décision** : les langues autres que le français et l'anglais, la traduction des données saisies par l'utilisateur (noms d'abonnements, notes) et les décisions D-06 à D-15.
+
+### 10.6 D-06 — Modèle économique Premium : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option C — MVP gratuit, modèle Premium anticipé et préparé pour le futur backend**.
+- **Principes approuvés** :
+  1. EasyPay est **entièrement gratuit** au lancement du MVP.
+  2. **Toutes les fonctionnalités du périmètre MVP** sont accessibles gratuitement.
+  3. **Aucun paiement** n'est proposé au lancement.
+  4. **Aucun abonnement Premium** n'est actif au lancement.
+  5. **Aucune limitation artificielle** n'est introduite pour pousser les utilisateurs à payer.
+  6. Le **modèle commercial futur** est anticipé dans les spécifications.
+  7. La **séparation entre fonctionnalités gratuites et Premium** doit pouvoir être intégrée ultérieurement.
+  8. Le **système de paiement** et la **gestion des droits Premium** ne sont développés qu'**après validation du périmètre backend**.
+- **Justification** : sans backend, un droit Premium ne peut être ni encaissé ni vérifié de façon fiable ; tout contrôle côté client se contourne (§8). Lancer gratuitement permet de valider l'utilité du produit (phase 5) avant de construire la monétisation avec le serveur qui la rend fiable.
+- **Cohérence avec les décisions approuvées** :
+  - **D-01 / D-02** : application statique, données locales, sans backend : aucun paiement ni droit d'accès ne peut y être protégé ; D-06 n'en introduit aucun.
+  - **D-03** : aucun indicateur « premium » n'est stocké dans un store d'interface ni dans les données locales au MVP.
+  - **D-04 / D-05** : la gestion des devises et le choix de la langue (FR-64, MVP) ne sont pas modifiés ; les fonctionnalités du MVP qui en découlent sont gratuites comme les autres (principe 2).
+  - Règle du projet : aucune vérification côté client n'est présentée comme un mécanisme de paiement ou de sécurité ([PROJECT_RULES.md §4](../../PROJECT_RULES.md#4-sécurité-et-confidentialité)).
+- **Conséquences** :
+  - Le MVP ne contient **aucun** écran de paiement, prix, période d'essai, paywall, quota, fonctionnalité verrouillée ni bannière incitant à payer.
+  - La séparation en couches (D-01) et le repository (§2, §9) permettent d'ajouter plus tard des services serveur sans réécrire l'interface ni la logique métier. La séparation gratuit / Premium sera conçue à ce moment, avec des droits **vérifiés côté serveur**.
+  - Le modèle de données anticipe déjà la synchronisation (UUID, `updatedAt`, suppression logique, §5), ce qui prépare les services qu'un futur Premium pourrait offrir.
+- **Points restant à décider (non approuvés)** :
+  1. **Périmètre du Premium** : la piste documentée en §8 (Premium fondé sur des services serveur, par exemple synchronisation, sauvegarde, rappels par e-mail) reste une **proposition**, à valider avec le périmètre backend.
+  2. **Tarifs, périodicité et éventuelle période d'essai** : non définis.
+  3. **Prestataire de paiement** : les pistes citées en §8 (Stripe, Paddle ; Wave, Orange Money, CinetPay, PayDunya pour l'Afrique de l'Ouest) sont des **propositions à étudier**, non retenues.
+  4. **Moment et forme de la spécification du modèle commercial** (principe 6) : à planifier par le PO, au plus tard avec le cadrage du backend (phase 6).
+- **Hors périmètre de cette décision** : le choix d'un backend (§9), la tarification, le prestataire de paiement et les décisions D-07 à D-15.
 
 ## 11. Risques techniques
 

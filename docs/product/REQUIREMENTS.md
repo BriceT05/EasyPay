@@ -102,6 +102,8 @@ Les limites sont documentées dans [ARCHITECTURE.md §8](../technical/ARCHITECTU
 
 Assistant IA, connexion bancaire, comptes, synchronisation, partage familial, paiements Premium.
 
+**Modèle économique du MVP (D-06, [ARCHITECTURE.md §10.6](../technical/ARCHITECTURE.md#106-d-06--modèle-économique-premium--approuvée))** : le MVP est entièrement gratuit. Toutes les exigences du périmètre MVP sont accessibles sans paiement ; aucun paiement, abonnement Premium, quota ni limitation artificielle n'est introduit. Les paiements et la gestion des droits Premium seront spécifiés après validation du périmètre backend.
+
 ## 3. Règles de calcul (référence pour les tests)
 
 ### 3.1 Normalisation

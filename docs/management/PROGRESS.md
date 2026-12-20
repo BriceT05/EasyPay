@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-05 approuvées le 2026-12-20 ; D-06 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-06 approuvées le 2026-12-20 ; D-07 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-06
+
+**Décision**
+- **D-06 (modèle économique Premium) approuvée officiellement par le Product Owner** le 2026-12-20 : **option C**, MVP entièrement gratuit (aucun paiement, aucun Premium actif, aucune limitation artificielle) ; modèle Premium anticipé, paiement et droits Premium développés seulement après validation du périmètre backend. Détail : [ARCHITECTURE.md §10.6](../technical/ARCHITECTURE.md#106-d-06--modèle-économique-premium--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, §8, ligne D-06, §10.6), REQUIREMENTS (§2.H, modèle économique du MVP), PRODUCT_VISION (§6), TASKS (T-011).
+- Restent à décider : périmètre du Premium, tarifs, prestataire de paiement, calendrier de spécification du modèle commercial. Aucune fonctionnalité Premium ni aucun tarif n'est défini.
+
+**État**
+- **Aucun développement applicatif commencé** ; aucune dépendance installée ; aucun système de paiement.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-07.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-05
 

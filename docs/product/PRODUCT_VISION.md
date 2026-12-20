@@ -1,7 +1,7 @@
 # Vision produit — EasyPay
 
 > Statut : **Proposition — en attente de validation du Product Owner**
-> Dernière mise à jour : 2026-12-17
+> Dernière mise à jour : 2026-12-20
 > Documents liés : [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
 ## 1. Problème
@@ -59,9 +59,11 @@ L'interface et la communication ne doivent jamais laisser croire le contraire.
 
 ## 6. Modèle économique
 
-Freemium envisagé, tarifs non définis.
+**Décision D-06 (approuvée le 2026-12-20)** : le **MVP est entièrement gratuit**, sans paiement ni Premium actif, et sans limitation artificielle. Un modèle Premium est **anticipé** et sera développé avec le futur backend, après validation de son périmètre. Détail : [ARCHITECTURE.md §10.6](../technical/ARCHITECTURE.md#106-d-06--modèle-économique-premium--approuvée).
 
-**Point d'attention technique majeur** : une offre Premium payante **ne peut pas être protégée de manière fiable sans backend**. Toute vérification côté client peut être contournée. La recommandation est donc de **ne pas commercialiser de Premium dans le MVP local-first** et de concevoir la monétisation avec l'arrivée d'un backend (voir [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend)).
+Le périmètre du Premium et les tarifs ne sont **pas définis**.
+
+**Point d'attention technique majeur** : une offre Premium payante **ne peut pas être protégée de manière fiable sans backend**. Toute vérification côté client peut être contournée. C'est la raison pour laquelle la monétisation est conçue avec l'arrivée d'un backend (voir [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend)).
 
 ## 7. Indicateurs de succès (proposition)
 

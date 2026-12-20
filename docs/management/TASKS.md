@@ -17,7 +17,7 @@
 | ID | Tâche | Prio | Responsable | Statut |
 |---|---|---|---|---|
 | T-010 | Relire et valider les documents | P0 | PO + PM | ⬜ |
-| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 approuvée le 2026-12-20 (React natif + Zustand) ; D-04 approuvée le 2026-12-20 (totaux par devise, conversion manuelle facultative) ; documentation mise en cohérence avec D-01 à D-04 le 2026-12-20 ; D-05 approuvée le 2026-12-20 (français et anglais dès le MVP) ; D-06 à D-15 à trancher | P0 | PO | 🟦 |
+| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 approuvée le 2026-12-20 (React natif + Zustand) ; D-04 approuvée le 2026-12-20 (totaux par devise, conversion manuelle facultative) ; documentation mise en cohérence avec D-01 à D-04 le 2026-12-20 ; D-05 approuvée le 2026-12-20 (français et anglais dès le MVP) ; D-06 approuvée le 2026-12-20 (MVP gratuit, Premium préparé pour le backend) ; D-07 à D-15 à trancher | P0 | PO | 🟦 |
 | T-012 | Vérification du nom « EasyPay » (marques, domaines) — D-12 | P0 avant lancement public | PO | ⬜ |
 | T-013 | Analyse concurrentielle courte (5 produits) | P1 | PM / Dev | ⬜ |
 | T-014 | Valider les personas par 3–5 entretiens utilisateurs | P1 | PO | ⬜ |
