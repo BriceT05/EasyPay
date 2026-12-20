@@ -99,9 +99,9 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
 - **Dates civiles `YYYY-MM-DD`** : évite qu'un abonnement « glisse » d'un jour selon le fuseau.
 - Préparation à la synchronisation future : UUID, `updatedAt`.
 - **Historique et suppression** (arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-12-20, [REQUIREMENTS.md §1.1](../product/REQUIREMENTS.md#11-historique-et-suppression-des-données)) :
-  - l'historique des changements de prix et de statut est conservé **dès le MVP**, et les anciennes valeurs peuvent être retrouvées ; le graphique d'évolution (FR-53) est reporté après le MVP ;
+  - l'historique des changements de prix et de statut est conservé **dès le MVP**, tant que l'abonnement existe, et les anciennes valeurs peuvent être retrouvées ; le graphique d'évolution (FR-53) est reporté après le MVP ;
   - **aucun champ `deletedAt`** ni mécanisme de suppression logique au MVP, sans besoin fonctionnel approuvé ;
-  - la suppression d'un abonnement est annulable pendant une courte période (FR-12), puis effective ;
+  - la suppression d'un abonnement est annulable pendant **5 secondes** (FR-12), puis définitive ; la suppression définitive efface aussi **tout l'historique associé** à cet abonnement, sans donnée historique orpheline ;
   - la suppression totale (FR-62) efface réellement toutes les données locales conservées dans IndexedDB (abonnements, historiques, paramètres et autres données) ; aucun historique ne subsiste.
 - **Schéma versionné** (Dexie `version(n)`) ; chaque migration a un test.
 - **Export JSON** avec `schemaVersion` ; l'import valide avec Zod et refuse sans rien modifier en cas d'erreur.
@@ -314,7 +314,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Conséquences** :
   - Le MVP ne contient **aucun** écran de paiement, prix, période d'essai, paywall, quota, fonctionnalité verrouillée ni bannière incitant à payer.
   - La séparation en couches (D-01) et le repository (§2, §9) permettent d'ajouter plus tard des services serveur sans réécrire l'interface ni la logique métier. La séparation gratuit / Premium sera conçue à ce moment, avec des droits **vérifiés côté serveur**.
-  - Le modèle de données anticipe déjà la synchronisation (UUID, `updatedAt`, suppression logique, §5), ce qui prépare les services qu'un futur Premium pourrait offrir.
+  - Le modèle de données anticipe déjà la synchronisation (UUID, `updatedAt`, §5), sans suppression logique au MVP (arbitrage C2), ce qui prépare les services qu'un futur Premium pourrait offrir.
 - **Points restant à décider (non approuvés)** :
   1. **Périmètre du Premium** : la piste documentée en §8 (Premium fondé sur des services serveur, par exemple synchronisation, sauvegarde, rappels par e-mail) reste une **proposition**, à valider avec le périmètre backend.
   2. **Tarifs, périodicité et éventuelle période d'essai** : non définis.

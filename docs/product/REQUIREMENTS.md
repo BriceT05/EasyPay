@@ -27,9 +27,9 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 
 Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-12-20 :
 
-- **Historique** : le modèle de données prévoit, **dès le MVP**, la conservation des **changements de prix et de statut** de chaque abonnement. Les anciennes valeurs doivent pouvoir être retrouvées. La structure détaillée de cet historique sera définie lors de la conception (phase 3). Le **graphique d'évolution des dépenses** (FR-53) est **reporté après le MVP** : conserver l'historique n'oblige pas à développer dès le MVP les graphiques qui l'exploitent.
+- **Historique** : le modèle de données prévoit, **dès le MVP**, la conservation des **changements de prix et de statut** de chaque abonnement, **tant que cet abonnement existe**. Les anciennes valeurs doivent pouvoir être retrouvées. La structure détaillée de cet historique sera définie lors de la conception (phase 3). Le **graphique d'évolution des dépenses** (FR-53) est **reporté après le MVP** : conserver l'historique n'oblige pas à développer dès le MVP les graphiques qui l'exploitent.
 - **Pas de suppression logique** : aucun champ `deletedAt` n'est requis au MVP, et aucun mécanisme de suppression logique n'est prévu sans besoin fonctionnel approuvé.
-- **Suppression annulable** (FR-12) : la suppression d'un abonnement peut être annulée pendant une courte période ; une fois ce délai expiré, la suppression est **effective**.
+- **Suppression individuelle** (FR-12) : la suppression d'un abonnement peut être annulée pendant **5 secondes** ; si l'utilisateur n'annule pas, la suppression devient **définitive** à l'expiration de ce délai. La suppression définitive d'un abonnement efface aussi **tout son historique associé** : aucune donnée historique orpheline ne subsiste.
 - **Suppression totale** (FR-62) : elle garantit l'**effacement réel de toutes les données locales** de l'utilisateur conservées dans IndexedDB : abonnements, historiques, paramètres et toute autre donnée. **Aucun historique ne subsiste** après cette opération.
 
 > Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Les points encore ouverts (calendrier, rappels, statistiques, compteurs pour les abonnements en pause, résiliés ou non suivis) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
@@ -52,7 +52,7 @@ Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-1
 |---|---|---|
 | FR-10 | Ajouter un abonnement via un formulaire validé (messages d'erreur par champ). | M |
 | FR-11 | Modifier un abonnement. | M |
-| FR-12 | Supprimer un abonnement, avec confirmation et possibilité d'annuler (« Annuler » pendant quelques secondes). Passé ce délai, la suppression est effective (§1.1). | M |
+| FR-12 | Supprimer un abonnement, avec confirmation et possibilité d'annuler (« Annuler » pendant **5 secondes**). Si l'utilisateur n'annule pas, la suppression devient définitive à l'expiration de ce délai, historique associé compris (§1.1). | M |
 | FR-13 | Consulter le détail d'un abonnement. | M |
 | FR-14 | Activer / désactiver le suivi d'un abonnement. | M |
 | FR-15 | Lister, rechercher par nom, filtrer par statut/catégorie, trier par montant, date ou nom. | M |

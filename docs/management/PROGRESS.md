@@ -7,11 +7,28 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 approuvés et documentés le 2026-12-20 ; autres corrections de l'audit et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; revue finale de l'audit, autres corrections et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : compléments à l'audit T-010 (D-06, historique, délai FR-12)
+
+**Points approuvés par le Product Owner**
+- **A — Cohérence de D-06** : la phrase des « Conséquences » de §10.6 ne cite plus la suppression logique parmi les éléments du modèle de données ; elle précise qu'il n'y a pas de suppression logique au MVP (arbitrage C2). Le choix et les principes de D-06 sont inchangés.
+- **B — Historique et suppression individuelle** : l'historique des prix et des statuts est conservé tant que l'abonnement existe ; sa suppression définitive efface tout son historique associé, sans donnée orpheline. La suppression totale (FR-62) continue d'effacer toutes les données locales.
+- **C — Délai d'annulation de FR-12** : 5 secondes ; sans annulation, la suppression devient définitive à l'expiration du délai.
+
+**Documentation**
+- [REQUIREMENTS.md](../product/REQUIREMENTS.md) : FR-12 et §1.1.
+- [ARCHITECTURE.md](../technical/ARCHITECTURE.md) : §5 (données) et une phrase des « Conséquences » de §10.6. Aucune décision D-01 à D-15 modifiée.
+- [TASKS.md](TASKS.md) : T-010 et T-121.
+- Aucun critère d'acceptation détaillé n'existe encore (prévu en T-023) : rien d'autre à mettre à jour.
+
+**État**
+- T-010 **non terminée** : l'audit documentaire doit encore faire l'objet d'une revue finale.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-20 — Phase 2 : documentation des arbitrages C1 et C2 de l'audit T-010
 
