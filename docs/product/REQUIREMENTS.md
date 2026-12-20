@@ -4,7 +4,7 @@
 > Dernière mise à jour : 2026-12-17
 > Priorités : **M** = MVP obligatoire · **S** = souhaitable après MVP · **L** = plus tard (nécessite souvent un backend)
 
-Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TASKS.md](../management/TASKS.md), les PR et les tests.
+Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TASKS.md](../management/TASKS.md), les messages de commit, les comptes rendus de tâche et les tests.
 
 ## 1. Modèle de données d'un abonnement
 
@@ -155,7 +155,7 @@ Facteur « nombre de facturations par an » :
 | NFR-07 | Sécurité | Aucun secret dans le dépôt ni dans le bundle ; Content Security Policy stricte ; aucune dépendance tierce chargée à l'exécution sans justification ; données validées à chaque frontière (formulaire, import, lecture IndexedDB). |
 | NFR-08 | Vie privée | Aucune donnée d'abonnement envoyée à un serveur dans le MVP. Toute collecte d'analytics doit être documentée et validée. |
 | NFR-09 | Fiabilité | Calculs couverts par des tests unitaires (dont tous les cas limites de §3) ; migrations de schéma IndexedDB testées. |
-| NFR-10 | Maintenabilité | TypeScript strict, lint et format automatiques, CI qui bloque la fusion si tests/lint/build échouent. |
+| NFR-10 | Maintenabilité | TypeScript strict, lint et format automatiques. Vérifications locales (lint, typecheck, tests, build) **obligatoires avant chaque commit**. Une CI s'exécute **après chaque push sur `main`** : elle vérifie automatiquement la qualité du code et signale tout échec, qui se corrige par un nouveau commit. |
 | NFR-11 | Compatibilité | Deux dernières versions de Chrome, Edge, Firefox, Safari (macOS et iOS), Samsung Internet. |
 | NFR-12 | Internationalisation | Textes externalisés dès le départ (pas de chaînes en dur dans les composants), même si seule la langue française est livrée au MVP. |
 

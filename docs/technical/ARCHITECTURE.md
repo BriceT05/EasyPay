@@ -159,7 +159,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 
 ### 10.1 D-01 — Stack front : APPROUVÉE
 
-- **Statut** : APPROUVÉE le 2026-12-17 par le Product Owner et le chef de projet.
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-17.
 - **Technologies retenues** :
   - **React** pour l'interface ;
   - **TypeScript en mode strict** (`"strict": true`) ;

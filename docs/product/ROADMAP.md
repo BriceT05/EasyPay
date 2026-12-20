@@ -25,6 +25,6 @@
 ## Principes
 
 1. **Le cœur métier avant l'interface** : les calculs sont la promesse principale du produit ; ils sont développés et testés en premier, indépendamment de React.
-2. **Une fonctionnalité = une PR** revue et validée.
+2. **Une tâche = une modification ciblée, vérifiée, enregistrée dans un commit sur `main` et soumise à une revue indépendante du chef de projet.** Les vérifications locales passent avant le commit ; une correction demandée en revue fait l'objet d'un nouveau commit (voir [PROJECT_RULES.md §2](../../PROJECT_RULES.md#2-processus-de-travail)).
 3. **Pas de Premium sans backend** (voir [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend)).
 4. **Le modèle de données anticipe la synchronisation** (UUID, `updatedAt`, suppression logique) pour ne pas bloquer une future phase 6.
