@@ -2,7 +2,7 @@
 
 > **Statut : phase 1 — cadrage.** Aucune ligne de code applicatif n'a encore été écrite. Ce dépôt contient la documentation de référence, en attente de validation.
 
-EasyPay (nom de travail) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
+EasyPay (**nom de travail provisoire** : il ne sera pas retenu comme nom public définitif, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
 
 L'utilisateur saisit ses abonnements ; l'application calcule et suit. EasyPay **n'accède pas** aux comptes bancaires et **ne détecte pas** automatiquement les paiements.
 

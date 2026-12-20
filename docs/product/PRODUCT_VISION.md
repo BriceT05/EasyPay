@@ -27,6 +27,8 @@ Permettre à chacun de **reprendre le contrôle de ses dépenses récurrentes** 
 
 ## 4. Positionnement
 
+> **Nom du produit** : « EasyPay » est un **nom de travail provisoire**. Il ne sera pas retenu comme identité publique définitive (décision D-12, [ARCHITECTURE.md §10.12](../technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)). Le nouveau nom sera choisi ultérieurement par le Product Owner, après vérification des marques et des domaines.
+
 EasyPay est un **outil de suivi semi-automatique** : l'utilisateur saisit ses abonnements, l'application calcule et suit.
 
 EasyPay **n'est pas** :

@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20) et D-11 (ton rédactionnel, 2026-12-20) sont **approuvées** ; les décisions D-12 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20) et D-12 (nom du produit, 2026-12-20) sont **approuvées** ; les décisions D-13 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -152,7 +152,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-09 | Hébergement | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Cloudflare Pages** pour le MVP, déploiement continu depuis GitHub sur `main`, CDN Cloudflare, HTTPS, offre gratuite privilégiée ; aucun autre service Cloudflare adopté. Détail en §10.9. | 4.0 |
 | D-10 | Police | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Inter auto-hébergée**, police principale, sans service tiers, licence SIL OFL 1.1 conservée avec les fichiers. Détail en §10.10. | 3 |
 | D-11 | Ton | ✅ **APPROUVÉE** le 2026-12-20 (option A) : ton **professionnel et formel**, **vouvoiement** systématique en français, formulations claires et courtoises, cohérence entre français et anglais. Détail en §10.11. | 3 |
-| D-12 | **Nom du produit** | « EasyPay » suggère un service de **paiement** (ce que le produit n'est pas) et est déjà utilisé par plusieurs sociétés de paiement → risque de confusion et de conflit de marque. Recommandation : vérification de marque (INPI/EUIPO/OAPI) avant tout lancement public, envisager un nom orienté « abonnements ». | Lancement public |
+| D-12 | **Nom du produit** | ✅ **APPROUVÉE** le 2026-12-20 (option B) : « EasyPay » est **abandonné comme nom définitif** ; il reste un **nom de travail provisoire**. Une nouvelle identité sera recherchée et choisie ultérieurement par le PO, après vérification des marques et domaines. Détail en §10.12. | Lancement public |
 | D-13 | Licence du dépôt | Dépôt public sans licence = tous droits réservés (souvent l'intention pour un produit commercial). À confirmer explicitement. | Aucun |
 | D-14 | Analytics | Aucun au MVP, ou outil sans cookie (Plausible, Umami, Vercel Analytics) après validation | 4.6 |
 | D-15 | Gestionnaire de paquets | pnpm (rapide, strict) ou npm (par défaut) | 4.0 |
@@ -493,6 +493,38 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   1. **Variante d'anglais** (américain ou britannique) pour l'orthographe et les formats de date.
   2. **Glossaire bilingue** des termes fixes (*abonnement / subscription*, *prochaine échéance / next renewal*, etc.), à établir avec les maquettes.
 - **Hors périmètre de cette décision** : le nom du produit (D-12) et les décisions D-12 à D-15.
+
+### 10.12 D-12 — Nom du produit : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option B — abandonner « EasyPay » comme nom définitif et rechercher une nouvelle identité**.
+- **Principes approuvés** :
+  1. **« EasyPay » est un nom de travail provisoire.**
+  2. Il **ne sera pas retenu comme identité publique définitive**.
+  3. Le produit reste un **gestionnaire personnel de suivi des abonnements**, et **non un service de paiement** ([PRODUCT_VISION.md §4](../product/PRODUCT_VISION.md#4-positionnement)).
+  4. La nouvelle identité devra respecter les critères suivants : **distinction** (se démarquer des noms existants), **prononciation internationale** (au moins en français et en anglais, D-05), **mémorisation** et **cohérence avec le produit**.
+  5. La **vérification des marques et des noms de domaine** est nécessaire **avant toute adoption publique**.
+  6. Le **nouveau nom sera choisi ultérieurement par le Product Owner**.
+- **Justification** : « EasyPay » évoque un service de paiement, ce que le produit n'est pas, et le nom est déjà utilisé par plusieurs sociétés de paiement, d'où un risque de confusion et de conflit de marque.
+- **Ce qui ne change pas** :
+  - Le nom du **dépôt GitHub** (`BriceT05/EasyPay`), les **identifiants techniques** et les **noms de fichiers** restent inchangés à ce stade.
+  - Les documents continuent d'employer « EasyPay » comme **nom de travail** jusqu'au choix du nouveau nom.
+  - **Aucun nouveau nom n'est proposé ni retenu** par cette décision.
+- **Cohérence avec les décisions approuvées** :
+  - **D-05 / D-11** : les textes d'interface centralisés dans les fichiers de traduction faciliteront le remplacement du nom ; le nouveau nom devra convenir en français et en anglais.
+  - **D-06** : aucun effet sur le modèle économique.
+  - **D-09** : le domaine personnalisé de Cloudflare Pages dépend du nouveau nom (§10.9, point 3).
+  - **D-01 à D-04, D-07, D-08, D-10** : sans effet.
+- **Conséquences** :
+  - Aucun lancement public sous le nom « EasyPay » ; la tâche T-012 couvre la recherche d'identité et les vérifications avant adoption.
+  - Aucun domaine ni aucune marque n'est réservé à ce stade.
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Calendrier** du choix du nom : au plus tard avant le lancement public ; idéalement avant les maquettes définitives (phase 3) ou la phase 4.0, pour limiter les reprises.
+  2. **Textes visibles par l'utilisateur** contenant le nom (titre de l'application, manifeste PWA, messages comme « sauvegarde EasyPay » dans DESIGN_SYSTEM §6) : proposition, faire passer le nom par une seule entrée des fichiers de traduction pour le remplacer en un point.
+  3. **Identifiants techniques dérivés du nom** (nom de la base IndexedDB, format ou nom des fichiers d'export) : proposition, utiliser des identifiants neutres, indépendants du nom commercial, afin qu'un changement de nom n'impose pas de migration. À valider avant l'implémentation.
+  4. **Renommage éventuel du dépôt** après le choix du nom : décision du PO.
+  5. **Périmètre de la vérification** (offices de marques, extensions de domaine, réseaux sociaux) : la ligne initiale citait INPI, EUIPO et OAPI ; périmètre exact à fixer par le PO.
+- **Hors périmètre de cette décision** : le choix du nouveau nom, la licence du dépôt (D-13) et les décisions D-13 à D-15.
 
 ## 11. Risques techniques
 

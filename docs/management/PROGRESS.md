@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-11 approuvées le 2026-12-20 ; D-12 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-12 approuvées le 2026-12-20 ; D-13 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-12
+
+**Décision**
+- **D-12 (nom du produit) approuvée officiellement par le Product Owner** le 2026-12-20 : **option B**, « EasyPay » est abandonné comme nom définitif et reste un **nom de travail provisoire**. Le produit reste un gestionnaire personnel de suivi des abonnements, non un service de paiement. La nouvelle identité devra être distinctive, prononçable à l'international, facile à mémoriser et cohérente avec le produit ; marques et domaines seront vérifiés avant adoption publique ; le nom sera choisi ultérieurement par le PO. Détail : [ARCHITECTURE.md §10.12](../technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-12, §10.12), README et PRODUCT_VISION §4 (nom présenté comme provisoire), TASKS (T-011, T-012 reformulée).
+- Aucun nouveau nom proposé ; dépôt, identifiants techniques et noms de fichiers inchangés.
+
+**État**
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-13.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-11
 
