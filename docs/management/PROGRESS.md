@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-08 approuvées le 2026-12-20 ; D-09 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-09 approuvées le 2026-12-20 ; D-10 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-09
+
+**Décision**
+- **D-09 (hébergement) approuvée officiellement par le Product Owner** le 2026-12-20 : **option A, Cloudflare Pages** pour le MVP. SPA React + TypeScript + Vite, déploiement continu depuis GitHub sur `main`, CDN Cloudflare, HTTPS obligatoire, domaine personnalisé possible, offre gratuite privilégiée dans le respect de ses limites, aucun backend requis. L'adoption de Cloudflare Pages n'implique aucun autre service Cloudflare. Détail : [ARCHITECTURE.md §10.9](../technical/ARCHITECTURE.md#109-d-09--hébergement--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, schéma §2, ligne Vercel du §3 marquée non retenue, ligne D-09, §10.9), TASKS (T-011, T-102 reformulée).
+- Points signalés comme **propositions à valider** : mode de déploiement, prévisualisations, domaine personnalisé, en-têtes et routage SPA, limites de l'offre gratuite, mesure d'audience (D-14).
+
+**État**
+- **Aucune configuration réelle de Cloudflare Pages** ; **aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-10.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-08
 

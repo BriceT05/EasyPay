@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20) et D-08 (arrondi financier, 2026-12-20) sont **approuvées** ; les décisions D-09 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20) et D-09 (hébergement, 2026-12-20) sont **approuvées** ; les décisions D-10 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -33,7 +33,7 @@
 │  Service worker (cache hors ligne)                               │
 └──────────────────────────────────────────────────────────────────┘
         ▲ fichiers statiques uniquement
-   Hébergement statique (Vercel ou équivalent)
+   Hébergement statique (Cloudflare Pages, D-09)
 ```
 
 Point clé : le **domaine métier est isolé** (fonctions pures, testables sans navigateur). La persistance passe par une interface `SubscriptionRepository` : remplacer IndexedDB par une API distante plus tard ne touchera ni l'UI ni les calculs.
@@ -54,7 +54,7 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 | **Recharts** | ✅ Acceptable | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
 | **date-fns** | ✅ Recommandé | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. | Temporal API (pas encore disponible partout) ; Day.js. |
 | **PWA** | ✅ Recommandé | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
-| **Vercel** | ✅ Acceptable | Déploiement Git simple : chaque push sur `main` peut déclencher un déploiement automatique. Les déploiements de prévisualisation (par branche ou PR) existent mais ne font pas partie du workflow courant, qui se fait directement sur `main`. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
+| **Vercel** | ➖ Non retenu (D-09 : **Cloudflare Pages**, §10.9) | *Analyse initiale :* déploiement Git simple : chaque push sur `main` peut déclencher un déploiement automatique. Les déploiements de prévisualisation (par branche ou PR) existent mais ne font pas partie du workflow courant, qui se fait directement sur `main`. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
 
 ### Outillage complémentaire proposé
 
@@ -149,7 +149,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-06 | Premium | ✅ **APPROUVÉE** le 2026-12-20 (option C) : MVP entièrement gratuit, sans paiement ni Premium actif ; modèle Premium anticipé et développé seulement après validation du périmètre backend. Détail en §10.6. | Roadmap |
 | D-07 | Statut vs suivi | ✅ **APPROUVÉE** le 2026-12-20 (option B) : deux champs distincts et indépendants, `status` (état réel) et `tracked` (choix de suivi), sans champ `archived`. Détail en §10.7. | 4.1 |
 | D-08 | Arrondi financier | ✅ **APPROUVÉE** le 2026-12-20 (option D) : calculs exacts, précision intermédiaire conservée, arrondi bancaire Half Even au résultat final, à l'unité mineure de chaque devise (ISO 4217). Détail en §10.8. | 4.1 |
-| D-09 | Hébergement | Vercel (ou Cloudflare Pages / Netlify, équivalents) | 4.0 |
+| D-09 | Hébergement | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Cloudflare Pages** pour le MVP, déploiement continu depuis GitHub sur `main`, CDN Cloudflare, HTTPS, offre gratuite privilégiée ; aucun autre service Cloudflare adopté. Détail en §10.9. | 4.0 |
 | D-10 | Police | Inter auto-hébergée | 3 |
 | D-11 | Ton | Vouvoiement | 3 |
 | D-12 | **Nom du produit** | « EasyPay » suggère un service de **paiement** (ce que le produit n'est pas) et est déjà utilisé par plusieurs sociétés de paiement → risque de confusion et de conflit de marque. Recommandation : vérification de marque (INPI/EUIPO/OAPI) avant tout lancement public, envisager un nom orienté « abonnements ». | Lancement public |
@@ -392,6 +392,41 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   5. **Taux de change manuels (D-04)** : précision maximale d'un taux saisi et représentation exacte de ce taux. À préciser avec la structure des données de taux.
   6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : hors du champ de D-08 ; règle d'arrondi à définir si nécessaire.
 - **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15.
+
+### 10.9 D-09 — Hébergement : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option A — Cloudflare Pages** pour héberger le MVP d'EasyPay.
+- **Principes approuvés** :
+  1. Hébergement d'une **application React + TypeScript + Vite (SPA)** (D-01).
+  2. **Déploiement continu depuis le dépôt GitHub, sur `main`**.
+  3. Distribution des ressources statiques via le **CDN Cloudflare**.
+  4. **HTTPS obligatoire**.
+  5. **Domaine personnalisé** pris en charge.
+  6. **Offre gratuite privilégiée** pour le MVP, dans les limites de son utilisation autorisée.
+  7. **Aucun backend** requis pour l'hébergement initial.
+  8. Architecture permettant une **évolution ultérieure vers un backend**.
+  9. Les **limites, quotas et conditions** de l'offre doivent être respectés.
+- **Portée** : l'adoption de Cloudflare Pages **n'implique pas** l'adoption de Cloudflare Workers, de Pages Functions ni d'aucun autre service Cloudflare (base de données, stockage, analytics, etc.). Tout autre service ferait l'objet d'une décision distincte.
+- **Justification** : l'application est un ensemble de fichiers statiques sans serveur (D-01, D-02) ; Cloudflare Pages les sert depuis un CDN en HTTPS, se branche sur le dépôt GitHub et propose une offre gratuite adaptée à un MVP.
+- **Cohérence avec les décisions approuvées** :
+  - **D-01 / D-02 / D-03** : seuls les fichiers produits par le build Vite sont hébergés ; les données restent dans le navigateur (IndexedDB) et ne transitent pas par l'hébergeur.
+  - **D-04** : aucun appel à une API de change ; l'hébergement n'ajoute aucun appel réseau à l'exécution.
+  - **D-05 / D-07 / D-08** : sans effet.
+  - **D-06** : l'offre gratuite de l'hébergeur ne crée aucun Premium ; le futur backend fera l'objet de sa propre décision (§9).
+  - **Workflow du projet** : le déploiement suit `main`, conformément au travail direct sur `main` ([PROJECT_RULES.md §2](../../PROJECT_RULES.md#2-processus-de-travail)). La CI GitHub Actions et les vérifications locales avant commit restent la première barrière (§3).
+- **Conséquences** :
+  - Le **socle (phase 4.0)** inclura la configuration du déploiement sur Cloudflare Pages (T-102). **Aucune configuration réelle n'est faite à ce stade.**
+  - La **Content Security Policy** et les autres en-têtes de sécurité (§6, NFR-07) seront définis au niveau de l'hébergement Cloudflare Pages.
+  - Aucun secret n'est nécessaire au fonctionnement du site ; si un identifiant de déploiement devait être utilisé, il ne serait jamais placé dans le dépôt (PROJECT_RULES §4).
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Mode de déploiement** : intégration Git native de Cloudflare Pages (build réalisé par Cloudflare) ou build par GitHub Actions puis envoi vers Cloudflare Pages. À valider en phase 4.0.
+  2. **Déploiements de prévisualisation** : Cloudflare Pages peut en créer pour d'autres branches ; ils ne font pas partie du workflow courant (travail direct sur `main`). Les désactiver ou non est à décider.
+  3. **Domaine personnalisé** : nom et achat à décider, en lien avec la vérification du nom du produit (D-12, T-012). En attendant, l'adresse fournie par Cloudflare Pages peut servir.
+  4. **Configuration des en-têtes et du routage SPA** (fichiers de configuration de Cloudflare Pages, comportement des routes inconnues, mise en cache du service worker de la PWA) : à définir et vérifier lors de la mise en place.
+  5. **Limites et conditions de l'offre gratuite** : à vérifier dans la documentation officielle de Cloudflare au moment de la configuration ; aucun chiffre n'est fixé ici.
+  6. **Mesure d'audience** : relève de D-14, toujours en attente ; l'adoption de Cloudflare Pages ne vaut pas adoption d'un outil d'analytics Cloudflare.
+- **Hors périmètre de cette décision** : toute configuration réelle de Cloudflare Pages, Cloudflare Workers et les autres services Cloudflare, le choix du backend futur, et les décisions D-10 à D-15.
 
 ## 11. Risques techniques
 
