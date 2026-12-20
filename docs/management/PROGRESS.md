@@ -13,6 +13,17 @@
 
 ## Journal
 
+### 2026-12-20 — Phase 2 : mise en cohérence documentaire après D-04
+
+**Corrections** (documentation uniquement, aucune nouvelle décision)
+- [REQUIREMENTS.md](../product/REQUIREMENTS.md) FR-24 : la source des taux n'est plus « en attente » ; l'exigence reprend D-04 (conversion facultative, taux manuels datés, estimations, montants d'origine accessibles, aucune API de change au MVP).
+- [ARCHITECTURE.md §8](../technical/ARCHITECTURE.md#8-limites-dune-architecture-sans-backend) : la ligne « Taux de change » ne propose plus d'API de change pour le MVP ; des taux automatiques restent une éventualité future, à décider ultérieurement.
+- ARCHITECTURE §10.1 et §10.3 : les mentions « Hors périmètre » ne présentent plus D-02, D-03 et D-04 comme ouvertes. Le contenu des décisions est inchangé.
+
+**État**
+- D-01 à D-04 approuvées ; D-05 à D-15 en attente.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
 ### 2026-12-20 — Phase 2 : approbation de la décision D-04
 
 **Décision**

@@ -128,7 +128,7 @@ Ces limites doivent être **connues du PO et expliquées aux utilisateurs**.
 | **Notifications** | Rappels visibles dans l'app ; notification système quand l'app est ouverte ; **export .ics** vers l'agenda de l'utilisateur (fiable : c'est son agenda qui alerte). | Notification fiable quand l'application est fermée : le Web Push exige un serveur d'envoi. Les API de déclenchement local (« Notification Triggers ») ont été abandonnées. Sur iOS, le push web n'existe que pour une PWA installée et nécessite aussi un serveur. | Backend + Web Push (VAPID) et/ou e-mails planifiés. |
 | **Paiements Premium** | Rien de fiable. | Encaisser un paiement et **vérifier** un droit d'accès. Tout drapeau « premium » stocké côté client se modifie en 1 minute via les outils du navigateur. Une clé de licence vérifiée côté client se partage et se contourne. | Backend + prestataire de paiement (Stripe, Paddle ; pour l'Afrique de l'Ouest, étudier Wave, Orange Money, CinetPay, PayDunya), webhooks, droits vérifiés côté serveur. |
 | **Protection des droits Premium** | — | **Aucune** protection possible. | Les fonctionnalités Premium doivent dépendre d'un service serveur (sync, rappels e-mail, sauvegarde) : ainsi, le Premium protège un **service rendu**, pas un simple affichage. |
-| **Taux de change** | Saisie manuelle par l'utilisateur, ou appel direct à une API publique gratuite depuis le navigateur. | Garantie de disponibilité, clé API privée (toute clé dans le bundle est publique). | Proxy serveur avec cache. |
+| **Taux de change** | MVP : **saisie manuelle uniquement**, chaque taux étant daté par l'utilisateur (D-04, §10.4). Aucune API de change ni conversion automatique externe. | Taux à jour automatiquement ; garantie de disponibilité ; clé API privée (toute clé dans le bundle est publique). | Éventuellement, des taux automatiques fournis par un service serveur (proxy avec cache) : à décider ultérieurement, hors MVP. |
 | **Analytics / support** | Outil d'analytics sans cookie appelé depuis le client (si validé). | Diagnostic des données d'un utilisateur. | — |
 
 **Conséquence recommandée** : le MVP est **entièrement gratuit**. Le Premium est conçu en même temps que le backend (phase 6), autour de services qui nécessitent réellement un serveur.
@@ -176,7 +176,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
      - **Logique métier** (`domain/`) : fonctions TypeScript pures (calculs, validation, devises, échéances). Elle ne dépend ni de React ni du navigateur et est testable isolément.
      - **Couche de stockage** (`data/`) : persistance derrière une interface de repository. On peut remplacer le stockage sans modifier l'interface ni la logique métier.
   3. **Règle de dépendance** : l'interface dépend du métier et du stockage ; le stockage dépend du métier ; le métier ne dépend de rien.
-- **Hors périmètre de cette décision** : le choix du stockage (D-02), de la gestion d'état (D-03), de l'hébergement (D-09) et du gestionnaire de paquets (D-15). Ces décisions restent ouvertes.
+- **Hors périmètre de cette décision** : le choix du stockage (D-02, approuvée depuis, §10.2), de la gestion d'état (D-03, approuvée depuis, §10.3), de l'hébergement (D-09) et du gestionnaire de paquets (D-15). D-09 et D-15 restent ouvertes.
 
 ### 10.2 D-02 — Stockage local : APPROUVÉE
 
@@ -224,7 +224,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Le schéma du §2 reste valable : Zustand est limité à l'état d'interface, de façon minimale.
   - La séparation en trois couches (D-01) est préservée : Zustand appartient à la couche interface ; la logique métier ne dépend ni de React ni de Zustand.
   - La structure détaillée des stores n'est **pas définie par cette décision** : elle sera établie lors du développement, uniquement pour les besoins avérés. L'installation de Zustand interviendra à ce moment, avec la justification prévue par les règles du projet.
-- **Hors périmètre de cette décision** : la structure détaillée des stores, le mécanisme de lecture réactive des données Dexie dans l'interface, et les décisions D-04 à D-15.
+- **Hors périmètre de cette décision** : la structure détaillée des stores, le mécanisme de lecture réactive des données Dexie dans l'interface, la gestion des devises (D-04, approuvée depuis, §10.4) et les décisions D-05 à D-15, qui restent en attente.
 
 ### 10.4 D-04 — Gestion des devises : APPROUVÉE
 

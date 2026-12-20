@@ -1,7 +1,7 @@
 # Exigences — EasyPay
 
 > Statut : **Proposition — en attente de validation**
-> Dernière mise à jour : 2026-12-17
+> Dernière mise à jour : 2026-12-20
 > Priorités : **M** = MVP obligatoire · **S** = souhaitable après MVP · **L** = plus tard (nécessite souvent un backend)
 
 Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TASKS.md](../management/TASKS.md), les messages de commit, les comptes rendus de tâche et les tests.
@@ -58,7 +58,7 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | FR-21 | Calculer la prochaine échéance à partir de la date et du cycle, y compris en fin de mois (règles §3). | M |
 | FR-22 | Avancer automatiquement `nextRenewalDate` quand la date est passée (au chargement de l'app). | M |
 | FR-23 | Gérer plusieurs devises : affichage correct de chaque devise ; totaux **par devise** (aucune conversion implicite). | M |
-| FR-24 | Conversion vers une devise principale choisie par l'utilisateur. Source des taux : **décision en attente (D-04)**. | S |
+| FR-24 | Conversion **facultative** vers une devise de référence choisie par l'utilisateur, à partir de **taux saisis manuellement**, chacun associé à sa **date de mise à jour**. Les montants convertis sont présentés comme des **estimations** ; les montants d'origine restent toujours accessibles. Aucun taux automatique ni API de change dans le MVP (décision D-04, [ARCHITECTURE.md §10.4](../technical/ARCHITECTURE.md#104-d-04--gestion-des-devises--approuvée)). | S |
 
 ### D. Calendrier
 
