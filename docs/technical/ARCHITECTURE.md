@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20) et D-13 (licence du dépôt, 2026-12-20) sont **approuvées** ; les décisions D-14 et D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20), D-13 (licence du dépôt, 2026-12-20) et D-14 (analytics, 2026-12-20) sont **approuvées** ; la décision D-15 reste une proposition à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -129,7 +129,7 @@ Ces limites doivent être **connues du PO et expliquées aux utilisateurs**.
 | **Paiements Premium** | Rien de fiable. | Encaisser un paiement et **vérifier** un droit d'accès. Tout drapeau « premium » stocké côté client se modifie en 1 minute via les outils du navigateur. Une clé de licence vérifiée côté client se partage et se contourne. | Backend + prestataire de paiement (Stripe, Paddle ; pour l'Afrique de l'Ouest, étudier Wave, Orange Money, CinetPay, PayDunya), webhooks, droits vérifiés côté serveur. |
 | **Protection des droits Premium** | — | **Aucune** protection possible. | Les fonctionnalités Premium doivent dépendre d'un service serveur (sync, rappels e-mail, sauvegarde) : ainsi, le Premium protège un **service rendu**, pas un simple affichage. |
 | **Taux de change** | MVP : **saisie manuelle uniquement**, chaque taux étant daté par l'utilisateur (D-04, §10.4). Aucune API de change ni conversion automatique externe. | Taux à jour automatiquement ; garantie de disponibilité ; clé API privée (toute clé dans le bundle est publique). | Éventuellement, des taux automatiques fournis par un service serveur (proxy avec cache) : à décider ultérieurement, hors MVP. |
-| **Analytics / support** | Outil d'analytics sans cookie appelé depuis le client (si validé). | Diagnostic des données d'un utilisateur. | — |
+| **Analytics / support** | MVP : **aucun outil d'analytics** (D-14, §10.14). *Analyse initiale : un outil sans cookie appelé depuis le client restait techniquement possible.* | Diagnostic des données d'un utilisateur ; mesure d'usage (activation, rétention). | Nouvelle décision du PO si un besoin de mesure apparaît. |
 
 **Conséquence (décision D-06, approuvée le 2026-12-20, §10.6)** : le MVP est **entièrement gratuit**. Le Premium est conçu en même temps que le backend (phase 6), autour de services qui nécessitent réellement un serveur.
 
@@ -154,7 +154,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-11 | Ton | ✅ **APPROUVÉE** le 2026-12-20 (option A) : ton **professionnel et formel**, **vouvoiement** systématique en français, formulations claires et courtoises, cohérence entre français et anglais. Détail en §10.11. | 3 |
 | D-12 | **Nom du produit** | ✅ **APPROUVÉE** le 2026-12-20 (option B) : « EasyPay » est **abandonné comme nom définitif** ; il reste un **nom de travail provisoire**. Une nouvelle identité sera recherchée et choisie ultérieurement par le PO, après vérification des marques et domaines. Détail en §10.12. | Lancement public |
 | D-13 | Licence du dépôt | ✅ **APPROUVÉE** le 2026-12-20 (option D) : **aucune licence pour le moment** ; le dépôt peut rester public, aucun fichier de licence open source n'est ajouté, tous droits réservés au titulaire des droits d'auteur. Détail en §10.13. | Aucun |
-| D-14 | Analytics | Aucun au MVP, ou outil sans cookie (Plausible, Umami, Vercel Analytics) après validation | 4.6 |
+| D-14 | Analytics | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **aucun outil d'analytics au MVP**, aucun suivi statistique des visiteurs ni collecte comportementale par un tiers ; toute intégration future exigera une nouvelle décision du PO. Détail en §10.14. | 4.6 |
 | D-15 | Gestionnaire de paquets | pnpm (rapide, strict) ou npm (par défaut) | 4.0 |
 
 ### 10.1 D-01 — Stack front : APPROUVÉE
@@ -556,6 +556,39 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   1. **Identification du titulaire des droits** (personne ou structure) dans le README ou une mention de droits d'auteur : à préciser par le PO.
   2. **Liste des licences des dépendances** (fichier de notices tierces) à fournir avec l'application lors de la phase 4 : format et emplacement à définir.
 - **Hors périmètre de cette décision** : la protection de la marque et du nom (D-12, T-012), la mesure d'audience (D-14) et le gestionnaire de paquets (D-15).
+
+### 10.14 D-14 — Analytics : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option A — aucun outil d'analytics au MVP**.
+- **Règles approuvées** :
+  1. **Aucun outil d'analytics externe** dans le MVP.
+  2. **Aucun suivi des visiteurs** à des fins statistiques.
+  3. **Aucune collecte de données comportementales** par un prestataire tiers.
+  4. **Aucun Google Analytics, Plausible, Umami** ni outil équivalent au lancement.
+  5. Les données relatives aux abonnements **restent dans le stockage local** défini par D-02 (IndexedDB).
+  6. Toute **intégration future** d'un outil d'analytics nécessitera une **nouvelle décision explicite du Product Owner**.
+- **Justification** : préserver la confidentialité des utilisateurs, limiter les dépendances et respecter l'approche local-first du produit.
+- **Portée** :
+  - La décision concerne les **analytics et le suivi statistique**.
+  - Elle **n'interdit pas** les journaux techniques **locaux** nécessaires au fonctionnement ou au diagnostic de l'application (par exemple, des messages d'erreur dans la console du navigateur pendant le développement), tant qu'ils ne sont envoyés à aucun tiers.
+  - L'envoi de rapports d'erreurs vers un service externe (outil de suivi d'erreurs) n'est pas couvert par cette décision et demanderait lui aussi une décision du PO.
+- **Cohérence avec les décisions approuvées** :
+  - **D-02** : les données d'abonnement restent dans IndexedDB, sur l'appareil.
+  - **D-06** : sans backend ni analytics, le MVP gratuit ne collecte aucune donnée d'usage.
+  - **D-09** : l'adoption de Cloudflare Pages n'entraîne l'activation d'aucun outil d'analytics de Cloudflare.
+  - **D-04** : aucun appel réseau supplémentaire, comme pour les taux de change.
+  - **D-01, D-03, D-05, D-07, D-08, D-10 à D-13** : sans effet.
+  - **Exigences** : conforme à NFR-08 (aucune donnée d'abonnement envoyée à un serveur) et compatible avec une Content Security Policy stricte (§6).
+- **Conséquences** :
+  - Aucune bibliothèque ni aucun script d'analytics n'est ajouté au projet.
+  - Les indicateurs de succès de [PRODUCT_VISION.md §7](../product/PRODUCT_VISION.md#7-indicateurs-de-succès-proposition) (activation, rétention) **ne sont pas mesurables automatiquement au MVP** ; seuls les retours qualitatifs volontaires restent possibles.
+  - Aucun bandeau de consentement aux cookies n'est nécessaire pour des analytics.
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Canal de retours utilisateurs** (formulaire, adresse de contact, lien vers le dépôt) pour mesurer l'utilité perçue sans suivi : à définir par le PO.
+  2. **Réglages de l'hébergeur** : vérifier lors de la configuration de Cloudflare Pages (T-102) qu'aucun outil d'analytics n'est activé par défaut côté client.
+  3. **Mention dans l'interface ou une page de confidentialité** indiquant l'absence de suivi : à décider avec les textes (phase 3).
+- **Hors périmètre de cette décision** : le suivi d'erreurs externe, le gestionnaire de paquets (D-15) et tout futur backend.
 
 ## 11. Risques techniques
 

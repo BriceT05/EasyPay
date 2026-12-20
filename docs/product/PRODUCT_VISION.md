@@ -69,7 +69,7 @@ Le périmètre du Premium et les tarifs ne sont **pas définis**.
 
 ## 7. Indicateurs de succès (proposition)
 
-Sans backend ni analytics, ces indicateurs ne sont mesurables qu'avec un outil d'analytics respectueux de la vie privée (décision en attente).
+**Décision D-14 (approuvée le 2026-12-20)** : aucun outil d'analytics au MVP ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)). Les indicateurs d'activation et de rétention ne sont donc **pas mesurables automatiquement au MVP** ; les mesurer exigerait une nouvelle décision du Product Owner. Seuls les retours qualitatifs volontaires restent possibles.
 
 - Activation : % de visiteurs ajoutant au moins 3 abonnements.
 - Rétention : % d'utilisateurs revenant à 7 et 30 jours.

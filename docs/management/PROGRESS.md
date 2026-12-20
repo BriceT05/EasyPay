@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-13 approuvées le 2026-12-20 ; D-14 et D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-14 approuvées le 2026-12-20 ; D-15 reste à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-14
+
+**Décision**
+- **D-14 (analytics) approuvée officiellement par le Product Owner** le 2026-12-20 : **option A, aucun outil d'analytics au MVP**. Aucun outil externe, aucun suivi statistique des visiteurs, aucune collecte comportementale par un tiers (ni Google Analytics, ni Plausible, ni Umami, ni équivalent) ; les données d'abonnement restent dans le stockage local (D-02) ; toute intégration future exigera une nouvelle décision du PO. Les journaux techniques locaux restent permis. Détail : [ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne « Analytics / support » du §8, ligne D-14, §10.14), PRODUCT_VISION §7 (« décision en attente » remplacé), TASKS (T-011).
+- Points signalés comme **propositions à valider** : canal de retours utilisateurs, vérification des réglages de l'hébergeur, mention d'absence de suivi.
+
+**État**
+- **Aucune bibliothèque d'analytics ajoutée** ; **aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-15.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-13
 
