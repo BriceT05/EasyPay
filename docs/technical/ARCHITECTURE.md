@@ -241,7 +241,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Calcul des totaux par devise** :
   1. Les totaux **mensuels et annuels** sont calculés **séparément pour chaque devise**.
   2. **Aucun montant de devises différentes n'est additionné directement** ([REQUIREMENTS.md §3.3](../product/REQUIREMENTS.md#33-multi-devises), FR-23).
-  3. Les règles de normalisation et d'arrondi existantes s'appliquent à chaque total ([REQUIREMENTS.md §3](../product/REQUIREMENTS.md#3-règles-de-calcul-référence-pour-les-tests)) ; le mode d'arrondi d'affichage relève de D-08, qui reste en attente.
+  3. Les règles de normalisation et d'arrondi existantes s'appliquent à chaque total ([REQUIREMENTS.md §3](../product/REQUIREMENTS.md#3-règles-de-calcul-référence-pour-les-tests)) ; les règles d'arrondi relèvent de D-08, approuvée depuis (§10.8).
 - **Conversion manuelle facultative** (FR-24) :
   1. L'utilisateur **peut**, s'il le souhaite, définir une **devise de référence**. Sans devise de référence, seuls les totaux par devise sont affichés.
   2. La conversion repose uniquement sur des **taux saisis manuellement** par l'utilisateur.
@@ -253,7 +253,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Les calculs de totaux et de conversion sont **isolés dans la couche métier `domain/`** (fonctions pures, testables sans navigateur), conformément à D-01.
   - La devise de référence et les taux manuels sont des données persistantes de l'utilisateur : ils relèvent du stockage local (D-02) et ne sont pas dupliqués dans un store d'interface (D-03).
   - Aucun appel réseau n'est introduit par cette décision ; le fonctionnement hors ligne n'est pas affecté.
-- **Hors périmètre de cette décision** : le choix d'une bibliothèque de change ou d'un fournisseur externe de taux, le mode d'arrondi d'affichage (D-08), la structure détaillée des données de taux et l'interface de saisie, définies lors du développement.
+- **Hors périmètre de cette décision** : le choix d'une bibliothèque de change ou d'un fournisseur externe de taux, les règles d'arrondi financier (traitées par D-08, approuvée depuis, §10.8), la structure détaillée des données de taux et l'interface de saisie, définies lors du développement.
 
 ### 10.5 D-05 — Langues de l'application : APPROUVÉE
 
