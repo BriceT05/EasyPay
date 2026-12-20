@@ -53,7 +53,7 @@ Notes :
 
 | Élément | Proposition |
 |---|---|
-| Police | **Inter** (variable, auto-hébergée) — proposition, décision D-10. Raisons : excellente lisibilité aux petites tailles, chiffres tabulaires (`font-variant-numeric: tabular-nums`), large couverture de langues. Alternative : pile système (zéro téléchargement). |
+| Police | **Inter**, auto-hébergée — **approuvée** (D-10, 2026-12-20, [ARCHITECTURE.md §10.10](../technical/ARCHITECTURE.md#1010-d-10--police-de-caractères--approuvée)) ; licence SIL OFL 1.1 conservée avec les fichiers ; format (variable ou statique) à préciser à l'implémentation. Raisons : excellente lisibilité aux petites tailles, chiffres tabulaires (`font-variant-numeric: tabular-nums`), large couverture de langues. Alternative non retenue : pile système (zéro téléchargement). |
 | Chiffres | Toujours `tabular-nums` pour les montants et les dates. |
 
 Échelle (rem, base 16 px) :

@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20) et D-09 (hébergement, 2026-12-20) sont **approuvées** ; les décisions D-10 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20) et D-10 (police, 2026-12-20) sont **approuvées** ; les décisions D-11 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -150,7 +150,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-07 | Statut vs suivi | ✅ **APPROUVÉE** le 2026-12-20 (option B) : deux champs distincts et indépendants, `status` (état réel) et `tracked` (choix de suivi), sans champ `archived`. Détail en §10.7. | 4.1 |
 | D-08 | Arrondi financier | ✅ **APPROUVÉE** le 2026-12-20 (option D) : calculs exacts, précision intermédiaire conservée, arrondi bancaire Half Even au résultat final, à l'unité mineure de chaque devise (ISO 4217). Détail en §10.8. | 4.1 |
 | D-09 | Hébergement | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Cloudflare Pages** pour le MVP, déploiement continu depuis GitHub sur `main`, CDN Cloudflare, HTTPS, offre gratuite privilégiée ; aucun autre service Cloudflare adopté. Détail en §10.9. | 4.0 |
-| D-10 | Police | Inter auto-hébergée | 3 |
+| D-10 | Police | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Inter auto-hébergée**, police principale, sans service tiers, licence SIL OFL 1.1 conservée avec les fichiers. Détail en §10.10. | 3 |
 | D-11 | Ton | Vouvoiement | 3 |
 | D-12 | **Nom du produit** | « EasyPay » suggère un service de **paiement** (ce que le produit n'est pas) et est déjà utilisé par plusieurs sociétés de paiement → risque de confusion et de conflit de marque. Recommandation : vérification de marque (INPI/EUIPO/OAPI) avant tout lancement public, envisager un nom orienté « abonnements ». | Lancement public |
 | D-13 | Licence du dépôt | Dépôt public sans licence = tous droits réservés (souvent l'intention pour un produit commercial). À confirmer explicitement. | Aucun |
@@ -427,6 +427,35 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   5. **Limites et conditions de l'offre gratuite** : à vérifier dans la documentation officielle de Cloudflare au moment de la configuration ; aucun chiffre n'est fixé ici.
   6. **Mesure d'audience** : relève de D-14, toujours en attente ; l'adoption de Cloudflare Pages ne vaut pas adoption d'un outil d'analytics Cloudflare.
 - **Hors périmètre de cette décision** : toute configuration réelle de Cloudflare Pages, Cloudflare Workers et les autres services Cloudflare, le choix du backend futur, et les décisions D-10 à D-15.
+
+### 10.10 D-10 — Police de caractères : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option A — Inter auto-hébergée**.
+- **Principes approuvés** :
+  1. **Inter** est la **police principale** de l'application.
+  2. La police est **auto-hébergée** : ses fichiers sont servis avec l'application.
+  3. **Aucun chargement depuis un service tiers** (CDN de polices, Google Fonts, etc.) n'est nécessaire.
+  4. La **licence SIL Open Font License 1.1** d'Inter est respectée et **conservée avec les fichiers de police**.
+  5. La typographie reste **cohérente entre les thèmes clair et sombre** : même police, même échelle ([DESIGN_SYSTEM.md §2](../design/DESIGN_SYSTEM.md#2-typographie)).
+  6. Les **détails d'intégration technique** sont définis lors de l'implémentation.
+- **Justification** : Inter est très lisible aux petites tailles et propose des chiffres tabulaires, essentiels pour aligner les montants (DESIGN_SYSTEM §2). L'auto-hébergement évite d'envoyer des requêtes à un tiers, ce qui sert la vie privée (NFR-08) et le fonctionnement hors ligne (NFR-06).
+- **Cohérence avec les décisions approuvées** :
+  - **D-01 / D-09** : les fichiers de police font partie des ressources statiques produites par le build et servies par Cloudflare Pages ; aucun autre service n'est ajouté.
+  - **D-05** : la police doit couvrir les caractères du français et de l'anglais (accents, symboles monétaires utilisés).
+  - **D-06** : la licence SIL OFL 1.1 autorise l'usage gratuit, y compris commercial, sous ses conditions ; elle n'impose aucun coût au MVP.
+  - **D-02, D-03, D-04, D-07, D-08** : sans effet.
+  - **Sécurité (§6)** : une police servie depuis le même domaine reste compatible avec une Content Security Policy stricte (`default-src 'self'`).
+- **Conséquences** :
+  - Le dépôt contiendra, lors de l'implémentation, les fichiers de police **et** le texte de leur licence (OFL 1.1), placés ensemble.
+  - Les fichiers de police devront être mis en cache par la PWA pour rester disponibles hors ligne (NFR-06).
+  - **Aucune police n'est téléchargée ni ajoutée au dépôt à ce stade.**
+- **Points d'implémentation restant à préciser (propositions, non approuvées)** :
+  1. **Format et variantes** : version variable d'Inter ou fichiers statiques par graisse (DESIGN_SYSTEM prévoit 3 graisses : 400, 500, 600).
+  2. **Sous-ensemble de caractères** : §7 propose un sous-ensemble latin ; à vérifier qu'il couvre le français, l'anglais et les symboles monétaires affichés.
+  3. **Stratégie de chargement** : `font-display: swap` (proposé en §7), préchargement éventuel, et pile de polices de repli à définir pour limiter le décalage visuel.
+  4. **Source des fichiers** : distribution officielle d'Inter, version à figer ; emplacement exact des fichiers et de la licence dans le projet.
+- **Hors périmètre de cette décision** : l'échelle typographique et les graisses (déjà proposées dans DESIGN_SYSTEM §2), le ton éditorial (D-11) et les décisions D-11 à D-15.
 
 ## 11. Risques techniques
 

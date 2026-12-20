@@ -7,11 +7,26 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-09 approuvées le 2026-12-20 ; D-10 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-10 approuvées le 2026-12-20 ; D-11 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-10
+
+**Décision**
+- **D-10 (police de caractères) approuvée officiellement par le Product Owner** le 2026-12-20 : **option A, Inter auto-hébergée**. Police principale de l'application, aucun chargement depuis un service tiers, licence SIL Open Font License 1.1 respectée et conservée avec les fichiers, typographie cohérente entre thèmes clair et sombre ; détails d'intégration définis à l'implémentation. Détail : [ARCHITECTURE.md §10.10](../technical/ARCHITECTURE.md#1010-d-10--police-de-caractères--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-10, §10.10), DESIGN_SYSTEM §2 (statut « proposition » remplacé par « approuvée »), TASKS (T-011).
+- Points d'implémentation signalés comme **propositions à valider** : format (variable ou statique), sous-ensemble de caractères, stratégie de chargement et polices de repli, source et emplacement des fichiers.
+
+**État**
+- **Aucune police téléchargée** ; **aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-11.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-09
 
