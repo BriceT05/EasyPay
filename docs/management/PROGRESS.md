@@ -7,11 +7,24 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée et intégrée à `main` (commit `b60788a`) ; D-02 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 ; D-03 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-02
+
+**Décision**
+- **D-02 (stockage local) approuvée officiellement par le Product Owner** le 2026-12-20.
+- **Choix** : IndexedDB avec Dexie. Stockage local au navigateur, sans backend ni synchronisation entre appareils ; export et import restent nécessaires pour la sauvegarde et la restauration. Détail : [ARCHITECTURE.md §10.2](../technical/ARCHITECTURE.md#102-d-02--stockage-local--approuvée).
+
+**État**
+- Documentation mise à jour (ARCHITECTURE, ce journal, TASKS) par un commit direct sur `main`.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Poursuivre la phase 2 : trancher D-03 à D-15.
 
 ### 2026-12-17 — Phase 2 : approbation de la décision D-01
 

@@ -1,7 +1,7 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front) est **approuvée** depuis le 2026-12-17 ; les décisions D-02 à D-15 restent des propositions à valider (voir §10)
-> Dernière mise à jour : 2026-12-17
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17) et D-02 (stockage local, 2026-12-20) sont **approuvées** ; les décisions D-03 à D-15 restent des propositions à valider (voir §10)
+> Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
 
@@ -142,7 +142,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | ID | Décision | Recommandation | Bloquant pour |
 |---|---|---|---|
 | D-01 | Stack front | ✅ **APPROUVÉE** le 2026-12-17 : React + TypeScript (mode strict) + Vite (SPA). Détail en §10.1. | Phase 4.0 |
-| D-02 | Stockage | IndexedDB via Dexie | 4.2 |
+| D-02 | Stockage | ✅ **APPROUVÉE** le 2026-12-20 : IndexedDB avec Dexie. Détail en §10.2. | 4.2 |
 | D-03 | État global | Zustand limité à l'UI, ou aucun (Context) — à trancher en 4.0 | 4.0 |
 | D-04 | Devises : conversion | MVP : totaux par devise + taux saisis manuellement (optionnel). API de taux plus tard. | 4.1 |
 | D-05 | Langues au MVP | Français uniquement, textes externalisés ; anglais juste après le MVP (marché international) | 4.0 |
@@ -177,6 +177,23 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
      - **Couche de stockage** (`data/`) : persistance derrière une interface de repository. On peut remplacer le stockage sans modifier l'interface ni la logique métier.
   3. **Règle de dépendance** : l'interface dépend du métier et du stockage ; le stockage dépend du métier ; le métier ne dépend de rien.
 - **Hors périmètre de cette décision** : le choix du stockage (D-02), de la gestion d'état (D-03), de l'hébergement (D-09) et du gestionnaire de paquets (D-15). Ces décisions restent ouvertes.
+
+### 10.2 D-02 — Stockage local : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **IndexedDB avec Dexie**, pour le stockage des données du MVP.
+- **Justification** :
+  - **IndexedDB** est le moteur de stockage local intégré au navigateur : durable, adapté aux données structurées, sans dépendance à un serveur.
+  - **Dexie** simplifie son utilisation depuis TypeScript : API plus lisible que l'API IndexedDB brute, typage des tables, gestion des versions de schéma.
+- **Conséquences et règles associées** :
+  1. **Stockage local au navigateur** : l'application fonctionne **sans backend**.
+  2. **Données couvertes** : abonnements, paramètres et autres données structurées de l'application.
+  3. **Versions de la base** : la gestion des versions du schéma (et des migrations entre versions) doit être prévue dès la première version (§5).
+  4. **Opérations asynchrones** : toutes les lectures et écritures sont asynchrones ; l'interface ne doit jamais supposer un accès synchrone aux données.
+  5. **Pas de synchronisation entre appareils** : les données restent sur le navigateur et l'appareil où elles ont été saisies. Aucun mécanisme de synchronisation cloud n'est introduit par cette décision.
+  6. **Export et import restent nécessaires** (FR-60, FR-61) pour permettre à l'utilisateur de sauvegarder et de restaurer ses informations, ou de les transférer manuellement vers un autre appareil (limites détaillées en §8).
+  7. **Accès par la couche de stockage** : conformément à D-01, Dexie n'est utilisé que dans la couche `data/`, derrière l'interface de repository ; l'interface et la logique métier n'y accèdent pas directement.
+- **Hors périmètre de cette décision** : la gestion d'état (D-03) et toute solution de synchronisation ou de sauvegarde distante, qui nécessiterait un backend (§9). L'installation de Dexie interviendra lors du développement, avec la justification prévue par les règles du projet.
 
 ## 11. Risques techniques
 
