@@ -7,11 +7,24 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 ; D-03 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 et D-03 approuvées le 2026-12-20 ; D-04 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-03
+
+**Décision**
+- **D-03 (gestion de l'état) approuvée officiellement par le Product Owner** le 2026-12-20.
+- **Choix** : React natif + Zustand. React (`useState`, `useReducer`) pour les états locaux ; Zustand uniquement pour les états d'interface partagés, lorsque le partage le justifie ; IndexedDB avec Dexie reste la source de vérité des données métier, qui ne sont jamais dupliquées dans Zustand. Détail : [ARCHITECTURE.md §10.3](../technical/ARCHITECTURE.md#103-d-03--gestion-de-létat--approuvée).
+
+**État**
+- Documentation mise à jour (ARCHITECTURE, ce journal, TASKS) par un commit direct sur `main`.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée ; aucune structure de store définie.
+
+**Prochaine étape**
+- Poursuivre la phase 2 : trancher D-04 à D-15.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-02
 

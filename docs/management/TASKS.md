@@ -17,7 +17,7 @@
 | ID | Tâche | Prio | Responsable | Statut |
 |---|---|---|---|---|
 | T-010 | Relire et valider les documents | P0 | PO + PM | ⬜ |
-| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 à D-15 à trancher | P0 | PO | 🟦 |
+| T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-décisions-en-attente-de-validation)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 approuvée le 2026-12-20 (React natif + Zustand) ; D-04 à D-15 à trancher | P0 | PO | 🟦 |
 | T-012 | Vérification du nom « EasyPay » (marques, domaines) — D-12 | P0 avant lancement public | PO | ⬜ |
 | T-013 | Analyse concurrentielle courte (5 produits) | P1 | PM / Dev | ⬜ |
 | T-014 | Valider les personas par 3–5 entretiens utilisateurs | P1 | PO | ⬜ |

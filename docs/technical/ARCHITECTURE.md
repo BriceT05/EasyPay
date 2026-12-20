@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17) et D-02 (stockage local, 2026-12-20) sont **approuvées** ; les décisions D-03 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20) et D-03 (gestion de l'état, 2026-12-20) sont **approuvées** ; les décisions D-04 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -143,7 +143,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 |---|---|---|---|
 | D-01 | Stack front | ✅ **APPROUVÉE** le 2026-12-17 : React + TypeScript (mode strict) + Vite (SPA). Détail en §10.1. | Phase 4.0 |
 | D-02 | Stockage | ✅ **APPROUVÉE** le 2026-12-20 : IndexedDB avec Dexie. Détail en §10.2. | 4.2 |
-| D-03 | État global | Zustand limité à l'UI, ou aucun (Context) — à trancher en 4.0 | 4.0 |
+| D-03 | État global | ✅ **APPROUVÉE** le 2026-12-20 : React natif (`useState`, `useReducer`) + Zustand pour l'état d'interface partagé ; Dexie reste la source de vérité des données métier. Détail en §10.3. | 4.0 |
 | D-04 | Devises : conversion | MVP : totaux par devise + taux saisis manuellement (optionnel). API de taux plus tard. | 4.1 |
 | D-05 | Langues au MVP | Français uniquement, textes externalisés ; anglais juste après le MVP (marché international) | 4.0 |
 | D-06 | Premium | Pas de Premium avant backend | Roadmap |
@@ -194,6 +194,37 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   6. **Export et import restent nécessaires** (FR-60, FR-61) pour permettre à l'utilisateur de sauvegarder et de restaurer ses informations, ou de les transférer manuellement vers un autre appareil (limites détaillées en §8).
   7. **Accès par la couche de stockage** : conformément à D-01, Dexie n'est utilisé que dans la couche `data/`, derrière l'interface de repository ; l'interface et la logique métier n'y accèdent pas directement.
 - **Hors périmètre de cette décision** : la gestion d'état (D-03) et toute solution de synchronisation ou de sauvegarde distante, qui nécessiterait un backend (§9). L'installation de Dexie interviendra lors du développement, avec la justification prévue par les règles du projet.
+
+### 10.3 D-03 — Gestion de l'état : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **React natif + Zustand**.
+  - **React** (`useState`, `useReducer`) pour les états locaux des composants.
+  - **Zustand** pour les états d'interface partagés entre plusieurs composants ou pages.
+  - **IndexedDB avec Dexie** (D-02) reste la **source de vérité** pour les données métier persistantes.
+- **Justification** :
+  - Les données métier vivent déjà dans IndexedDB : les recopier dans un store global créerait deux sources de vérité et des incohérences (§3).
+  - La plupart des états de l'interface sont locaux (champ de formulaire, ouverture d'une modale, onglet actif) : les hooks natifs de React suffisent, sans dépendance supplémentaire.
+  - Pour les rares états d'interface partagés, Zustand évite de faire circuler des props sur plusieurs niveaux et limite les re-rendus inutiles, avec une API légère et bien typée en TypeScript.
+- **Responsabilités de React** :
+  - Tout état **simple et local** à un composant reste dans React (`useState`, ou `useReducer` pour une logique d'état plus riche).
+  - Un état n'est remonté qu'au niveau nécessaire ; on ne le déplace dans Zustand que si le partage le justifie.
+- **Responsabilités de Zustand** :
+  - Zustand n'est utilisé **que lorsque le partage d'un état d'interface entre plusieurs composants ou pages le justifie** (par exemple des préférences d'affichage ou des filtres partagés pendant la session).
+  - Il ne contient que de l'**état d'interface** : pas de logique métier, pas d'accès direct à Dexie.
+- **Séparation entre Zustand et Dexie** :
+  - Dexie, derrière l'interface de repository de la couche `data/` (D-01, D-02), détient les données métier persistantes et en reste l'unique source de vérité.
+  - Zustand ne persiste pas de données métier et n'est pas un cache de la base. Les écrans lisent les données métier via la couche de stockage.
+- **Règles contre la duplication des données métier** :
+  1. Les **abonnements**, les **paramètres persistants** et les autres **données métier** ne sont **jamais dupliqués dans Zustand**.
+  2. Un store Zustand peut contenir un **identifiant** (par exemple l'abonnement sélectionné), jamais une copie de l'objet métier.
+  3. Toute modification d'une donnée métier passe par la couche de stockage ; l'interface se met à jour à partir de celle-ci, et non à partir d'une copie en mémoire.
+  4. Les valeurs dérivées (totaux, échéances) sont calculées par la logique métier (`domain/`) à partir des données stockées, pas stockées dans Zustand.
+- **Conséquences architecturales** :
+  - Le schéma du §2 reste valable : Zustand est limité à l'état d'interface, de façon minimale.
+  - La séparation en trois couches (D-01) est préservée : Zustand appartient à la couche interface ; la logique métier ne dépend ni de React ni de Zustand.
+  - La structure détaillée des stores n'est **pas définie par cette décision** : elle sera établie lors du développement, uniquement pour les besoins avérés. L'installation de Zustand interviendra à ce moment, avec la justification prévue par les règles du projet.
+- **Hors périmètre de cette décision** : la structure détaillée des stores, le mécanisme de lecture réactive des données Dexie dans l'interface, et les décisions D-04 à D-15.
 
 ## 11. Risques techniques
 
