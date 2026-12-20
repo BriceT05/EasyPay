@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20) et D-03 (gestion de l'état, 2026-12-20) sont **approuvées** ; les décisions D-04 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20) et D-04 (devises, 2026-12-20) sont **approuvées** ; les décisions D-05 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -144,7 +144,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-01 | Stack front | ✅ **APPROUVÉE** le 2026-12-17 : React + TypeScript (mode strict) + Vite (SPA). Détail en §10.1. | Phase 4.0 |
 | D-02 | Stockage | ✅ **APPROUVÉE** le 2026-12-20 : IndexedDB avec Dexie. Détail en §10.2. | 4.2 |
 | D-03 | État global | ✅ **APPROUVÉE** le 2026-12-20 : React natif (`useState`, `useReducer`) + Zustand pour l'état d'interface partagé ; Dexie reste la source de vérité des données métier. Détail en §10.3. | 4.0 |
-| D-04 | Devises : conversion | MVP : totaux par devise + taux saisis manuellement (optionnel). API de taux plus tard. | 4.1 |
+| D-04 | Devises : conversion | ✅ **APPROUVÉE** le 2026-12-20 : totaux séparés par devise ; conversion facultative vers une devise de référence, avec des taux saisis manuellement et datés ; aucune API de change au MVP. Détail en §10.4. | 4.1 |
 | D-05 | Langues au MVP | Français uniquement, textes externalisés ; anglais juste après le MVP (marché international) | 4.0 |
 | D-06 | Premium | Pas de Premium avant backend | Roadmap |
 | D-07 | Statut vs suivi | Garder `status` et `tracked`, rôles documentés | 4.1 |
@@ -225,6 +225,35 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - La séparation en trois couches (D-01) est préservée : Zustand appartient à la couche interface ; la logique métier ne dépend ni de React ni de Zustand.
   - La structure détaillée des stores n'est **pas définie par cette décision** : elle sera établie lors du développement, uniquement pour les besoins avérés. L'installation de Zustand interviendra à ce moment, avec la justification prévue par les règles du projet.
 - **Hors périmètre de cette décision** : la structure détaillée des stores, le mécanisme de lecture réactive des données Dexie dans l'interface, et les décisions D-04 à D-15.
+
+### 10.4 D-04 — Gestion des devises : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **totaux séparés par devise, avec conversion manuelle facultative**. Aucune API de change ni conversion automatique externe n'est intégrée au MVP.
+- **Justification** :
+  - Additionner des montants de devises différentes produirait un total faux ; des totaux par devise restent exacts sans aucune donnée externe.
+  - Une API de change exigerait un appel réseau, souvent une clé et un fournisseur tiers, ce qui contredit l'architecture locale sans backend (D-01, D-02) et la règle de vie privée du MVP (NFR-08).
+  - Des taux saisis par l'utilisateur, datés, laissent la conversion possible pour ceux qui en ont besoin, sans présenter un taux de marché comme une donnée fiable.
+- **Stockage des devises et des montants** :
+  1. Chaque abonnement possède une devise identifiée par son **code ISO 4217** (`XOF`, `EUR`, `USD`, etc.).
+  2. Les montants sont stockés en **unités mineures entières** (`amountMinor`, [REQUIREMENTS.md §1](../product/REQUIREMENTS.md#1-modèle-de-données-dun-abonnement), §5). Le nombre de décimales vient de la norme ISO 4217 pour chaque devise : on ne suppose **jamais** deux décimales pour toutes (par exemple XOF = 0, EUR = 2).
+  3. Aucun calcul financier direct en nombres flottants (§5).
+- **Calcul des totaux par devise** :
+  1. Les totaux **mensuels et annuels** sont calculés **séparément pour chaque devise**.
+  2. **Aucun montant de devises différentes n'est additionné directement** ([REQUIREMENTS.md §3.3](../product/REQUIREMENTS.md#33-multi-devises), FR-23).
+  3. Les règles de normalisation et d'arrondi existantes s'appliquent à chaque total ([REQUIREMENTS.md §3](../product/REQUIREMENTS.md#3-règles-de-calcul-référence-pour-les-tests)) ; le mode d'arrondi d'affichage relève de D-08, qui reste en attente.
+- **Conversion manuelle facultative** (FR-24) :
+  1. L'utilisateur **peut**, s'il le souhaite, définir une **devise de référence**. Sans devise de référence, seuls les totaux par devise sont affichés.
+  2. La conversion repose uniquement sur des **taux saisis manuellement** par l'utilisateur.
+  3. Chaque taux manuel est associé à une **date de mise à jour**, conservée avec lui et visible lors de son utilisation.
+- **Montants d'origine et estimations converties** :
+  1. Les montants convertis sont présentés comme des **estimations**, jamais comme des montants réellement facturés.
+  2. Les **montants d'origine**, dans leur devise, restent **toujours accessibles**. La conversion n'en remplace aucun et ne modifie pas les données stockées.
+- **Conséquences architecturales** :
+  - Les calculs de totaux et de conversion sont **isolés dans la couche métier `domain/`** (fonctions pures, testables sans navigateur), conformément à D-01.
+  - La devise de référence et les taux manuels sont des données persistantes de l'utilisateur : ils relèvent du stockage local (D-02) et ne sont pas dupliqués dans un store d'interface (D-03).
+  - Aucun appel réseau n'est introduit par cette décision ; le fonctionnement hors ligne n'est pas affecté.
+- **Hors périmètre de cette décision** : le choix d'une bibliothèque de change ou d'un fournisseur externe de taux, le mode d'arrondi d'affichage (D-08), la structure détaillée des données de taux et l'interface de saisie, définies lors du développement.
 
 ## 11. Risques techniques
 

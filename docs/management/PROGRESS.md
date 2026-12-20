@@ -7,11 +7,24 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 et D-03 approuvées le 2026-12-20 ; D-04 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02, D-03 et D-04 approuvées le 2026-12-20 ; D-05 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-04
+
+**Décision**
+- **D-04 (gestion des devises) approuvée officiellement par le Product Owner** le 2026-12-20.
+- **Choix** : totaux séparés par devise (codes ISO 4217, aucune addition de devises différentes), avec conversion manuelle facultative vers une devise de référence. Les taux sont saisis par l'utilisateur et datés ; les montants convertis sont des estimations et les montants d'origine restent accessibles. Aucune API de change au MVP. Détail : [ARCHITECTURE.md §10.4](../technical/ARCHITECTURE.md#104-d-04--gestion-des-devises--approuvée).
+
+**État**
+- Documentation mise à jour (ARCHITECTURE, ce journal, TASKS) par un commit direct sur `main`.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Poursuivre la phase 2 : trancher D-05 à D-15.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-03
 
