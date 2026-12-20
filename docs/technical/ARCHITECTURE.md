@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20) et D-07 (statut et suivi, 2026-12-20) sont **approuvées** ; les décisions D-08 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20) et D-08 (arrondi financier, 2026-12-20) sont **approuvées** ; les décisions D-09 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -148,7 +148,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-05 | Langues au MVP | ✅ **APPROUVÉE** le 2026-12-20 (option B) : français et anglais dès le MVP, langue choisie dans les paramètres et conservée, traductions centralisées, formats régionaux respectés. Détail en §10.5. | 4.0 |
 | D-06 | Premium | ✅ **APPROUVÉE** le 2026-12-20 (option C) : MVP entièrement gratuit, sans paiement ni Premium actif ; modèle Premium anticipé et développé seulement après validation du périmètre backend. Détail en §10.6. | Roadmap |
 | D-07 | Statut vs suivi | ✅ **APPROUVÉE** le 2026-12-20 (option B) : deux champs distincts et indépendants, `status` (état réel) et `tracked` (choix de suivi), sans champ `archived`. Détail en §10.7. | 4.1 |
-| D-08 | Arrondi d'affichage | Arrondi au plus proche, demi vers le pair (bancaire) | 4.1 |
+| D-08 | Arrondi financier | ✅ **APPROUVÉE** le 2026-12-20 (option D) : calculs exacts, précision intermédiaire conservée, arrondi bancaire Half Even au résultat final, à l'unité mineure de chaque devise (ISO 4217). Détail en §10.8. | 4.1 |
 | D-09 | Hébergement | Vercel (ou Cloudflare Pages / Netlify, équivalents) | 4.0 |
 | D-10 | Police | Inter auto-hébergée | 3 |
 | D-11 | Ton | Vouvoiement | 3 |
@@ -351,6 +351,47 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   6. **Historique** : principe 4 évoque la conservation de l'historique ; l'historique détaillé des modifications relève de FR-53 (priorité S) et du §5. Aucune règle supplémentaire n'est fixée ici.
   7. **Valeurs par défaut à la création** : proposition, `status = active` et `tracked = true`. À valider.
 - **Hors périmètre de cette décision** : tout champ `archived`, la suppression (FR-12, inchangée) et les décisions D-08 à D-15.
+
+### 10.8 D-08 — Règles d'arrondi financier : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option D — calculs exacts, conservation de la précision intermédiaire et arrondi bancaire Half Even au résultat final**.
+- **Principes approuvés** :
+  1. Les montants financiers sont représentés par des **entiers en unités mineures**, conformément à D-04.
+  2. **Aucun calcul financier** ne repose sur des **nombres flottants** imprécis.
+  3. Les **calculs intermédiaires conservent leur précision**.
+  4. L'arrondi **Half Even** (arrondi bancaire) est appliqué **au résultat final**, lorsqu'il doit être ramené à l'unité mineure de la devise.
+  5. Le **nombre de décimales dépend de la devise**, conformément à ISO 4217.
+  6. On ne suppose **pas** que toutes les devises ont deux décimales.
+- **Définition de Half Even** : un résultat est ramené à l'unité mineure la plus proche ; lorsqu'il tombe exactement à mi-chemin entre deux unités, on retient celle qui est **paire**. Exemples : 2,5 → 2 ; 1,5 → 2 ; 3,5 → 4. Cette règle évite le biais systématique vers le haut de l'arrondi « demi vers le haut ».
+- **Justification** : un coût normalisé n'est pas toujours un nombre entier d'unités mineures (par exemple un abonnement hebdomadaire ramené au mois). Conserver la valeur exacte jusqu'au bout puis arrondir une seule fois évite l'accumulation d'erreurs ; Half Even répartit équitablement les cas de mi-chemin.
+- **Cohérence avec les décisions approuvées** :
+  - **D-01** : toutes les règles de calcul et d'arrondi sont des fonctions pures de la couche `domain/`, testées en premier.
+  - **D-02** : les montants stockés restent des entiers `amountMinor` ; **ni les montants stockés ni le modèle de données ne changent**. Les valeurs dérivées (coûts normalisés, totaux) ne sont pas stockées.
+  - **D-03** : les valeurs arrondies sont calculées, jamais copiées dans un store d'interface.
+  - **D-04** : chaque devise est arrondie à sa propre unité mineure (XOF = 0 décimale, EUR = 2, etc.) ; aucun total n'additionne deux devises ; un montant converti est une estimation arrondie dans la devise de référence selon la même règle.
+  - **D-05** : la langue change la présentation (séparateurs, symbole), jamais la valeur arrondie.
+  - **D-06 / D-07** : aucun effet.
+- **Exemples de contrôle** (calculés avec les règles de [REQUIREMENTS.md §3.1](../product/REQUIREMENTS.md#31-normalisation) ; proposés comme cas de test, à confirmer en phase 3) :
+
+| Abonnement | Annuel exact | Mensuel exact | Mensuel après Half Even |
+|---|---|---|---|
+| 5 000 XOF / mois | 60 000 | 5 000 | 5 000 XOF |
+| 30 000 XOF / an | 30 000 | 2 500 | 2 500 XOF |
+| 1 000 XOF / semaine | 52 000 | 4 333,33… | 4 333 XOF |
+| 30 XOF / an | 30 | 2,5 | 2 XOF (mi-chemin → pair) |
+| 18 XOF / an | 18 | 1,5 | 2 XOF (mi-chemin → pair) |
+| 29,99 EUR / 3 mois (2 999 centimes) | 119,96 EUR | 9,9966… EUR | 10,00 EUR |
+
+  L'exemple de référence de REQUIREMENTS §3.1 (9 500 XOF par mois, 114 000 XOF par an) ne fait intervenir aucun arrondi : il reste valable.
+- **Points techniques restant à décider (propositions, non approuvées)** :
+  1. **Ce qu'est « le résultat final » pour un total** : additionner les valeurs exactes puis arrondir une fois, ou additionner des montants déjà arrondis par abonnement. Les deux peuvent différer : trois abonnements à 1 000 XOF par semaine donnent un total mensuel exact de 13 000 XOF, mais 3 × 4 333 = 12 999 XOF. Le principe 3 oriente vers « exact puis arrondi une fois » ; il reste à décider comment présenter un éventuel écart entre la somme des lignes affichées et le total.
+  2. **Représentation des valeurs intermédiaires** : fractions d'entiers (numérateur et dénominateur, par exemple en `BigInt`) ou bibliothèque décimale. Aucune bibliothèque n'est choisie.
+  3. **Source du nombre de décimales par devise** : table ISO 4217 embarquée ou valeur fournie par `Intl.NumberFormat` (qui peut différer de la norme pour certaines devises). À valider.
+  4. **Formatage** : l'arrondi par défaut de `Intl.NumberFormat` n'est pas Half Even. Proposition : le domaine fournit au formatage un entier en unités mineures déjà arrondi, pour que l'affichage ne réarrondisse jamais. À valider.
+  5. **Taux de change manuels (D-04)** : précision maximale d'un taux saisi et représentation exacte de ce taux. À préciser avec la structure des données de taux.
+  6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : hors du champ de D-08 ; règle d'arrondi à définir si nécessaire.
+- **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15.
 
 ## 11. Risques techniques
 

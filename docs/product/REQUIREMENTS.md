@@ -119,9 +119,9 @@ Facteur « nombre de facturations par an » :
 
 - Coût annuel = `amountMinor × facturations/an`.
 - Coût mensuel = coût annuel / 12.
-- Les calculs intermédiaires se font en entiers / rationnels ; **l'arrondi n'intervient qu'à l'affichage**, à l'unité mineure la plus proche (arrondi bancaire à confirmer — D-08).
+- Les calculs intermédiaires se font en entiers / rationnels et **conservent leur précision** ; aucun nombre flottant. **L'arrondi n'intervient qu'au résultat final**, lorsqu'il est ramené à l'unité mineure de la devise (nombre de décimales selon ISO 4217), avec l'**arrondi bancaire Half Even** : au plus proche, et à mi-chemin vers l'unité paire (D-08, [ARCHITECTURE.md §10.8](../technical/ARCHITECTURE.md#108-d-08--règles-darrondi-financier--approuvée)).
 - **Les cycles en jours et en semaines donnent des estimations conventionnelles, pas des montants exacts.** La convention est de 52 semaines et 365 jours par an. Le nombre réel de prélèvements sur une année civile varie : 52 ou 53 pour un cycle hebdomadaire, et l'année peut compter 366 jours. Le coût réellement payé une année donnée peut donc différer légèrement du montant affiché. L'interface présente ces montants comme « estimés » et l'explique dans une aide.
-- Les cycles en mois et en années sont exacts sur l'année (12 / n et 1 / n prélèvements). Seul l'arrondi d'affichage intervient (D-08).
+- Les cycles en mois et en années sont exacts sur l'année (12 / n et 1 / n prélèvements). Seul l'arrondi final Half Even intervient (D-08).
 
 **Exemple de référence (test d'acceptation obligatoire)** :
 

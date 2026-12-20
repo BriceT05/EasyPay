@@ -7,11 +7,27 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-07 approuvées le 2026-12-20 ; D-08 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-08 approuvées le 2026-12-20 ; D-09 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-08
+
+**Décision**
+- **D-08 (règles d'arrondi financier) approuvée officiellement par le Product Owner** le 2026-12-20 : **option D**, calculs exacts, précision intermédiaire conservée, arrondi bancaire Half Even au résultat final, à l'unité mineure de chaque devise (ISO 4217, sans supposer deux décimales). Détail : [ARCHITECTURE.md §10.8](../technical/ARCHITECTURE.md#108-d-08--règles-darrondi-financier--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-08, §10.8 avec exemples de contrôle), REQUIREMENTS §3.1 (arrondi confirmé), TASKS (T-011).
+- Exemples numériques recalculés : l'exemple de référence (9 500 / 114 000 XOF) reste exact, sans arrondi. Montants stockés et modèle de données inchangés.
+- Points techniques signalés comme **propositions à valider** : définition du « résultat final » pour un total, représentation des valeurs intermédiaires, source des décimales par devise, formatage sans réarrondi, précision des taux manuels, valeurs non monétaires.
+
+**État**
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-09.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-07
 
