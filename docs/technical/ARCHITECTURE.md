@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20) et D-06 (modèle économique, 2026-12-20) sont **approuvées** ; les décisions D-07 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20) et D-07 (statut et suivi, 2026-12-20) sont **approuvées** ; les décisions D-08 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -147,7 +147,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-04 | Devises : conversion | ✅ **APPROUVÉE** le 2026-12-20 : totaux séparés par devise ; conversion facultative vers une devise de référence, avec des taux saisis manuellement et datés ; aucune API de change au MVP. Détail en §10.4. | 4.1 |
 | D-05 | Langues au MVP | ✅ **APPROUVÉE** le 2026-12-20 (option B) : français et anglais dès le MVP, langue choisie dans les paramètres et conservée, traductions centralisées, formats régionaux respectés. Détail en §10.5. | 4.0 |
 | D-06 | Premium | ✅ **APPROUVÉE** le 2026-12-20 (option C) : MVP entièrement gratuit, sans paiement ni Premium actif ; modèle Premium anticipé et développé seulement après validation du périmètre backend. Détail en §10.6. | Roadmap |
-| D-07 | Statut vs suivi | Garder `status` et `tracked`, rôles documentés | 4.1 |
+| D-07 | Statut vs suivi | ✅ **APPROUVÉE** le 2026-12-20 (option B) : deux champs distincts et indépendants, `status` (état réel) et `tracked` (choix de suivi), sans champ `archived`. Détail en §10.7. | 4.1 |
 | D-08 | Arrondi d'affichage | Arrondi au plus proche, demi vers le pair (bancaire) | 4.1 |
 | D-09 | Hébergement | Vercel (ou Cloudflare Pages / Netlify, équivalents) | 4.0 |
 | D-10 | Police | Inter auto-hébergée | 3 |
@@ -316,6 +316,41 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   3. **Prestataire de paiement** : les pistes citées en §8 (Stripe, Paddle ; Wave, Orange Money, CinetPay, PayDunya pour l'Afrique de l'Ouest) sont des **propositions à étudier**, non retenues.
   4. **Moment et forme de la spécification du modèle commercial** (principe 6) : à planifier par le PO, au plus tard avec le cadrage du backend (phase 6).
 - **Hors périmètre de cette décision** : le choix d'un backend (§9), la tarification, le prestataire de paiement et les décisions D-07 à D-15.
+
+### 10.7 D-07 — Statut et suivi des abonnements : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option B — deux champs distincts, `status` et `tracked`** ([REQUIREMENTS.md §1](../product/REQUIREMENTS.md#1-modèle-de-données-dun-abonnement)).
+- **Principes approuvés** :
+  1. `status` représente l'**état réel** de l'abonnement (`active`, `paused`, `cancelled`).
+  2. `tracked` indique si l'utilisateur **souhaite continuer à suivre** cet abonnement dans EasyPay.
+  3. Ces deux informations sont **indépendantes**.
+  4. Un abonnement **résilié** (`cancelled`) **peut rester suivi**, pour conserver son historique.
+  5. Un abonnement **actif** peut **ne plus être suivi**.
+  6. **Aucun champ `archived`** n'est ajouté par cette décision.
+  7. Les règles métier précises liées à `tracked = false` doivent rester **cohérentes avec les exigences existantes**.
+- **Justification** : le statut décrit le service chez le fournisseur ; le suivi décrit un choix de l'utilisateur dans EasyPay. Les fusionner en un seul champ empêcherait, par exemple, de garder l'historique d'un abonnement résilié ou de masquer un abonnement actif payé par un tiers.
+- **Règles déjà fixées par les exigences existantes** (inchangées) :
+  - Les dépenses mensuelles et annuelles estimées ne comptent que les abonnements **actifs et suivis** (FR-02).
+  - Un abonnement non suivi est **exclu des totaux et des rappels** sans être supprimé (REQUIREMENTS §1, champ `tracked`).
+  - Le suivi s'active et se désactive par l'utilisateur (FR-14) ; la liste se filtre par statut (FR-15) ; le tableau de bord compte les abonnements par statut (FR-01).
+  - Le design system prévoit déjà les badges `Actif`, `En pause`, `Annulé` et `Non suivi` ([DESIGN_SYSTEM.md §6.7](../design/DESIGN_SYSTEM.md#67-badges-de-statut)).
+- **Cohérence avec les décisions approuvées** :
+  - **D-01** : les règles d'inclusion (totaux, rappels) sont des fonctions pures de la couche `domain/`.
+  - **D-02** : `status` et `tracked` sont stockés avec l'abonnement dans IndexedDB ; aucune migration n'est nécessaire puisque les deux champs figurent déjà dans le modèle.
+  - **D-03** : ces champs sont des données métier ; ils ne sont pas dupliqués dans un store d'interface.
+  - **D-04** : les totaux par devise s'appliquent aux seuls abonnements retenus par les règles ci-dessus.
+  - **D-05** : les libellés de statut et de suivi sont traduits en français et en anglais.
+  - **D-06** : aucun effet ; le suivi n'est pas lié à une offre payante.
+- **Points restant à décider (propositions, non approuvées)** :
+  1. **Abonnements en pause ou résiliés mais suivis** : apparaissent-ils dans les prochains renouvellements (FR-03), le calendrier (FR-30, FR-31), l'export `.ics` (FR-32) et les rappels (FR-40) ? Proposition : non, seuls les abonnements actifs ayant une échéance à venir y figurent. À valider.
+  2. **Abonnements non suivis** dans le calendrier, l'export `.ics`, la répartition par catégorie (FR-04) et les statistiques (FR-50 à FR-52) : proposition, les exclure comme les totaux. À valider.
+  3. **Compteurs du tableau de bord (FR-01)** : inclure ou non les abonnements non suivis dans le nombre total et par statut. À valider.
+  4. **Avancement automatique de la date (FR-22)** pour un abonnement en pause ou résilié : proposition, ne pas avancer `nextRenewalDate` tant que l'abonnement n'est pas actif. À valider.
+  5. **Filtre par suivi** dans la liste (FR-15 ne prévoit qu'un filtre par statut/catégorie) et affichage par défaut des abonnements non suivis. À valider.
+  6. **Historique** : principe 4 évoque la conservation de l'historique ; l'historique détaillé des modifications relève de FR-53 (priorité S) et du §5. Aucune règle supplémentaire n'est fixée ici.
+  7. **Valeurs par défaut à la création** : proposition, `status = active` et `tracked = true`. À valider.
+- **Hors périmètre de cette décision** : tout champ `archived`, la suppression (FR-12, inchangée) et les décisions D-08 à D-15.
 
 ## 11. Risques techniques
 

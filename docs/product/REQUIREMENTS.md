@@ -18,12 +18,12 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | `nextRenewalDate` | date locale `YYYY-MM-DD` | oui | Date civile sans heure ni fuseau, pour éviter les décalages. |
 | `anchorDay` | entier 1–31 | oui | Jour du mois d'origine, dérivé de la première date saisie ; sert au calcul des échéances en fin de mois (§3.2). Non saisi par l'utilisateur. |
 | `category` | identifiant | oui | Liste par défaut (Streaming, Musique, Logiciels, Cloud, Productivité, Jeux, Actualités, Éducation, Santé/Sport, Autre). Catégories personnalisées : **S**. |
-| `status` | énuméré | oui | `active`, `paused`, `cancelled`. |
-| `tracked` | booléen | oui | Si `false`, l'abonnement est exclu des totaux et rappels sans être supprimé. |
+| `status` | énuméré | oui | `active`, `paused`, `cancelled`. **État réel** de l'abonnement chez le fournisseur. Indépendant de `tracked` (D-07). |
+| `tracked` | booléen | oui | Choix de l'utilisateur de **continuer à suivre** l'abonnement dans EasyPay, indépendant de `status` (D-07). Si `false`, l'abonnement est exclu des totaux et rappels sans être supprimé. |
 | `notes` | texte | non | ≤ 500 caractères. |
 | `createdAt` / `updatedAt` | horodatage ISO | oui | Gestion technique. |
 
-> Question ouverte : `status = paused` et `tracked = false` se recouvrent partiellement. Recommandation : garder les deux mais documenter clairement (statut = réalité du service ; suivi = choix d'affichage de l'utilisateur). À valider (D-07).
+> Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Les points encore ouverts (calendrier, rappels, statistiques, compteurs pour les abonnements en pause, résiliés ou non suivis) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
 
 ## 2. Exigences fonctionnelles
 

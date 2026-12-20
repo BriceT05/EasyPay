@@ -7,11 +7,27 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-06 approuvées le 2026-12-20 ; D-07 à D-15 restent à trancher |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-07 approuvées le 2026-12-20 ; D-08 à D-15 restent à trancher |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-20 — Phase 2 : approbation de la décision D-07
+
+**Décision**
+- **D-07 (statut et suivi des abonnements) approuvée officiellement par le Product Owner** le 2026-12-20 : **option B**, deux champs distincts et indépendants, `status` (état réel) et `tracked` (choix de suivi). Un abonnement résilié peut rester suivi ; un abonnement actif peut ne plus être suivi ; aucun champ `archived`. Détail : [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
+
+**Documentation**
+- ARCHITECTURE (en-tête, ligne D-07, §10.7), REQUIREMENTS (§1 : rôles de `status` et `tracked`, question ouverte remplacée par la décision), TASKS (T-011).
+- Le modèle de données n'est pas modifié : les deux champs existaient déjà.
+- Points signalés comme **propositions à valider** : effets du statut et du suivi sur le calendrier, l'export `.ics`, les rappels, les statistiques, les compteurs et l'avancement automatique des dates ; filtre par suivi ; valeurs par défaut.
+
+**État**
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
+
+**Prochaine étape**
+- Validation du PO avant de passer à D-08.
 
 ### 2026-12-20 — Phase 2 : approbation de la décision D-06
 
