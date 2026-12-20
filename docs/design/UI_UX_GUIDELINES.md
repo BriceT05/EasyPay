@@ -1,7 +1,7 @@
 # Règles UI/UX — EasyPay
 
 > Statut : **Proposition — à valider**
-> Dernière mise à jour : 2026-12-17
+> Dernière mise à jour : 2026-12-20
 > Documents liés : [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · [REQUIREMENTS.md](../product/REQUIREMENTS.md)
 
 ## 1. Principes d'expérience
@@ -48,7 +48,7 @@ Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tê
 
 ## 6. Rédaction (microcopie)
 
-- Ton : clair, direct, vouvoiement (à confirmer — D-11), sans jargon ni familiarité excessive.
+- Ton : professionnel et formel, **vouvoiement systématique** en français, formulations claires, directes et courtoises, sans jargon ni familiarité ; même registre en anglais (D-11, approuvée le 2026-12-20 — principes et exemples : [ARCHITECTURE.md §10.11](../technical/ARCHITECTURE.md#1011-d-11--ton-rédactionnel--approuvée)).
 - Verbes d'action sur les boutons (« Ajouter l'abonnement », pas « Valider »).
 - Pas de texte de remplissage, pas de lorem ipsum dans les maquettes livrées.
 - Terminologie fixe : *abonnement*, *renouvellement*, *prochaine échéance*, *cycle de facturation*, *coût mensuel estimé*.

@@ -1,6 +1,6 @@
 # Architecture technique — EasyPay
 
-> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20) et D-10 (police, 2026-12-20) sont **approuvées** ; les décisions D-11 à D-15 restent des propositions à valider (voir §10)
+> Statut : **En cours de validation** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20) et D-11 (ton rédactionnel, 2026-12-20) sont **approuvées** ; les décisions D-12 à D-15 restent des propositions à valider (voir §10)
 > Dernière mise à jour : 2026-12-20
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
@@ -151,7 +151,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | D-08 | Arrondi financier | ✅ **APPROUVÉE** le 2026-12-20 (option D) : calculs exacts, précision intermédiaire conservée, arrondi bancaire Half Even au résultat final, à l'unité mineure de chaque devise (ISO 4217). Détail en §10.8. | 4.1 |
 | D-09 | Hébergement | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Cloudflare Pages** pour le MVP, déploiement continu depuis GitHub sur `main`, CDN Cloudflare, HTTPS, offre gratuite privilégiée ; aucun autre service Cloudflare adopté. Détail en §10.9. | 4.0 |
 | D-10 | Police | ✅ **APPROUVÉE** le 2026-12-20 (option A) : **Inter auto-hébergée**, police principale, sans service tiers, licence SIL OFL 1.1 conservée avec les fichiers. Détail en §10.10. | 3 |
-| D-11 | Ton | Vouvoiement | 3 |
+| D-11 | Ton | ✅ **APPROUVÉE** le 2026-12-20 (option A) : ton **professionnel et formel**, **vouvoiement** systématique en français, formulations claires et courtoises, cohérence entre français et anglais. Détail en §10.11. | 3 |
 | D-12 | **Nom du produit** | « EasyPay » suggère un service de **paiement** (ce que le produit n'est pas) et est déjà utilisé par plusieurs sociétés de paiement → risque de confusion et de conflit de marque. Recommandation : vérification de marque (INPI/EUIPO/OAPI) avant tout lancement public, envisager un nom orienté « abonnements ». | Lancement public |
 | D-13 | Licence du dépôt | Dépôt public sans licence = tous droits réservés (souvent l'intention pour un produit commercial). À confirmer explicitement. | Aucun |
 | D-14 | Analytics | Aucun au MVP, ou outil sans cookie (Plausible, Umami, Vercel Analytics) après validation | 4.6 |
@@ -456,6 +456,43 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   3. **Stratégie de chargement** : `font-display: swap` (proposé en §7), préchargement éventuel, et pile de polices de repli à définir pour limiter le décalage visuel.
   4. **Source des fichiers** : distribution officielle d'Inter, version à figer ; emplacement exact des fichiers et de la licence dans le projet.
 - **Hors périmètre de cette décision** : l'échelle typographique et les graisses (déjà proposées dans DESIGN_SYSTEM §2), le ton éditorial (D-11) et les décisions D-11 à D-15.
+
+### 10.11 D-11 — Ton rédactionnel : APPROUVÉE
+
+- **Statut** : APPROUVÉE officiellement par le Product Owner le 2026-12-20.
+- **Choix** : **option A — ton professionnel et formel (« vous »)**.
+- **Principes approuvés** :
+  1. **Vouvoiement systématique** dans l'interface française.
+  2. Ton **professionnel, sérieux et accessible**.
+  3. Formulations **claires, directes et courtoises**.
+  4. **Absence de jargon technique** inutile.
+  5. **Cohérence rédactionnelle** entre les versions française et anglaise.
+- **Justification** : EasyPay manipule des informations financières ; un ton sérieux et courtois inspire confiance, tandis que des formulations simples, sans jargon, restent accessibles à tous les publics visés.
+- **Cohérence avec les décisions approuvées** :
+  - **D-05** : les deux langues suivent les mêmes principes ; l'anglais emploie « you » avec le même registre professionnel et courtois, et chaque message a le même sens dans les deux langues (pas de traduction littérale imposée).
+  - **D-04 / D-08** : les montants convertis ou normalisés sont présentés comme des **estimations**, avec des mots simples.
+  - **D-06** : aucun message n'incite à payer ; aucun ton promotionnel.
+  - **D-01, D-02, D-03, D-07, D-09, D-10** : sans effet.
+  - Les règles de microcopie existantes restent valables (verbes d'action sur les boutons, terminologie fixe) : [UI_UX_GUIDELINES.md §6](../design/UI_UX_GUIDELINES.md#6-rédaction-microcopie).
+- **Exemples représentatifs** (illustratifs ; les textes définitifs seront rédigés et validés avec les maquettes, phase 3) :
+
+| Situation | Français | Anglais |
+|---|---|---|
+| État vide (FR-05) | Vous n'avez encore aucun abonnement. Ajoutez votre premier abonnement pour suivre vos dépenses. | You have no subscriptions yet. Add your first subscription to track your spending. |
+| Bouton principal | Ajouter l'abonnement | Add subscription |
+| Erreur de champ | Saisissez un montant supérieur à zéro. | Enter an amount greater than zero. |
+| Suppression annulable (FR-12) | Abonnement supprimé. — Annuler | Subscription deleted. — Undo |
+| Montant estimé (cycle hebdomadaire) | Coût mensuel estimé, calculé sur 52 semaines par an. | Estimated monthly cost, based on 52 weeks per year. |
+| Conversion manuelle (D-04) | Estimation calculée avec votre taux du 20 déc. 2026. Le montant facturé peut différer. | Estimate based on your rate from Dec 20, 2026. The amount charged may differ. |
+| Rappel de sauvegarde (FR-65) | Vos données sont enregistrées uniquement sur cet appareil. Pensez à exporter une sauvegarde. | Your data is stored on this device only. Remember to export a backup. |
+| Suppression de toutes les données (FR-62) | Cette action supprimera définitivement tous vos abonnements de cet appareil. Voulez-vous continuer ? | This will permanently delete all your subscriptions from this device. Do you want to continue? |
+
+- **À éviter** : le tutoiement, les familiarités (« Oups ! », « Super ! »), le jargon technique (« IndexedDB », « erreur 500 », « synchronisation du store »), les formulations culpabilisantes ou alarmistes, les points d'exclamation répétés.
+- **Conséquences** : les fichiers de traduction (D-05) et les maquettes (phase 3) appliquent ces principes ; la revue de chaque écran vérifie le ton dans les deux langues.
+- **Points restant à préciser (propositions, non approuvées)** :
+  1. **Variante d'anglais** (américain ou britannique) pour l'orthographe et les formats de date.
+  2. **Glossaire bilingue** des termes fixes (*abonnement / subscription*, *prochaine échéance / next renewal*, etc.), à établir avec les maquettes.
+- **Hors périmètre de cette décision** : le nom du produit (D-12) et les décisions D-12 à D-15.
 
 ## 11. Risques techniques
 
