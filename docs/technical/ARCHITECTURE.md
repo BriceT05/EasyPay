@@ -620,7 +620,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Versions** : **aucune version de Node.js ni de pnpm n'est fixée par cette décision.** Leur choix précis sera fait avant l'initialisation technique du projet (phase 4.0, T-100) et soumis au PO.
 - **Cohérence avec les décisions approuvées** :
   - **D-01** : React, TypeScript et Vite s'installent et s'exécutent avec pnpm.
-  - **D-09** : le build déployé sur Cloudflare Pages devra utiliser pnpm et le fichier `pnpm-lock.yaml` ; la manière de le faire dépend du mode de déploiement encore à valider (§10.9, point 1).
+  - **D-09** : le build déployé sur Cloudflare Pages utilise pnpm et le fichier `pnpm-lock.yaml` ; il est réalisé par Cloudflare Pages via l'intégration Git native approuvée le 2026-12-21 (§10.9, point 1). La configuration précise de la commande de build et de la version de pnpm sera effectuée dans T-102 et T-100, selon leurs périmètres respectifs.
   - **D-13** : chaque dépendance installée avec pnpm conserve sa propre licence ; la justification exigée pour toute nouvelle dépendance reste obligatoire ([PROJECT_RULES.md §6](../../PROJECT_RULES.md#6-règles-de-code)).
   - **D-14** : aucune bibliothèque d'analytics n'est installée.
   - **D-02 à D-08, D-10 à D-12** : sans effet.
