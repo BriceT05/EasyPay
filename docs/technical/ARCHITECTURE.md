@@ -434,8 +434,13 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | 29,99 EUR / 3 mois (2 999 centimes) | 119,96 EUR | 9,9966… EUR | 10,00 EUR |
 
   L'exemple de référence de REQUIREMENTS §3.1 (9 500 XOF par mois, 114 000 XOF par an) ne fait intervenir aucun arrondi : il reste valable.
+- **Calcul des totaux par devise** (approuvé par le Product Owner le 2026-12-21, option A ; arbitre le point technique 1) :
+  1. Les **valeurs exactes** des abonnements concernés sont additionnées, en conservant toute la précision intermédiaire nécessaire.
+  2. Le résultat final est **arrondi une seule fois** à l'unité mineure de la devise, selon la règle Half Even (principe 4).
+  3. Les montants individuels peuvent être arrondis pour leur affichage, mais ces **montants affichés ne sont jamais réutilisés** pour calculer le total.
+  4. Une légère **différence entre la somme des montants individuels affichés et le total affiché** est donc possible et acceptable. Exemple : trois abonnements à 1 000 XOF par semaine affichent chacun 4 333 XOF par mois, et le total mensuel affiché est 13 000 XOF.
 - **Points techniques restant à décider (propositions, non approuvées)** :
-  1. **Ce qu'est « le résultat final » pour un total** : additionner les valeurs exactes puis arrondir une fois, ou additionner des montants déjà arrondis par abonnement. Les deux peuvent différer : trois abonnements à 1 000 XOF par semaine donnent un total mensuel exact de 13 000 XOF, mais 3 × 4 333 = 12 999 XOF. Le principe 3 oriente vers « exact puis arrondi une fois » ; il reste à décider comment présenter un éventuel écart entre la somme des lignes affichées et le total.
+  1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
   2. **Représentation des valeurs intermédiaires** : fractions d'entiers (numérateur et dénominateur, par exemple en `BigInt`) ou bibliothèque décimale. Aucune bibliothèque n'est choisie.
   3. **Source du nombre de décimales par devise** : table ISO 4217 embarquée ou valeur fournie par `Intl.NumberFormat` (qui peut différer de la norme pour certaines devises). À valider.
   4. **Formatage** : l'arrondi par défaut de `Intl.NumberFormat` n'est pas Half Even. Proposition : le domaine fournit au formatage un entier en unités mineures déjà arrondi, pour que l'affichage ne réarrondisse jamais. À valider.
