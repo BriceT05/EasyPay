@@ -70,7 +70,7 @@ Tous les outils de ce tableau sont des **propositions non approuvées**, à tran
 | **ESLint + Prettier** (ou Biome) | Qualité et format. |
 | **GitHub Actions** | CI : lint, typecheck, tests, build à chaque push sur `main`. La CI s'exécute après le push : les vérifications lancées localement avant chaque commit restent la première barrière, et un échec de CI se corrige par un nouveau commit. |
 | **Lucide** | Icônes. |
-| Bibliothèque i18n légère (ex. `i18next` ou fichiers de messages typés) | Externalisation des textes (NFR-12). À choisir en 4.0. |
+| Bibliothèque i18n légère (ex. `i18next` ou fichiers de messages typés) | Externalisation des textes (NFR-12). À choisir via T-024 avant le démarrage de la phase 4.0. |
 
 Chaque dépendance sera justifiée dans le message du commit qui l'ajoute et dans le compte rendu de la tâche (voir [PROJECT_RULES.md](../../PROJECT_RULES.md)).
 
