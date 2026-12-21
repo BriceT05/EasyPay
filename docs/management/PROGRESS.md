@@ -7,11 +7,29 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; revue finale de l'audit, autres corrections et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-21 — Phase 2 : lot 1 de corrections documentaires (T-010)
+
+**Réalisé** (documentation uniquement, avec l'autorisation du PO ; aucune décision créée ni modifiée)
+- [README.md](../../README.md) : statut en phase 2, français et anglais au MVP, choix techniques séparés en « approuvés » et « proposés ».
+- Statut des bibliothèques : [ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées) distingue les choix retenus (D-01, D-02, D-03) des propositions (T-024) ; Zod, Tailwind, shadcn/ui, Radix, Lucide, Recharts, date-fns, Vitest, Playwright, i18n et outillage PWA sont présentés comme propositions dans ARCHITECTURE, DESIGN_SYSTEM, TASKS et README.
+- [UI_UX_GUIDELINES.md](../design/UI_UX_GUIDELINES.md) : langue ajoutée aux Paramètres ; « devise principale » signalée comme terme à clarifier par le PO.
+- [PROJECT_RULES.md](../../PROJECT_RULES.md) et modèle de PR : contrôle des textes français et anglais ajouté.
+- [TASKS.md](TASKS.md) : T-024 reformulée ; ajout de T-025 (canal de retours), T-026 (mention de confidentialité), T-103 (police Inter), T-123 (écran Paramètres), T-171 (compatibilité navigateurs) ; T-100 et T-113 ne présentent plus d'outil comme acquis.
+- [ROADMAP.md](../product/ROADMAP.md) : FR-62, FR-63 et FR-65 rattachés à leur phase ; FR-64 et NFR-12 indiqués comme transversaux ; vérification finale étendue à NFR-01 à NFR-12.
+- Corrections mineures : correspondance `cancelled` / « résilié » / badge « Annulé » (REQUIREMENTS §1, UI_UX parcours 4) ; valeur sombre de `text-subtle` distinguée de `text-muted` (proposition à confirmer en T-022) ; exemple d'état vide aligné sur FR-05 et D-11 ; règle `domain → rien` clarifiée ; trois risques ajoutés en ARCHITECTURE §11 ; canal de retours présenté comme restant à définir (PRODUCT_VISION §7) ; dates mises à jour.
+
+**Non modifié** (en attente de décision du PO ou de travaux ultérieurs)
+- Règle de validation des formulaires, définition de la devise principale, points ouverts de D-05, D-07, D-08 et D-09, conséquences de D-13, formulations de D-04 et du point 6 de D-07, caractère bloquant de T-013 et T-014, T-016, budget de NFR-01, modalités de déploiement de la phase 4.0.
+
+**État**
+- T-010 **non terminée**.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-20 — Phase 2 : compléments à l'audit T-010 (D-06, historique, délai FR-12)
 

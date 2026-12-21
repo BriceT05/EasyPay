@@ -1,7 +1,7 @@
 # Feuille de route — EasyPay
 
 > Statut : **Proposition — en attente de validation**
-> Dernière mise à jour : 2026-12-20
+> Dernière mise à jour : 2026-12-21
 > Aucune date n'est fixée : le rythme dépend des validations. Chaque jalon se termine par une revue du Product Owner.
 
 ## Vue d'ensemble
@@ -11,16 +11,18 @@
 | **Phase 1 — Cadrage** | Audit, documentation de référence | Documents de ce dépôt | Validation PO + PM |
 | **Phase 2 — Revue** | Arbitrer les décisions en attente | Décisions D-01…D-15 tranchées dans [ARCHITECTURE.md](../technical/ARCHITECTURE.md) | Toutes les décisions bloquantes tranchées |
 | **Phase 3 — Conception** | Parcours, maquettes, critères d'acceptation | Parcours utilisateurs, maquettes clair/sombre (mobile + desktop), architecture finalisée | Maquettes validées |
-| **Phase 4.0 — Socle** | Projet initialisé, outillé, sans fonctionnalité | Squelette Vite/TS, lint, tests, CI, tokens de design, thème clair/sombre, déploiement de prévisualisation | CI verte, page vide déployée |
+| **Phase 4.0 — Socle** | Projet initialisé, outillé, sans fonctionnalité | Squelette Vite/TS, lint, tests, CI, tokens de design, thème clair/sombre (FR-63), déploiement de prévisualisation | CI verte, page vide déployée |
 | **Phase 4.1 — Cœur métier** | Calculs fiables | Module `domain` (normalisation, échéances, devises) testé à 100 % des règles | Tous les cas de REQUIREMENTS §3 passent |
-| **Phase 4.2 — Gestion** | CRUD abonnements + stockage | FR-10 à FR-15, persistance IndexedDB (dont l'historique des prix et statuts, REQUIREMENTS §1.1), export/import (FR-60/61) | Recette PO |
+| **Phase 4.2 — Gestion** | CRUD abonnements + stockage | FR-10 à FR-15, persistance IndexedDB (dont l'historique des prix et statuts, REQUIREMENTS §1.1), export/import (FR-60/61), suppression totale (FR-62), rappel de sauvegarde (FR-65) | Recette PO |
 | **Phase 4.3 — Tableau de bord** | Vue d'ensemble | FR-01 à FR-05 | Recette PO |
 | **Phase 4.4 — Calendrier & rappels** | Anticiper les échéances | FR-30 à FR-32, FR-40 | Recette PO |
 | **Phase 4.5 — Statistiques** | Comprendre ses dépenses | FR-50 à FR-52, séparément par devise (REQUIREMENTS §3.3) | Recette PO |
-| **Phase 4.6 — PWA & finitions** | Installable, hors ligne, audit qualité | NFR-01 à NFR-06 vérifiées, audit accessibilité | **MVP public (bêta)** |
-| **Phase 5 — Apprentissage** | Retours utilisateurs | Feedback, analyse concurrentielle, priorisation | Décision sur le backend |
+| **Phase 4.6 — PWA & finitions** | Installable, hors ligne, audit qualité | NFR-01 à NFR-12 vérifiées (les critères encore ouverts, comme le budget de NFR-01, restent à confirmer), audit accessibilité | **MVP public (bêta)** |
+| **Phase 5 — Apprentissage** | Retours utilisateurs | Feedback (canal à définir, T-025), analyse concurrentielle, priorisation | Décision sur le backend |
 | **Phase 6 — Backend (optionnel)** | Comptes, synchronisation, rappels fiables, Premium | Selon décision | — |
 | **Plus tard** | Assistant IA, i18n étendue, partage familial | — | — |
+
+**Transversal — FR-64 et NFR-12 (français et anglais, D-05)** : chaque phase 4.x livre ses textes d'interface dans les deux langues. La phase de mise en place de l'infrastructure de traduction reste à arbitrer (bibliothèque à valider avant la phase 4.0, [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée)).
 
 ## Principes
 

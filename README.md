@@ -1,6 +1,6 @@
 # EasyPay
 
-> **Statut : phase 1 — cadrage.** Aucune ligne de code applicatif n'a encore été écrite. Ce dépôt contient la documentation de référence, en attente de validation.
+> **Statut : phase 2 — revue et décisions.** Les décisions techniques D-01 à D-15 sont approuvées ; la relecture de fin de phase (T-010) est en cours. Aucune ligne de code applicatif n'a encore été écrite : ce dépôt contient la documentation de référence.
 
 EasyPay (**nom de travail provisoire** : il ne sera pas retenu comme nom public définitif, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
 
@@ -14,6 +14,7 @@ L'utilisateur saisit ses abonnements ; l'application calcule et suit. EasyPay **
 - Calendrier des renouvellements et export vers votre agenda (.ics).
 - Statistiques.
 - Thèmes clair et sombre, mobile et desktop, accessible.
+- Interface en français et en anglais dès le MVP (décision D-05).
 - Données stockées sur votre appareil, export/import de sauvegarde.
 
 Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
@@ -32,9 +33,18 @@ Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
 | [docs/management/TASKS.md](docs/management/TASKS.md) | Tâches par priorité |
 | [docs/management/PROGRESS.md](docs/management/PROGRESS.md) | Journal d'avancement |
 
-## Stack envisagée (non définitive)
+## Choix techniques
 
-React · TypeScript · Vite · Tailwind CSS · shadcn/ui (Radix) · IndexedDB (Dexie) · Zod · Recharts · date-fns · PWA · Vitest · Playwright. Analyse et alternatives : [ARCHITECTURE.md](docs/technical/ARCHITECTURE.md).
+**Approuvés** (registre des décisions, [ARCHITECTURE.md §10](docs/technical/ARCHITECTURE.md#10-registre-des-décisions-techniques)) :
+
+- React, TypeScript en mode strict et Vite, application monopage statique (D-01) ;
+- IndexedDB avec Dexie pour le stockage local (D-02) ;
+- état React natif, et Zustand uniquement pour l'état d'interface partagé ; Dexie reste la source de vérité des données (D-03) ;
+- police Inter auto-hébergée (D-10) ;
+- pnpm comme gestionnaire de paquets (D-15) ;
+- hébergement sur Cloudflare Pages (D-09).
+
+**Proposés, non approuvés** (à trancher avant le socle de développement, tâche T-024) : Tailwind CSS, shadcn/ui (Radix UI), Lucide, Zod, Recharts, date-fns, `vite-plugin-pwa` pour la PWA exigée par NFR-06, Vitest, Testing Library, Playwright, ESLint et Prettier (ou Biome), bibliothèque i18n. Analyse et alternatives : [ARCHITECTURE.md §3](docs/technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées).
 
 ## Équipe
 

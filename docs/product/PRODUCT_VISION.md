@@ -1,7 +1,7 @@
 # Vision produit — EasyPay
 
 > Statut : **Proposition — en attente de validation du Product Owner**
-> Dernière mise à jour : 2026-12-20
+> Dernière mise à jour : 2026-12-21
 > Documents liés : [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
 ## 1. Problème
@@ -73,7 +73,7 @@ Le périmètre du Premium et les tarifs ne sont **pas définis**.
 
 - Activation : % de visiteurs ajoutant au moins 3 abonnements.
 - Rétention : % d'utilisateurs revenant à 7 et 30 jours.
-- Utilité perçue : retours qualitatifs (formulaire de feedback).
+- Utilité perçue : retours qualitatifs volontaires, par un canal restant à définir (T-025), dans le respect de D-14.
 
 ## 8. Hors périmètre de la première phase
 

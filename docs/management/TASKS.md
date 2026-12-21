@@ -1,6 +1,6 @@
 # Tâches — EasyPay
 
-> Dernière mise à jour : 2026-12-20
+> Dernière mise à jour : 2026-12-21
 > Priorités : **P0** bloquant · **P1** nécessaire au MVP · **P2** après MVP
 > Statuts : ⬜ à faire · 🟦 en cours · ✅ terminé · ⏸ en attente de décision
 
@@ -16,7 +16,7 @@
 
 | ID | Tâche | Prio | Responsable | Statut |
 |---|---|---|---|---|
-| T-010 | Relire et valider les documents — audit documentaire réalisé ; arbitrages C1 (devises) et C2 (historique et suppression) approuvés par le PO et documentés le 2026-12-20 ; compléments approuvés et documentés le 2026-12-20 (formulation de D-06 corrigée, historique supprimé avec l'abonnement, délai d'annulation de 5 secondes pour FR-12) ; revue finale de l'audit et autres corrections en attente | P0 | PO + PM | ⬜ |
+| T-010 | Relire et valider les documents — audit documentaire réalisé ; arbitrages C1 (devises) et C2 (historique et suppression) approuvés par le PO et documentés le 2026-12-20 ; compléments approuvés et documentés le 2026-12-20 (formulation de D-06 corrigée, historique supprimé avec l'abonnement, délai d'annulation de 5 secondes pour FR-12) ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; points en attente de décision du PO et revue finale de l'audit en attente | P0 | PO + PM | ⬜ |
 | T-011 | Trancher D-01 à D-15 ([ARCHITECTURE.md §10](../technical/ARCHITECTURE.md#10-registre-des-décisions-techniques)) — D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 approuvée le 2026-12-20 (IndexedDB avec Dexie) ; D-03 approuvée le 2026-12-20 (React natif + Zustand) ; D-04 approuvée le 2026-12-20 (totaux par devise, conversion manuelle facultative) ; documentation mise en cohérence avec D-01 à D-04 le 2026-12-20 ; D-05 approuvée le 2026-12-20 (français et anglais dès le MVP) ; D-06 approuvée le 2026-12-20 (MVP gratuit, Premium préparé pour le backend) ; D-07 approuvée le 2026-12-20 (`status` et `tracked` distincts) ; D-08 approuvée le 2026-12-20 (calculs exacts, arrondi Half Even au résultat final) ; D-09 approuvée le 2026-12-20 (Cloudflare Pages) ; D-10 approuvée le 2026-12-20 (Inter auto-hébergée) ; D-11 approuvée le 2026-12-20 (ton professionnel, vouvoiement) ; D-12 approuvée le 2026-12-20 (« EasyPay » nom de travail provisoire, nouvelle identité à rechercher) ; D-13 approuvée le 2026-12-20 (aucune licence pour le moment) ; D-14 approuvée le 2026-12-20 (aucun outil d'analytics au MVP) ; D-15 approuvée le 2026-12-20 (pnpm) ; **toutes les décisions D-01 à D-15 sont tranchées** | P0 | PO | ✅ |
 | T-012 | Rechercher une nouvelle identité (« EasyPay » abandonné comme nom définitif, D-12) puis vérifier marques et domaines du nom choisi par le PO | P0 avant lancement public | PO | ⬜ |
 | T-013 | Analyse concurrentielle courte (5 produits) | P1 | PM / Dev | ⬜ |
@@ -32,22 +32,26 @@
 | T-021 | Maquettes mobile + desktop, clair + sombre : tableau de bord, liste, formulaire, calendrier, stats, paramètres | P0 | ⏸ |
 | T-022 | Valider palette graphique et variantes « soft » (contrastes) | P1 | ⏸ |
 | T-023 | Critères d'acceptation détaillés par exigence FR-xx du MVP | P0 | ⏸ |
-| T-024 | Finaliser l'architecture (statut « acceptée » des décisions) | P0 | ⏸ |
+| T-024 | Finaliser les choix techniques encore ouverts avant le socle de développement (bibliothèques proposées en [ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées), points ouverts des décisions nécessaires à la phase 4.0) et les soumettre au PO. Les décisions D-01 à D-15 sont déjà approuvées. | P0 | ⏸ |
+| T-025 | Définir le canal de retours utilisateurs, compatible avec D-14 (aucun outil d'analytics) : options à proposer au PO | P1 | ⏸ |
+| T-026 | Définir la mention de confidentialité nécessaire (données stockées sur l'appareil, absence d'analytics D-14) : contenu, emplacement et textes français et anglais à proposer au PO | P1 | ⏸ |
 
 ## Phase 4 — Développement (après validation)
 
 | ID | Tâche | Exigences | Prio | Statut |
 |---|---|---|---|---|
-| T-100 | Socle : Vite + TS strict, lint, format, Vitest, Playwright, CI GitHub Actions — avec pnpm (D-15) ; versions de Node.js et pnpm à proposer et documenter au préalable | NFR-10 | P0 | ⏸ |
+| T-100 | Socle : Vite + TS strict (D-01), lint, format, tests unitaires et de bout en bout, CI — avec pnpm (D-15) ; outils selon T-024 (propositions : Vitest, Playwright, GitHub Actions) ; versions de Node.js et pnpm à proposer et documenter au préalable | NFR-10 | P0 | ⏸ |
 | T-101 | Tokens CSS clair/sombre + bascule de thème sans flash | NFR-05, FR-63 | P0 | ⏸ |
 | T-102 | Déploiement sur Cloudflare Pages depuis `main` (D-09) + en-têtes CSP | NFR-07 | P0 | ⏸ |
+| T-103 | Intégration de la police Inter auto-hébergée (D-10), fichiers accompagnés de la licence SIL OFL 1.1 | — | P1 | ⏸ |
 | T-110 | Domaine `money` : unités mineures, ISO 4217, formatage | FR-23 | P0 | ⏸ |
 | T-111 | Domaine `billing` : normalisation mensuelle/annuelle (+ cas de référence 9 500 / 114 000 XOF) | FR-20 | P0 | ⏸ |
 | T-112 | Domaine `billing` : prochaine échéance, jour d'ancrage, avancement auto | FR-21, FR-22 | P0 | ⏸ |
-| T-113 | Schémas Zod du modèle | — | P0 | ⏸ |
+| T-113 | Schémas de validation du modèle (bibliothèque proposée : Zod, T-024) | — | P0 | ⏸ |
 | T-120 | Persistance Dexie + repository + migrations, avec historique des changements de prix et de statut (sans suppression logique) | NFR-09, FR-53 (historique) | P1 | ⏸ |
 | T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable pendant 5 secondes puis définitive, historique associé compris) | FR-10…15 | P1 | ⏸ |
 | T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris) | FR-60…62, FR-65 | P1 | ⏸ |
+| T-123 | Écran Paramètres : accès au thème (T-101), à la langue (T-201), au délai des rappels, à l'export/import et à la suppression totale (T-122) | FR-40, FR-63, FR-64 | P1 | ⏸ |
 | T-130 | Tableau de bord (totaux et répartition séparés par devise) | FR-01…05 | P1 | ⏸ |
 | T-140 | Calendrier (mois + agenda) | FR-30, FR-31 | P1 | ⏸ |
 | T-141 | Export .ics | FR-32 | P1 | ⏸ |
@@ -55,6 +59,7 @@
 | T-150 | Statistiques (graphiques, classements et comparaisons séparés par devise) | FR-50…52 | P1 | ⏸ |
 | T-160 | PWA (installable, hors ligne, `storage.persist`) | NFR-06 | P1 | ⏸ |
 | T-170 | Audit final : Lighthouse, axe, lecteur d'écran, responsive | NFR-01…04 | P1 | ⏸ |
+| T-171 | Vérification de la compatibilité des navigateurs | NFR-11 | P1 | ⏸ |
 | T-200 | Conversion manuelle de devises, avec taux saisis et datés — exclue du MVP, reportée en P2 (arbitrage C1) ; aucune conversion automatique par API | FR-24 | P2 | ⬜ |
 | T-201 | Français et anglais dès le MVP : choix de la langue conservé, traductions centralisées, formats régionaux (D-05) | FR-64, NFR-12 | P1 | ⏸ |
 | T-202 | Graphique d'évolution (après le MVP ; l'historique est conservé dès le MVP, T-120) | FR-53 | P2 | ⏸ |

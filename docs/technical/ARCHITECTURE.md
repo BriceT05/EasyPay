@@ -1,7 +1,7 @@
 # Architecture technique — EasyPay
 
 > Statut : **Décisions D-01 à D-15 approuvées** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20), D-13 (licence du dépôt, 2026-12-20), D-14 (analytics, 2026-12-20) et D-15 (gestionnaire de paquets, 2026-12-20) sont **approuvées** (voir §10) ; aucune décision du registre ne reste en attente. Le document reste soumis à la relecture de fin de phase 2 (T-010)
-> Dernière mise à jour : 2026-12-20
+> Dernière mise à jour : 2026-12-21
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
 
@@ -40,23 +40,27 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 
 ## 3. Analyse des technologies proposées
 
+**Statut des choix** : ✅ **Retenu** = approuvé par une décision du registre (§10) ; 🟡 **Proposé** = proposition non approuvée, à trancher avant le socle de développement (T-024). Les avis de l'analyse initiale sont conservés dans la colonne « Justification ».
+
 | Techno proposée | Avis | Justification | Alternatives sérieuses |
 |---|---|---|---|
-| **React** | ✅ Recommandé | Écosystème le plus large (accessibilité, graphiques, tests), recrutement facile. | Svelte/SvelteKit (bundle plus léger, écosystème plus petit) ; Vue (équivalent, moins de primitives accessibles prêtes). |
-| **TypeScript** | ✅ Indispensable | Mode `strict` ; types du domaine partagés partout. | — |
-| **Vite** | ✅ Recommandé | SPA statique, build rapide, pas de serveur requis. | **Next.js** : SSR inutile sans backend ni SEO applicatif, ajoute de la complexité. À reconsidérer seulement si un site marketing + backend arrivent dans le même projet. |
-| **Tailwind CSS** | ✅ Recommandé, avec conditions | Rapide, cohérent si branché sur **nos tokens** (variables CSS). Risque : classes arbitraires qui contournent le design system → règle de lint. | CSS Modules + variables CSS (zéro dépendance, plus verbeux). |
-| **shadcn/ui** | ✅ Recommandé, avec conditions | Ce n'est pas une dépendance mais du code copié, basé sur **Radix UI** (accessibilité solide : focus, clavier, ARIA). **Risque majeur : l'aspect « shadcn par défaut » est exactement l'apparence générique que le PO veut éviter.** Les composants doivent être restylés avec nos tokens. | Radix seul + styles maison ; React Aria (Adobe, accessibilité excellente, plus verbeux) ; Mantine (complet mais style difficile à s'approprier). |
-| **Zustand** | ⚠️ Utile mais rôle réduit | Les données vivent dans IndexedDB ; les dupliquer dans un store global crée des incohérences. Recommandation : Zustand **uniquement pour l'état d'interface** (thème, filtres). Les données se lisent via les requêtes réactives de Dexie (`useLiveQuery`). *Analyse initiale : Zustand pouvait s'avérer superflu (React Context suffit pour 2–3 valeurs).* D-03 (§10.3) a depuis retenu Zustand pour l'état d'interface partagé. | React Context ; TanStack Query (pertinent surtout avec une API distante). |
-| **IndexedDB** | ✅ Recommandé | Stockage durable, asynchrone, volumineux. `localStorage` est synchrone, limité, sans schéma. | localStorage (trop limité) ; OPFS + SQLite WASM (puissant, surdimensionné ici). |
-| *(ajout)* **Dexie.js** | ✅ Proposé | L'API IndexedDB brute est verbeuse et sujette aux erreurs. Dexie apporte versions de schéma, migrations, requêtes réactives. ~30 Ko gzip. | `idb` (plus léger, sans réactivité ni migrations structurées). |
-| *(ajout)* **Zod** | ✅ Proposé | Validation à chaque frontière : formulaires, **import de fichiers**, données relues depuis IndexedDB. Les types TS sont inférés des schémas. | Valibot (plus léger, API proche). |
-| **Recharts** | ✅ Acceptable | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
-| **date-fns** | ✅ Recommandé | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. | Temporal API (pas encore disponible partout) ; Day.js. |
-| **PWA** | ✅ Recommandé | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
+| **React** | ✅ **Retenu** (D-01) | Écosystème le plus large (accessibilité, graphiques, tests), recrutement facile. | Svelte/SvelteKit (bundle plus léger, écosystème plus petit) ; Vue (équivalent, moins de primitives accessibles prêtes). |
+| **TypeScript** | ✅ **Retenu** (D-01) | Mode `strict` ; types du domaine partagés partout. | — |
+| **Vite** | ✅ **Retenu** (D-01) | SPA statique, build rapide, pas de serveur requis. | **Next.js** : SSR inutile sans backend ni SEO applicatif, ajoute de la complexité. À reconsidérer seulement si un site marketing + backend arrivent dans le même projet. |
+| **Tailwind CSS** | 🟡 **proposé** (non approuvé, T-024), avec conditions | Rapide, cohérent si branché sur **nos tokens** (variables CSS). Risque : classes arbitraires qui contournent le design system → règle de lint. | CSS Modules + variables CSS (zéro dépendance, plus verbeux). |
+| **shadcn/ui** | 🟡 **proposé** (non approuvé, T-024), avec conditions | Ce n'est pas une dépendance mais du code copié, basé sur **Radix UI** (accessibilité solide : focus, clavier, ARIA). **Risque majeur : l'aspect « shadcn par défaut » est exactement l'apparence générique que le PO veut éviter.** Les composants doivent être restylés avec nos tokens. | Radix seul + styles maison ; React Aria (Adobe, accessibilité excellente, plus verbeux) ; Mantine (complet mais style difficile à s'approprier). |
+| **Zustand** | ✅ **Retenu** (D-03), rôle réduit | Les données vivent dans IndexedDB ; les dupliquer dans un store global crée des incohérences. Recommandation : Zustand **uniquement pour l'état d'interface** (thème, filtres). Les données se lisent via les requêtes réactives de Dexie (`useLiveQuery`). *Analyse initiale : Zustand pouvait s'avérer superflu (React Context suffit pour 2–3 valeurs).* D-03 (§10.3) a depuis retenu Zustand pour l'état d'interface partagé. | React Context ; TanStack Query (pertinent surtout avec une API distante). |
+| **IndexedDB** | ✅ **Retenu** (D-02) | Stockage durable, asynchrone, volumineux. `localStorage` est synchrone, limité, sans schéma. | localStorage (trop limité) ; OPFS + SQLite WASM (puissant, surdimensionné ici). |
+| *(ajout)* **Dexie.js** | ✅ **Retenu** (D-02) | L'API IndexedDB brute est verbeuse et sujette aux erreurs. Dexie apporte versions de schéma, migrations, requêtes réactives. ~30 Ko gzip. | `idb` (plus léger, sans réactivité ni migrations structurées). |
+| *(ajout)* **Zod** | 🟡 **proposé** (non approuvé, T-024) | Validation à chaque frontière : formulaires, **import de fichiers**, données relues depuis IndexedDB. Les types TS sont inférés des schémas. | Valibot (plus léger, API proche). |
+| **Recharts** | 🟡 **proposé** (non approuvé, T-024) | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
+| **date-fns** | 🟡 **proposé** (non approuvé, T-024) | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. | Temporal API (pas encore disponible partout) ; Day.js. |
+| **PWA** | PWA exigée par NFR-06 ; outillage (`vite-plugin-pwa`) 🟡 **proposé** (non approuvé, T-024) | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
 | **Vercel** | ➖ Non retenu (D-09 : **Cloudflare Pages**, §10.9) | *Analyse initiale :* déploiement Git simple : chaque push sur `main` peut déclencher un déploiement automatique. Les déploiements de prévisualisation (par branche ou PR) existent mais ne font pas partie du workflow courant, qui se fait directement sur `main`. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
 
 ### Outillage complémentaire proposé
+
+Tous les outils de ce tableau sont des **propositions non approuvées**, à trancher avant le socle de développement (T-024). GitHub Actions est mentionné dans les conséquences de D-09 et D-15 comme support de la CI, sans avoir fait l'objet d'une décision dédiée.
 
 | Outil | Rôle |
 |---|---|
@@ -77,7 +81,7 @@ Chaque dépendance sera justifiée dans le message du commit qui l'ajoute et dan
 ```
 src/
 ├── app/            # Point d'entrée, routes, providers, layout
-├── domain/         # Métier pur : types, schémas Zod, calculs (aucun import React/DOM)
+├── domain/         # Métier pur : types, schémas de validation, calculs (aucun import React/DOM)
 │   ├── money/      # Montants en unités mineures, formatage, devises ISO 4217
 │   ├── billing/    # Normalisation des cycles, calcul des échéances
 │   └── subscription/
@@ -87,10 +91,12 @@ src/
 ├── styles/         # Tokens CSS (clair/sombre), base
 ├── i18n/           # Messages
 └── lib/            # Utilitaires génériques
-tests/e2e/          # Playwright
+tests/e2e/          # Tests de bout en bout (outil proposé : Playwright)
 ```
 
 Règle de dépendance : `features → domain, data, components` ; `data → domain` ; `domain → rien`.
+
+`domain → rien` signifie que le domaine ne dépend d'aucune autre couche de l'application (`data/`, `features/`, `components/`, `app/`), ni de React, ni des API du navigateur (D-01). L'utilisation éventuelle de bibliothèques pures dans le domaine (par exemple de validation ou de dates) dépend du choix de ces bibliothèques, encore ouvert (T-024).
 
 ## 5. Données
 
@@ -104,7 +110,7 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
   - la suppression d'un abonnement est annulable pendant **5 secondes** (FR-12), puis définitive ; la suppression définitive efface aussi **tout l'historique associé** à cet abonnement, sans donnée historique orpheline ;
   - la suppression totale (FR-62) efface réellement toutes les données locales conservées dans IndexedDB (abonnements, historiques, paramètres et autres données) ; aucun historique ne subsiste.
 - **Schéma versionné** (Dexie `version(n)`) ; chaque migration a un test.
-- **Export JSON** avec `schemaVersion` ; l'import valide avec Zod et refuse sans rien modifier en cas d'erreur.
+- **Export JSON** avec `schemaVersion` ; l'import valide les données (bibliothèque de validation proposée : Zod, T-024) et refuse sans rien modifier en cas d'erreur.
 
 ## 6. Sécurité (dans les limites d'une app côté client)
 
@@ -117,7 +123,7 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
 
 ## 7. Performance
 
-- Code splitting par route ; Recharts et calendrier chargés à la demande.
+- Code splitting par route ; bibliothèques de graphiques (proposition : Recharts) et de calendrier (non choisie) chargées à la demande.
 - Police auto-hébergée, `font-display: swap`, sous-ensemble latin.
 - Budgets vérifiés en CI (taille du bundle) et Lighthouse avant chaque jalon.
 
@@ -631,7 +637,10 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | Erreurs de calcul (flottants, fins de mois, fuseaux) | Élevé (perte de confiance) | Moyenne | Entiers, dates civiles, tests exhaustifs du domaine écrits en premier. |
 | Perte des données locales | Élevé | Moyenne | `storage.persist()`, rappel d'export, message clair, installation PWA encouragée. |
 | Attente d'utilisateurs de rappels « comme une vraie app » | Moyen | Élevée | Export .ics mis en avant, limites expliquées dans l'interface. |
-| Interface générique (look shadcn par défaut) | Moyen | Élevée | Tokens propres, maquettes validées avant code, revue design. |
+| Interface générique (look shadcn par défaut, si shadcn/ui est retenu) | Moyen | Élevée | Tokens propres, maquettes validées avant code, revue design. |
 | Migrations de schéma cassantes | Élevé | Faible | Versionnement Dexie, tests de migration, export avant migration majeure. |
 | Poids du bundle (graphiques, calendrier) | Moyen | Moyenne | Lazy loading, budget en CI. |
 | Monétisation impossible en local-first | Élevé (business) | Certaine | Assumé : Premium lié au backend. |
+| Changement de nom tardif (« EasyPay » nom de travail, D-12) | Moyen (textes, manifeste PWA, domaine, identifiants) | Certaine avant le lancement public | Nouvelle identité recherchée avant le lancement public (T-012) ; textes d'interface centralisés (NFR-12), ce qui limite les remplacements. |
+| Coût de deux langues dès le MVP (D-05) | Moyen (conception, recette, longueur des textes) | Élevée | Traductions centralisées (NFR-12) ; contrôle des textes français et anglais dans la Definition of Done ; maquettes et recette dans les deux langues (§10.5). |
+| Absence de signal utilisateur (aucun analytics, D-14) | Moyen (priorisation de la phase 5) | Élevée | Canal de retours à définir (T-025) ; entretiens utilisateurs (T-014). |

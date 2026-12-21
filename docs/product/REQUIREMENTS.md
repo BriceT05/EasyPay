@@ -1,7 +1,7 @@
 # Exigences — EasyPay
 
-> Statut : **Proposition — en attente de validation**
-> Dernière mise à jour : 2026-12-20
+> Statut : **Proposition — en attente de validation (T-010)**. Les règles issues des décisions D-01 à D-15 et des arbitrages C1 et C2 sont approuvées ; les autres éléments restent à valider.
+> Dernière mise à jour : 2026-12-21
 > Priorités : **M** = MVP obligatoire · **S** = souhaitable après MVP · **L** = plus tard (nécessite souvent un backend)
 
 Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TASKS.md](../management/TASKS.md), les messages de commit, les comptes rendus de tâche et les tests.
@@ -18,7 +18,7 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | `nextRenewalDate` | date locale `YYYY-MM-DD` | oui | Date civile sans heure ni fuseau, pour éviter les décalages. |
 | `anchorDay` | entier 1–31 | oui | Jour du mois d'origine, dérivé de la première date saisie ; sert au calcul des échéances en fin de mois (§3.2). Non saisi par l'utilisateur. |
 | `category` | identifiant | oui | Liste par défaut (Streaming, Musique, Logiciels, Cloud, Productivité, Jeux, Actualités, Éducation, Santé/Sport, Autre). Catégories personnalisées : **S**. |
-| `status` | énuméré | oui | `active`, `paused`, `cancelled`. **État réel** de l'abonnement chez le fournisseur. Indépendant de `tracked` (D-07). |
+| `status` | énuméré | oui | `active`, `paused`, `cancelled`. **État réel** de l'abonnement chez le fournisseur. Indépendant de `tracked` (D-07). `cancelled` désigne un abonnement **résilié** ; il est affiché avec le badge « Annulé » ([DESIGN_SYSTEM.md §6.7](../design/DESIGN_SYSTEM.md#67-badges-de-statut)) ; le libellé définitif relève du glossaire bilingue (D-11). |
 | `tracked` | booléen | oui | Choix de l'utilisateur de **continuer à suivre** l'abonnement dans EasyPay, indépendant de `status` (D-07). Si `false`, l'abonnement est exclu des totaux et rappels sans être supprimé. |
 | `notes` | texte | non | ≤ 500 caractères. |
 | `createdAt` / `updatedAt` | horodatage ISO | oui | Gestion technique. |

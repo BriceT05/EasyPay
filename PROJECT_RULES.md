@@ -1,6 +1,6 @@
 # Règles du projet — EasyPay
 
-> Dernière mise à jour : 2026-12-17 · Statut : **proposition à valider**
+> Dernière mise à jour : 2026-12-21 · Statut : **proposition à valider**
 
 ## 1. Rôles et responsabilités
 
@@ -55,6 +55,7 @@ Une fonctionnalité est « terminée » uniquement si :
 - [ ] Vérifiée réellement dans le navigateur en **mode clair et mode sombre**.
 - [ ] Vérifiée en **responsive** (320, 768, 1440 px au minimum).
 - [ ] **Accessibilité** vérifiée : clavier, focus, libellés, contrastes, audit axe sans erreur.
+- [ ] **Textes en français et en anglais** vérifiés (D-05) : tous les textes visibles existent dans les deux langues, aucune traduction manquante, aucun texte codé en dur dans les composants, terminologie cohérente ([UI_UX_GUIDELINES.md §6](docs/design/UI_UX_GUIDELINES.md#6-rédaction-microcopie)).
 - [ ] Aucune régression de performance notable (taille du bundle).
 - [ ] Documentation mise à jour (docs, PROGRESS.md, TASKS.md si nécessaire).
 - [ ] Commit unique, au format Conventional Commits, poussé sur `main`.

@@ -1,7 +1,7 @@
 # Règles UI/UX — EasyPay
 
 > Statut : **Proposition — à valider**
-> Dernière mise à jour : 2026-12-20
+> Dernière mise à jour : 2026-12-21
 > Documents liés : [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · [REQUIREMENTS.md](../product/REQUIREMENTS.md)
 
 ## 1. Principes d'expérience
@@ -20,22 +20,24 @@
 | Abonnements | Liste, recherche, filtres, détail | Onglet 2 | Barre latérale |
 | Calendrier | Vue mois / agenda, export .ics | Onglet 3 | Barre latérale |
 | Statistiques | Graphiques | Onglet 4 | Barre latérale |
-| Paramètres | Thème, devise principale, rappels, export/import, suppression, à propos | Icône en en-tête | Bas de barre latérale |
+| Paramètres | Thème, langue (FR-64, D-05), devise principale *(terme à clarifier, voir ci-dessous)*, rappels, export/import, suppression, à propos | Icône en en-tête | Bas de barre latérale |
+
+> **« Devise principale » : terme à clarifier par le Product Owner.** Il ne correspond à aucune exigence de [REQUIREMENTS.md](../product/REQUIREMENTS.md) et sa signification n'est pas approuvée (par exemple : devise proposée par défaut dans le formulaire). Il n'implique aucune conversion : la conversion manuelle est exclue du MVP (arbitrage C1, REQUIREMENTS §3.3).
 
 Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tête ; pas de bouton flottant géant).
 
 ## 3. Parcours clés (à détailler en phase 3)
 
-1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → choix de la devise principale → ajout du premier abonnement → tableau de bord.
+1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → choix de la devise principale *(à clarifier, voir §2)* → ajout du premier abonnement → tableau de bord.
 2. **Ajouter un abonnement** : formulaire → validation → toast « Netflix ajouté » → retour à la liste avec l'élément mis en évidence brièvement.
 3. **Vérifier les échéances de la semaine** : tableau de bord → section « Prochains renouvellements ».
-4. **Mettre en pause / annuler** : détail → changer le statut → les totaux se mettent à jour immédiatement.
+4. **Mettre en pause / marquer comme résilié** (statut `cancelled`, badge « Annulé ») : détail → changer le statut → les totaux se mettent à jour immédiatement.
 5. **Sauvegarder / restaurer** : Paramètres → Exporter (fichier JSON daté) / Importer (aperçu : « 12 abonnements trouvés » → Remplacer ou Fusionner).
 
 ## 4. Formulaires
 
 - Ordre logique : nom → prix + devise → cycle → prochaine date → catégorie → statut → notes.
-- Devise par défaut = devise principale de l'utilisateur.
+- Devise par défaut = devise principale de l'utilisateur *(terme à clarifier, voir §2)*.
 - Cycle : choix rapides (Mensuel, Annuel, Hebdomadaire, Trimestriel) + « Personnalisé » (tous les N jours/semaines/mois/ans).
 - Bouton de soumission toujours actif ; les erreurs s'affichent à la soumission (un bouton désactivé n'explique pas pourquoi).
 - Après erreur de soumission : focus sur le premier champ en erreur.

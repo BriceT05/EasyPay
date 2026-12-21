@@ -1,7 +1,7 @@
 # Design system — EasyPay
 
-> Statut : **Proposition v0.1 — à valider en phase 3 avec maquettes**
-> Dernière mise à jour : 2026-12-17
+> Statut : **Proposition v0.2 — à valider en phase 3 avec maquettes** (la police, D-10, est approuvée ; le reste du document reste une proposition)
+> Dernière mise à jour : 2026-12-21
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
 ## 0. Principes
@@ -27,7 +27,7 @@ Valeurs proposées. Les ratios de contraste ont été **calculés** le 2026-12-1
 | `border-strong` | Contour des champs de formulaire (≥ 3:1 requis) | `#7D8799` (3,62:1) | `#5E6C8C` (3,27:1) |
 | `text` | Texte principal | `#101828` (16,70:1 sur bg) | `#E6EAF2` (14,25:1 sur surface) |
 | `text-muted` | Texte secondaire, libellés | `#475467` (7,69:1) | `#9AA4B8` (6,85:1) |
-| `text-subtle` | Métadonnées, aide | `#667085` (4,97:1 surface / 4,68:1 bg) | `#9AA4B8` |
+| `text-subtle` | Métadonnées, aide | `#667085` (4,97:1 surface / 4,68:1 bg) | `#8590A6` (5,35:1 surface / 5,83:1 bg) — *proposition du 2026-12-21, à confirmer en T-022* |
 | `primary` | Action principale, lien, sélection | `#2563EB` (5,17:1) | `#6B96FF` (6,08:1) |
 | `on-primary` | Texte sur `primary` | `#FFFFFF` (5,17:1) | `#0B1220` (6,63:1) |
 | `accent` | Accent secondaire (graphiques, badge Premium futur) | `#6D28D9` (7,10:1) | `#A594F9` (6,71:1) |
@@ -36,7 +36,7 @@ Valeurs proposées. Les ratios de contraste ont été **calculés** le 2026-12-1
 | `danger` | Erreur, suppression, annulé | `#D92D20` (4,83:1) | `#F87171` (6,21:1) |
 | `focus-ring` | Anneau de focus | `primary` 2 px + décalage 2 px | `primary` 2 px + décalage 2 px |
 
-Ratios mesurés sur `surface` sauf mention contraire. Tous les textes atteignent ≥ 4,5:1 (AA).
+Ratios mesurés sur `surface` sauf mention contraire. Tous les textes atteignent ≥ 4,5:1 (AA). La valeur sombre de `text-subtle` a été distinguée de `text-muted` le 2026-12-21 (ratio calculé avec la même formule ; 4,88:1 sur `surface-raised`).
 
 Notes :
 
@@ -100,7 +100,7 @@ En sombre, l'élévation est exprimée par une **surface plus claire** (`surface
 
 ## 6. Composants
 
-Les composants s'appuient sur des primitives accessibles (Radix UI via shadcn/ui — voir [ARCHITECTURE.md](../technical/ARCHITECTURE.md)) **restylées avec nos tokens** : l'apparence shadcn par défaut n'est pas conservée telle quelle.
+Les composants s'appuient sur des primitives accessibles **restylées avec nos tokens** : l'apparence par défaut de la bibliothèque n'est pas conservée telle quelle. **Proposition** (non approuvée, à trancher avant le socle de développement, T-024) : Radix UI via shadcn/ui — voir [ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées).
 
 ### 6.1 Bouton
 
@@ -159,7 +159,7 @@ Les données étant locales, le chargement est en général < 100 ms : **pas de 
 ### 6.9 États vides
 
 Chaque état vide contient : une phrase qui explique, **une** action principale. Pas d'illustration générique.
-Ex. : « Aucun abonnement pour l'instant. Ajoutez vos services pour voir combien ils vous coûtent chaque mois. » → [Ajouter un abonnement]
+Ex. : « Vous n'avez encore aucun abonnement. Ajoutez votre premier abonnement pour suivre vos dépenses. » → [Ajouter un premier abonnement] (texte de l'exemple de D-11, [ARCHITECTURE.md §10.11](../technical/ARCHITECTURE.md#1011-d-11--ton-rédactionnel--approuvée) ; action de FR-05).
 
 ### 6.10 Messages d'erreur
 
@@ -174,13 +174,13 @@ Ex. : « Le montant doit être supérieur à 0. » / « Ce fichier n'est pas une
 
 ## 7. Iconographie
 
-Une seule bibliothèque : **Lucide** (proposition, cohérente avec shadcn/ui). Trait 1,5–2 px, tailles 16/20/24 px. Pas de logos de marques tiers dans le MVP (droits d'usage) — utiliser l'initiale du service sur pastille neutre.
+Une seule bibliothèque : **Lucide** (proposition non approuvée, à trancher avant le socle, T-024 ; cohérente avec shadcn/ui). Trait 1,5–2 px, tailles 16/20/24 px. Pas de logos de marques tiers dans le MVP (droits d'usage) — utiliser l'initiale du service sur pastille neutre.
 
 ## 8. Thème
 
 - Trois choix : Clair, Sombre, Système (défaut).
 - Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash.
-- Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`, Tailwind configuré pour lire ces variables.
+- Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`. Si Tailwind CSS est retenu (proposition, T-024), il est configuré pour lire ces variables.
 
 ## 9. Gouvernance
 

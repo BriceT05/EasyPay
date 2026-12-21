@@ -24,6 +24,7 @@
 - [ ] Vérifié dans le navigateur — mode sombre
 - [ ] Responsive vérifié (320 / 768 / 1440 px)
 - [ ] Accessibilité : clavier, focus, libellés, audit axe
+- [ ] Textes en français et en anglais : textes visibles présents dans les deux langues, aucune traduction manquante, terminologie cohérente (D-05)
 - [ ] Documentation mise à jour (docs, PROGRESS.md)
 - [ ] Aucun secret ni donnée personnelle ajouté
 
