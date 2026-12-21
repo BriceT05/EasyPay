@@ -20,15 +20,15 @@
 | Abonnements | Liste, recherche, filtres, détail | Onglet 2 | Barre latérale |
 | Calendrier | Vue mois / agenda, export .ics | Onglet 3 | Barre latérale |
 | Statistiques | Graphiques | Onglet 4 | Barre latérale |
-| Paramètres | Thème, langue (FR-64, D-05), devise principale *(terme à clarifier, voir ci-dessous)*, rappels, export/import, suppression, à propos | Icône en en-tête | Bas de barre latérale |
+| Paramètres | Thème, langue (FR-64, D-05), rappels, export/import, suppression, à propos | Icône en en-tête | Bas de barre latérale |
 
-> **« Devise principale » : terme à clarifier par le Product Owner.** Il ne correspond à aucune exigence de [REQUIREMENTS.md](../product/REQUIREMENTS.md) et sa signification n'est pas approuvée (par exemple : devise proposée par défaut dans le formulaire). Il n'implique aucune conversion : la conversion manuelle est exclue du MVP (arbitrage C1, REQUIREMENTS §3.3).
+> **Aucune devise principale au MVP** (décision du Product Owner du 2026-12-21) : chaque abonnement possède sa propre devise, choisie lors de l'ajout ou de la modification ([REQUIREMENTS.md §1](../product/REQUIREMENTS.md#1-modèle-de-données-dun-abonnement), champ `currency`). Aucun montant n'est converti automatiquement ; les totaux, graphiques, répartitions, classements et comparaisons restent séparés par devise, et la conversion manuelle est reportée en P2 (arbitrage C1, [REQUIREMENTS.md §3.3](../product/REQUIREMENTS.md#33-multi-devises)).
 
 Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tête ; pas de bouton flottant géant).
 
 ## 3. Parcours clés (à détailler en phase 3)
 
-1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → choix de la devise principale *(à clarifier, voir §2)* → ajout du premier abonnement → tableau de bord.
+1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → ajout du premier abonnement → tableau de bord.
 2. **Ajouter un abonnement** : formulaire → validation → toast « Netflix ajouté » → retour à la liste avec l'élément mis en évidence brièvement.
 3. **Vérifier les échéances de la semaine** : tableau de bord → section « Prochains renouvellements ».
 4. **Mettre en pause / marquer comme résilié** (statut `cancelled`, badge « Annulé ») : détail → changer le statut → les totaux se mettent à jour immédiatement.
@@ -37,7 +37,7 @@ Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tê
 ## 4. Formulaires
 
 - Ordre logique : nom → prix + devise → cycle → prochaine date → catégorie → statut → notes.
-- Devise par défaut = devise principale de l'utilisateur *(terme à clarifier, voir §2)*.
+- Devise : choisie par l'utilisateur pour chaque abonnement, lors de l'ajout ou de la modification ; aucune devise principale au MVP (voir §2).
 - Cycle : choix rapides (Mensuel, Annuel, Hebdomadaire, Trimestriel) + « Personnalisé » (tous les N jours/semaines/mois/ans).
 - **Règle de validation** (approuvée par le Product Owner le 2026-12-21 ; même règle dans [DESIGN_SYSTEM.md §6.2](DESIGN_SYSTEM.md#62-champs-de-formulaire), qui précise la présentation des erreurs) :
 

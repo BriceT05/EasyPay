@@ -7,11 +7,27 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-21 — Phase 2 : aucune devise principale au MVP (constat I4 de T-010)
+
+**Décision du Product Owner** (approuvée le 2026-12-21)
+- Aucune devise principale dans le MVP : aucun choix de devise principale lors de la première visite ; chaque abonnement possède sa propre devise, choisie par l'utilisateur lors de l'ajout ou de la modification.
+- Aucun montant n'est converti automatiquement ; totaux, graphiques, répartitions, classements et comparaisons restent séparés par devise (C1) ; la conversion manuelle reste hors MVP, reportée en P2.
+
+**Documentation**
+- [UI_UX_GUIDELINES.md](../design/UI_UX_GUIDELINES.md) : « devise principale » retirée des Paramètres (§2), du parcours de première visite (§3) et du formulaire (§4) ; la note « terme à clarifier » est remplacée par la décision.
+- [REQUIREMENTS.md §1](../product/REQUIREMENTS.md#1-modèle-de-données-dun-abonnement) : champ `currency` précisé (devise propre à chaque abonnement, aucune devise principale).
+- [TASKS.md](TASKS.md) : suivi de T-010.
+- Les mentions de la « devise de référence » (FR-24, D-04) sont conservées : elles concernent la conversion manuelle reportée en P2.
+
+**État**
+- Constat I4 levé. T-010 **non terminée**.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-21 — Phase 2 : règle de validation des formulaires (constat I5 de T-010)
 

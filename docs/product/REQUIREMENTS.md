@@ -13,7 +13,7 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | `id` | UUID | oui | Généré localement (`crypto.randomUUID()`). |
 | `name` | texte | oui | 1 à 80 caractères, espaces de début/fin supprimés. |
 | `amountMinor` | entier | oui | Montant en **unités mineures** de la devise (centimes ; pour XOF, l'unité elle-même). Strictement > 0. **Jamais de nombre flottant.** |
-| `currency` | code ISO 4217 | oui | Ex. `XOF`, `EUR`, `USD`. Le nombre de décimales vient de la norme (XOF = 0, EUR = 2). |
+| `currency` | code ISO 4217 | oui | Ex. `XOF`, `EUR`, `USD`. Le nombre de décimales vient de la norme (XOF = 0, EUR = 2). Définie **individuellement pour chaque abonnement** et choisie par l'utilisateur lors de l'ajout ou de la modification (FR-10, FR-11). **Aucune devise principale au MVP** (décision du PO du 2026-12-21) ; aucune conversion automatique (§3.3). |
 | `billingCycle` | objet | oui | `{ unit: "day" \| "week" \| "month" \| "year", interval: entier ≥ 1 }`. Couvre mensuel, trimestriel (3 mois), semestriel, annuel, hebdomadaire. |
 | `nextRenewalDate` | date locale `YYYY-MM-DD` | oui | Date civile sans heure ni fuseau, pour éviter les décalages. |
 | `anchorDay` | entier 1–31 | oui | Jour du mois d'origine, dérivé de la première date saisie ; sert au calcul des échéances en fin de mois (§3.2). Non saisi par l'utilisateur. |
