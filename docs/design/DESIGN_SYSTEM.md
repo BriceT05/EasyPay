@@ -121,7 +121,14 @@ Bouton icône seul : `aria-label` obligatoire + infobulle.
 - Texte d'aide sous le champ ; erreur sous le champ en `danger` + icône, reliée par `aria-describedby`, `aria-invalid="true"`.
 - Montant : champ texte avec `inputmode="decimal"`, saisie tolérante (« 5 000 », « 5000 », « 12,99 », « 12.99 »), devise sélectionnable à côté.
 - Date : sélecteur accessible + saisie clavier.
-- Validation à la perte de focus puis à la soumission ; jamais pendant la frappe initiale.
+- **Règle de validation** (approuvée par le Product Owner le 2026-12-21 ; même règle dans [UI_UX_GUIDELINES.md §4](UI_UX_GUIDELINES.md#4-formulaires)) :
+
+   1. La validation intervient à la soumission du formulaire.
+   2. Les erreurs sont affichées directement sous les champs concernés.
+   3. Après une soumission invalide, le focus est automatiquement placé sur le premier champ en erreur.
+   4. Les erreurs sont actualisées ou supprimées lorsque l'utilisateur corrige les champs concernés.
+   5. Le bouton de soumission reste actif.
+   6. Aucune validation systématique à la perte de focus (`blur`) n'est imposée.
 
 ### 6.3 Carte
 

@@ -7,11 +7,25 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-21 — Phase 2 : règle de validation des formulaires (constat I5 de T-010)
+
+**Décision du Product Owner** (approuvée le 2026-12-21)
+- La validation intervient à la soumission du formulaire ; les erreurs sont affichées sous les champs concernés ; après une soumission invalide, le focus est placé sur le premier champ en erreur ; les erreurs sont actualisées ou supprimées lorsque l'utilisateur corrige les champs ; le bouton de soumission reste actif ; aucune validation systématique à la perte de focus (`blur`) n'est imposée.
+
+**Documentation**
+- [DESIGN_SYSTEM.md §6.2](../design/DESIGN_SYSTEM.md#62-champs-de-formulaire) : la mention « validation à la perte de focus puis à la soumission » est remplacée par la règle approuvée.
+- [UI_UX_GUIDELINES.md §4](../design/UI_UX_GUIDELINES.md#4-formulaires) : les deux lignes sur la soumission et le focus sont remplacées par la même règle. Les deux documents se renvoient l'un à l'autre.
+- [TASKS.md](TASKS.md) : suivi de T-010.
+
+**État**
+- Contradiction I5 levée. T-010 **non terminée**.
+- **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-21 — Phase 2 : lot 1 de corrections documentaires (T-010)
 

@@ -39,8 +39,14 @@ Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tê
 - Ordre logique : nom → prix + devise → cycle → prochaine date → catégorie → statut → notes.
 - Devise par défaut = devise principale de l'utilisateur *(terme à clarifier, voir §2)*.
 - Cycle : choix rapides (Mensuel, Annuel, Hebdomadaire, Trimestriel) + « Personnalisé » (tous les N jours/semaines/mois/ans).
-- Bouton de soumission toujours actif ; les erreurs s'affichent à la soumission (un bouton désactivé n'explique pas pourquoi).
-- Après erreur de soumission : focus sur le premier champ en erreur.
+- **Règle de validation** (approuvée par le Product Owner le 2026-12-21 ; même règle dans [DESIGN_SYSTEM.md §6.2](DESIGN_SYSTEM.md#62-champs-de-formulaire), qui précise la présentation des erreurs) :
+
+   1. La validation intervient à la soumission du formulaire.
+   2. Les erreurs sont affichées directement sous les champs concernés.
+   3. Après une soumission invalide, le focus est automatiquement placé sur le premier champ en erreur.
+   4. Les erreurs sont actualisées ou supprimées lorsque l'utilisateur corrige les champs concernés.
+   5. Le bouton de soumission reste actif.
+   6. Aucune validation systématique à la perte de focus (`blur`) n'est imposée.
 
 ## 5. Formats
 
