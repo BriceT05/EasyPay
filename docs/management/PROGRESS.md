@@ -7,11 +7,27 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-21 — Phase 2 : modalités d'application de D-09 (T-010)
+
+**Arbitrages approuvés par le Product Owner** (2026-12-21 ; ils précisent l'application de D-09 sans la modifier)
+- **Mode de déploiement : intégration Git native de Cloudflare Pages.** Dépôt GitHub connecté à Cloudflare Pages ; `main` comme branche de production ; build et déploiement automatiques par Cloudflare Pages. La CI GitHub Actions reste en place et vérifie les push sur `main` ; les vérifications locales avant commit restent obligatoires. Pas de build par GitHub Actions envoyé ensuite à Cloudflare Pages.
+- **Prévisualisations : désactivées.** Aucun déploiement de prévisualisation dans le workflow actuel ; production depuis `main` ; choix réexaminable si le workflow évolue.
+- **Reportés** : domaine personnalisé à T-012 (après le choix du nom) ; en-têtes de sécurité, routage SPA, cache PWA et limites de l'offre gratuite à préciser pendant T-102.
+
+**Documentation**
+- [ARCHITECTURE.md §10.9](../technical/ARCHITECTURE.md#109-d-09--hébergement--approuvée) : les points 1 et 2 deviennent des modalités approuvées, les points 3 à 5 sont rattachés à T-012 et T-102 ; §3 : la CI GitHub Actions n'est plus présentée comme une simple proposition.
+- [ROADMAP.md](../product/ROADMAP.md) : la phase 4.0 prévoit un déploiement de production depuis `main`, sans prévisualisation.
+- [TASKS.md](TASKS.md) : T-010, T-012, T-100 et T-102.
+
+**État**
+- Aucune configuration Cloudflare réelle, aucun workflow GitHub Actions ni fichier de déploiement créé ; T-102 non commencée.
+- T-010 **non terminée**. **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-21 — Phase 2 : aucune devise principale au MVP (constat I4 de T-010)
 

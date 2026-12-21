@@ -60,7 +60,7 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 
 ### Outillage complémentaire proposé
 
-Tous les outils de ce tableau sont des **propositions non approuvées**, à trancher avant le socle de développement (T-024). GitHub Actions est mentionné dans les conséquences de D-09 et D-15 comme support de la CI, sans avoir fait l'objet d'une décision dédiée.
+Tous les outils de ce tableau sont des **propositions non approuvées**, à trancher avant le socle de développement (T-024). Exception : la **CI GitHub Actions**, qui effectue ses vérifications après les push sur `main`, est confirmée par le Product Owner dans les modalités d'application de D-09 approuvées le 2026-12-21 (§10.9, point 1).
 
 | Outil | Rôle |
 |---|---|
@@ -430,12 +430,16 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Le **socle (phase 4.0)** inclura la configuration du déploiement sur Cloudflare Pages (T-102). **Aucune configuration réelle n'est faite à ce stade.**
   - La **Content Security Policy** et les autres en-têtes de sécurité (§6, NFR-07) seront définis au niveau de l'hébergement Cloudflare Pages.
   - Aucun secret n'est nécessaire au fonctionnement du site ; si un identifiant de déploiement devait être utilisé, il ne serait jamais placé dans le dépôt (PROJECT_RULES §4).
-- **Points restant à décider (propositions, non approuvées)** :
-  1. **Mode de déploiement** : intégration Git native de Cloudflare Pages (build réalisé par Cloudflare) ou build par GitHub Actions puis envoi vers Cloudflare Pages. À valider en phase 4.0.
-  2. **Déploiements de prévisualisation** : Cloudflare Pages peut en créer pour d'autres branches ; ils ne font pas partie du workflow courant (travail direct sur `main`). Les désactiver ou non est à décider.
-  3. **Domaine personnalisé** : nom et achat à décider, en lien avec la vérification du nom du produit (D-12, T-012). En attendant, l'adresse fournie par Cloudflare Pages peut servir.
-  4. **Configuration des en-têtes et du routage SPA** (fichiers de configuration de Cloudflare Pages, comportement des routes inconnues, mise en cache du service worker de la PWA) : à définir et vérifier lors de la mise en place.
-  5. **Limites et conditions de l'offre gratuite** : à vérifier dans la documentation officielle de Cloudflare au moment de la configuration ; aucun chiffre n'est fixé ici.
+- **Modalités d'application et points restants** (points 1 et 2 approuvés par le Product Owner le 2026-12-21 ; ils précisent l'application de D-09 sans la modifier) :
+  1. **Mode de déploiement — APPROUVÉ le 2026-12-21 : intégration Git native de Cloudflare Pages.**
+     - Cloudflare Pages sera connecté au dépôt GitHub ; la branche `main` sera la branche de production.
+     - Cloudflare Pages récupérera le code, exécutera le build et déploiera automatiquement l'application.
+     - La CI GitHub Actions reste en place et continue d'effectuer ses vérifications après les push sur `main` ; les vérifications locales avant commit restent obligatoires.
+     - Il n'est pas prévu d'utiliser GitHub Actions pour construire l'application puis envoyer le résultat à Cloudflare Pages.
+  2. **Déploiements de prévisualisation — APPROUVÉ le 2026-12-21 : désactivés.** Aucun déploiement de prévisualisation n'est prévu dans le workflow actuel ; le déploiement de production se fait depuis `main`. Ce choix pourra être réexaminé si le workflow du projet évolue.
+  3. **Domaine personnalisé — reporté à T-012**, après la décision sur le nom définitif du produit (D-12). En attendant, l'adresse fournie par Cloudflare Pages peut servir.
+  4. **Configuration des en-têtes de sécurité et du routage SPA** (fichiers de configuration de Cloudflare Pages, comportement des routes inconnues, mise en cache du service worker de la PWA) — **à préciser pendant T-102**, au moment de la configuration réelle.
+  5. **Limites et conditions de l'offre gratuite** — **à préciser pendant T-102** : à vérifier dans la documentation officielle de Cloudflare au moment de la configuration ; aucun chiffre n'est fixé ici.
   6. **Mesure d'audience** : relève de D-14, approuvée depuis (aucun outil d'analytics au MVP, §10.14) ; l'adoption de Cloudflare Pages ne vaut pas adoption d'un outil d'analytics Cloudflare.
 - **Hors périmètre de cette décision** : toute configuration réelle de Cloudflare Pages, Cloudflare Workers et les autres services Cloudflare, le choix du backend futur, et les décisions D-10 à D-15 (approuvées depuis, §10.10 à §10.15).
 
