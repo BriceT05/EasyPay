@@ -7,11 +7,32 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-21 — Phase 2 : avancement automatique de la date (point 4 de D-07, T-010)
+
+**Décision du Product Owner** (approuvée le 2026-12-21, option B)
+- L'avancement automatique de `nextRenewalDate` (FR-22) dépend exclusivement du statut réel, et non de `tracked`.
+- `active` : la date avance automatiquement lorsqu'elle est dépassée. `paused` et `cancelled` : la date n'avance pas et est conservée. Un abonnement en pause qui redevient actif voit l'avancement reprendre au prochain chargement de l'application si la date est dépassée. Un abonnement actif est concerné, qu'il soit suivi ou non.
+
+**Effets**
+- Les autres règles de D-07 (points 1, 2 et 3 arbitrés) sont inchangées. Aucune modification du modèle de données.
+
+**Documentation**
+- [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée) : bloc « Avancement automatique de la date (FR-22) » ; point ouvert 4 marqué arbitré.
+- [REQUIREMENTS.md](../product/REQUIREMENTS.md) : FR-22 précisé (priorité M inchangée) ; note D-07 de §1 mise à jour.
+- [TASKS.md](TASKS.md) : suivi de T-010.
+
+**Restent à arbitrer**
+- D-07 : filtre par suivi et affichage par défaut dans la liste (point 5) ; valeurs par défaut de `status` et `tracked` à la création (point 7).
+- Participation des abonnements en pause ou annulés mais suivis à FR-04 et FR-50 à FR-52 (non couverte par les décisions).
+
+**État**
+- T-010 **non terminée**. **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-21 — Phase 2 : compteurs du tableau de bord (point 3 de D-07, T-010)
 
