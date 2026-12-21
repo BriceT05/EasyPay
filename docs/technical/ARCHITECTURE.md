@@ -382,6 +382,9 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - L'utilisateur peut modifier ce filtre : **Suivis** (`tracked = true` uniquement), **Non suivis** (`tracked = false` uniquement) ou **Tous** (indépendamment de `tracked`).
   - Les abonnements non suivis restent **enregistrés et accessibles** ; ils ne sont ni supprimés ni archivés automatiquement.
   - Cette règle concerne uniquement le filtre de la liste et son affichage par défaut ; elle ne modifie aucune des règles ci-dessus (indicateurs, échéances, rappels, compteurs, avancement automatique des dates).
+- **Valeurs par défaut à la création** (approuvé par le Product Owner le 2026-12-21 ; arbitre le point ouvert 7) :
+  - Lors de la création d'un nouvel abonnement, les valeurs initiales sont **`status = active`** et **`tracked = true`**.
+  - Cette règle ne modifie aucune des règles ci-dessus.
 - **Cohérence avec les décisions approuvées** :
   - **D-01** : les règles d'inclusion (totaux, rappels) sont des fonctions pures de la couche `domain/`.
   - **D-02** : `status` et `tracked` sont stockés avec l'abonnement dans IndexedDB ; aucune migration n'est nécessaire puisque les deux champs figurent déjà dans le modèle.
@@ -396,7 +399,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   4. **Avancement automatique de la date (FR-22)** pour un abonnement en pause ou résilié : **arbitré le 2026-12-21**, voir l'avancement automatique de la date ci-dessus (seuls les abonnements `status = active` avancent, suivis ou non).
   5. **Filtre par suivi** dans la liste et affichage par défaut des abonnements suivis (`tracked = true`) : **arbitré le 2026-12-21**, voir le filtre par suivi dans la liste ci-dessus (suivis affichés par défaut ; filtres Suivis, Non suivis, Tous).
   6. **Historique** : principe 4 évoque la conservation de l'historique ; l'historique détaillé des modifications relève de FR-53 (priorité S) et du §5. Aucune règle supplémentaire n'est fixée ici.
-  7. **Valeurs par défaut à la création** : proposition, `status = active` et `tracked = true`. À valider.
+  7. **Valeurs par défaut à la création** : **arbitré le 2026-12-21**, voir les valeurs par défaut à la création ci-dessus (`status = active`, `tracked = true`).
 - **Hors périmètre de cette décision** : tout champ `archived`, la suppression (FR-12, inchangée) et les décisions D-08 à D-15 (approuvées depuis, §10.8 à §10.15).
 
 ### 10.8 D-08 — Règles d'arrondi financier : APPROUVÉE
