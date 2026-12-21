@@ -289,6 +289,11 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Le formatage des dates et des nombres s'appuie sur les API natives du navigateur (`Intl`), déjà prévues ([REQUIREMENTS.md §3.3](../product/REQUIREMENTS.md#33-multi-devises)).
   - Les messages d'erreur, d'aide et d'accessibilité (libellés ARIA) sont traduits comme le reste de l'interface.
   - Les tâches de conception (maquettes) et de recette couvrent les deux langues, en particulier la longueur des textes.
+- **Modalité d'application approuvée** (approuvée par le Product Owner le 2026-12-21, option A ; elle fixe le calendrier de mise en place sans modifier les principes ci-dessus) :
+  - L'**infrastructure de traduction français/anglais est mise en place dès la phase 4.0** (socle, T-100).
+  - Elle est **disponible avant le développement des fonctionnalités applicatives** ; chaque fonctionnalité livre ensuite ses textes en français et en anglais.
+  - Le **choix de la bibliothèque** et les **détails techniques** (points 1 à 6 ci-dessous) restent soumis à T-024 et ne sont pas tranchés par cette modalité.
+  - La mise en œuvre fonctionnelle de FR-64 et NFR-12 (choix de la langue dans les paramètres, conservation du choix, formats régionaux) reste couverte par T-201.
 - **Points restant à décider (propositions, non approuvées)** :
   1. **Bibliothèque i18n** : `i18next` (avec son intégration React) ou de simples fichiers de messages typés sans dépendance (§3, « Outillage complémentaire proposé »). Choix à valider avant la phase 4.0.
   2. **Organisation des fichiers de traduction** : par exemple un fichier par langue dans `i18n/` (§4), éventuellement découpé par fonctionnalité. À valider.

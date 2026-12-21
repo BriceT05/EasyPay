@@ -7,11 +7,28 @@
 | Phase | Statut |
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
-| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
+| 2 — Revue et décisions | 🟦 **En cours** : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; points en attente de décision du PO, revue finale de l'audit et validation de fin de phase en attente |
 | 3 — Conception | ⬜ |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-21 — Phase 2 : calendrier de l'infrastructure de traduction (D-05, T-010)
+
+**Décision du Product Owner** (approuvée le 2026-12-21, option A)
+- L'infrastructure de traduction français/anglais est mise en place **dès la phase 4.0**, avant le développement des fonctionnalités applicatives.
+- **Périmètre** : calendrier de mise en place uniquement. La bibliothèque i18n et l'organisation des fichiers ne sont pas choisies (T-024). Les principes et exigences de D-05 sont inchangés. T-201 conserve son périmètre : choix de la langue dans les paramètres, conservation du choix et formats régionaux (FR-64, NFR-12). Chaque fonctionnalité continue de livrer ses textes en français et en anglais.
+
+**Documentation**
+- [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée) : ajout d'une « Modalité d'application approuvée », distincte des points techniques restant à décider.
+- [ROADMAP.md](../product/ROADMAP.md) : infrastructure de traduction ajoutée aux livrables de la phase 4.0 ; le calendrier n'est plus « à arbitrer ».
+- [TASKS.md](TASKS.md) : infrastructure de traduction ajoutée au périmètre de T-100 ; T-201 inchangée ; suivi de T-010.
+
+**Restent ouverts**
+- Points 1 à 6 de D-05 (§10.5) : bibliothèque i18n (T-024), organisation des fichiers, langue au premier lancement, format régional, mécanisme sans affichage de la mauvaise langue, langue de repli.
+
+**État**
+- T-010 **non terminée**. **Aucun développement applicatif commencé** ; aucune dépendance installée.
 
 ### 2026-12-21 — Phase 2 : modalités d'application de D-09 (T-010)
 
