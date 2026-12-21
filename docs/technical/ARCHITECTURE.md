@@ -359,6 +359,11 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
     4. les **indicateurs visuels de renouvellement imminent et les rappels in-app** (FR-40).
   - Sont donc exclus de ces fonctionnalités les abonnements en pause (`paused`), annulés (`cancelled`) et non suivis (`tracked = false`).
   - Cette exclusion **ne supprime aucune donnée** : l'abonnement et son historique sont conservés. Il réapparaît dans ces fonctionnalités dès que son statut redevient `active` et que son suivi est activé.
+- **Exclusion des abonnements non suivis des indicateurs** (approuvée par le Product Owner le 2026-12-21, option A ; elle arbitre le point ouvert 2) :
+  - Les abonnements dont `tracked = false` sont **exclus** de la **répartition des dépenses mensuelles par catégorie** (FR-04) et des **statistiques** FR-50 à FR-52.
+  - Ils restent **conservés dans IndexedDB avec leur historique** ; l'exclusion concerne uniquement leur participation à ces indicateurs.
+  - Si leur **suivi est réactivé**, ils peuvent réapparaître dans ces indicateurs, sous réserve des autres règles applicables.
+  - Cette règle ne modifie pas la règle d'inclusion ci-dessus (FR-03, FR-30 à FR-32, FR-40).
 - **Cohérence avec les décisions approuvées** :
   - **D-01** : les règles d'inclusion (totaux, rappels) sont des fonctions pures de la couche `domain/`.
   - **D-02** : `status` et `tracked` sont stockés avec l'abonnement dans IndexedDB ; aucune migration n'est nécessaire puisque les deux champs figurent déjà dans le modèle.
@@ -368,7 +373,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - **D-06** : aucun effet ; le suivi n'est pas lié à une offre payante.
 - **Points restant à décider (propositions, non approuvées)** :
   1. **Abonnements en pause ou résiliés mais suivis** dans les prochains renouvellements (FR-03), le calendrier (FR-30, FR-31), l'export `.ics` (FR-32) et les rappels (FR-40) : **arbitré le 2026-12-21**, voir la règle d'inclusion approuvée ci-dessus.
-  2. **Abonnements non suivis** dans la répartition par catégorie (FR-04) et les statistiques (FR-50 à FR-52) : proposition, les exclure comme les totaux. À valider. (Leur exclusion du calendrier et de l'export `.ics` est **arbitrée le 2026-12-21**, voir la règle d'inclusion approuvée ci-dessus.)
+  2. **Abonnements non suivis** dans la répartition par catégorie (FR-04) et les statistiques (FR-50 à FR-52) : **arbitré le 2026-12-21**, voir l'exclusion des abonnements non suivis des indicateurs ci-dessus. (Leur exclusion du calendrier et de l'export `.ics` est également **arbitrée le 2026-12-21**, voir la règle d'inclusion approuvée ci-dessus.)
   3. **Compteurs du tableau de bord (FR-01)** : inclure ou non les abonnements non suivis dans le nombre total et par statut. À valider.
   4. **Avancement automatique de la date (FR-22)** pour un abonnement en pause ou résilié : proposition, ne pas avancer `nextRenewalDate` tant que l'abonnement n'est pas actif. À valider.
   5. **Filtre par suivi** dans la liste (FR-15 ne prévoit qu'un filtre par statut/catégorie) et affichage par défaut des abonnements non suivis. À valider.

@@ -32,9 +32,11 @@ Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-1
 - **Suppression individuelle** (FR-12) : la suppression d'un abonnement peut être annulée pendant **5 secondes** ; si l'utilisateur n'annule pas, la suppression devient **définitive** à l'expiration de ce délai. La suppression définitive d'un abonnement efface aussi **tout son historique associé** : aucune donnée historique orpheline ne subsiste.
 - **Suppression totale** (FR-62) : elle garantit l'**effacement réel de toutes les données locales** de l'utilisateur conservées dans IndexedDB : abonnements, historiques, paramètres et toute autre donnée. **Aucun historique ne subsiste** après cette opération.
 
-> Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Les points encore ouverts (statistiques, compteurs du tableau de bord, avancement de la date, filtre de la liste et valeurs par défaut) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
+> Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Les points encore ouverts (compteurs du tableau de bord, avancement de la date, filtre de la liste et valeurs par défaut) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
 
 > **Règle d'inclusion (approuvée par le PO le 2026-12-21)** : les prochaines échéances (FR-03), le calendrier mensuel et la vue agenda (FR-30, FR-31), l'export `.ics` (FR-32) et les indicateurs et rappels in-app (FR-40) n'incluent que les abonnements à la fois **`status = active`** et **`tracked = true`**. Les abonnements en pause, annulés ou non suivis en sont exclus, mais restent conservés avec leur historique ; ils y réapparaissent dès qu'ils redeviennent actifs et suivis. Détail : [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
+
+> **Abonnements non suivis et indicateurs (approuvé par le PO le 2026-12-21)** : les abonnements dont `tracked = false` sont exclus de la répartition par catégorie (FR-04) et des statistiques FR-50 à FR-52. Ils restent conservés avec leur historique et peuvent réapparaître dans ces indicateurs si leur suivi est réactivé, sous réserve des autres règles applicables. Détail : [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
 
 ## 2. Exigences fonctionnelles
 
@@ -45,7 +47,7 @@ Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-1
 | FR-01 | Afficher le nombre total d'abonnements, et le nombre par statut (actifs / en pause / annulés). | M |
 | FR-02 | Afficher la dépense mensuelle estimée et la dépense annuelle estimée (abonnements actifs et suivis uniquement). | M |
 | FR-03 | Afficher les 5 prochains renouvellements (nom, date, montant, délai en jours) — abonnements actifs et suivis uniquement (règle d'inclusion, §1). | M |
-| FR-04 | Afficher la répartition des dépenses mensuelles par catégorie, **séparément pour chaque devise** (aucun mélange de devises, §3.3). | M |
+| FR-04 | Afficher la répartition des dépenses mensuelles par catégorie, **séparément pour chaque devise** (aucun mélange de devises, §3.3) ; seuls les abonnements suivis y participent (§1). | M |
 | FR-05 | État vide explicite avec action « Ajouter un premier abonnement ». | M |
 
 ### B. Gestion des abonnements
@@ -93,9 +95,9 @@ Les limites sont documentées dans [ARCHITECTURE.md §8](../technical/ARCHITECTU
 
 | ID | Exigence | Prio |
 |---|---|---|
-| FR-50 | Graphique des dépenses par catégorie, **séparément pour chaque devise** (§3.3). | M |
-| FR-51 | Classement des abonnements les plus coûteux (coût mensuel normalisé), **établi séparément pour chaque devise** (§3.3). | M |
-| FR-52 | Comparaison mensuel / annuel, **effectuée séparément pour chaque devise** (§3.3). | M |
+| FR-50 | Graphique des dépenses par catégorie, **séparément pour chaque devise** (§3.3) ; abonnements non suivis exclus (§1). | M |
+| FR-51 | Classement des abonnements les plus coûteux (coût mensuel normalisé), **établi séparément pour chaque devise** (§3.3) ; abonnements non suivis exclus (§1). | M |
+| FR-52 | Comparaison mensuel / annuel, **effectuée séparément pour chaque devise** (§3.3) ; abonnements non suivis exclus (§1). | M |
 | FR-53 | Évolution des dépenses dans le temps. S'appuie sur l'**historique** des changements de prix et de statut, conservé dans le modèle de données **dès le MVP** (§1.1) ; le graphique d'évolution est **reporté après le MVP**. | S |
 
 ### G. Données et paramètres
