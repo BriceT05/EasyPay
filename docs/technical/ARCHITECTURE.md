@@ -451,13 +451,20 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
     - L'arrondi final Half Even s'applique à la fraction exacte, sans passage par `Number`.
     - Les fractions sont des valeurs dérivées : elles ne sont **pas stockées** (D-02) ni placées dans un store d'interface (D-03).
     - La conversion du résultat final arrondi pour l'affichage relève du point technique 4 (formatage), qui reste ouvert.
+- **Source du nombre de décimales par devise** (approuvé par le Product Owner le 2026-12-21, option A ; arbitre le point technique 3) :
+  - La source du nombre de décimales par devise est une **table ISO 4217 embarquée dans EasyPay**.
+  - Cette table est la **référence utilisée par le domaine** pour déterminer le nombre de décimales associé à chaque devise (principe 5). `Intl.NumberFormat` n'est pas utilisé comme source de ce nombre.
+  - Cohérence : les montants restent stockés en unités mineures entières (principe 1, D-02) ; la table indique l'unité mineure à laquelle le résultat final est arrondi selon Half Even (principe 4), les calculs intermédiaires restant des fractions exactes `BigInt` (point 2) ; le formatage relève du point 4, qui reste ouvert.
+  - Les précisions non arbitrées (liste des devises prises en charge, mise à jour de la table) sont listées aux points 7 et 8 ci-dessous.
 - **Points techniques restant à décider (propositions, non approuvées)** :
   1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
   2. **Représentation des valeurs intermédiaires** : **arbitré le 2026-12-21**, voir la représentation des valeurs intermédiaires ci-dessus (fractions exactes en `BigInt`, sans bibliothèque supplémentaire).
-  3. **Source du nombre de décimales par devise** : table ISO 4217 embarquée ou valeur fournie par `Intl.NumberFormat` (qui peut différer de la norme pour certaines devises). À valider.
+  3. **Source du nombre de décimales par devise** : **arbitré le 2026-12-21**, voir la source du nombre de décimales par devise ci-dessus (table ISO 4217 embarquée).
   4. **Formatage** : l'arrondi par défaut de `Intl.NumberFormat` n'est pas Half Even. Proposition : le domaine fournit au formatage un entier en unités mineures déjà arrondi, pour que l'affichage ne réarrondisse jamais. À valider.
   5. **Taux de change manuels (D-04)** : précision maximale d'un taux saisi et représentation exacte de ce taux. À préciser avec la structure des données de taux.
   6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : hors du champ de D-08 ; règle d'arrondi à définir si nécessaire.
+  7. **Contenu de la table ISO 4217 embarquée** (ajouté le 2026-12-21, à la suite de l'arbitrage du point 3) : liste des devises prises en charge, et comportement si un code de devise ne figure pas dans la table. À définir.
+  8. **Mise à jour de la table** (ajouté le 2026-12-21) : manière de tenir compte des révisions de la norme ISO 4217 (source, fréquence, procédure). À définir.
 - **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15 (approuvées depuis, §10.9 à §10.15).
 
 ### 10.9 D-09 — Hébergement : APPROUVÉE
