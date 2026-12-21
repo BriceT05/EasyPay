@@ -32,7 +32,7 @@ Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-1
 - **Suppression individuelle** (FR-12) : la suppression d'un abonnement peut être annulée pendant **5 secondes** ; si l'utilisateur n'annule pas, la suppression devient **définitive** à l'expiration de ce délai. La suppression définitive d'un abonnement efface aussi **tout son historique associé** : aucune donnée historique orpheline ne subsiste.
 - **Suppression totale** (FR-62) : elle garantit l'**effacement réel de toutes les données locales** de l'utilisateur conservées dans IndexedDB : abonnements, historiques, paramètres et toute autre donnée. **Aucun historique ne subsiste** après cette opération.
 
-> Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Les points encore ouverts (filtre de la liste et valeurs par défaut) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
+> Décision D-07 (approuvée le 2026-12-20) : `status` et `tracked` sont deux champs distincts et indépendants. Un abonnement résilié peut rester suivi pour conserver son historique ; un abonnement actif peut ne plus être suivi. Aucun champ `archived`. Le point encore ouvert (valeurs par défaut à la création) sont listés comme propositions dans [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
 
 > **Règle d'inclusion (approuvée par le PO le 2026-12-21)** : les prochaines échéances (FR-03), le calendrier mensuel et la vue agenda (FR-30, FR-31), l'export `.ics` (FR-32) et les indicateurs et rappels in-app (FR-40) n'incluent que les abonnements à la fois **`status = active`** et **`tracked = true`**. Les abonnements en pause, annulés ou non suivis en sont exclus, mais restent conservés avec leur historique ; ils y réapparaissent dès qu'ils redeviennent actifs et suivis. Détail : [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée).
 
@@ -59,7 +59,7 @@ Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-1
 | FR-12 | Supprimer un abonnement, avec confirmation et possibilité d'annuler (« Annuler » pendant **5 secondes**). Si l'utilisateur n'annule pas, la suppression devient définitive à l'expiration de ce délai, historique associé compris (§1.1). | M |
 | FR-13 | Consulter le détail d'un abonnement. | M |
 | FR-14 | Activer / désactiver le suivi d'un abonnement. | M |
-| FR-15 | Lister, rechercher par nom, filtrer par statut/catégorie, trier par montant, date ou nom. | M |
+| FR-15 | Lister, rechercher par nom, filtrer par statut/catégorie, trier par montant, date ou nom. Filtrer aussi par suivi : **Suivis** (affichage par défaut, `tracked = true`), **Non suivis** (`tracked = false`) ou **Tous** ; les abonnements non suivis restent enregistrés et accessibles (décision du PO du 2026-12-21, [ARCHITECTURE.md §10.7](../technical/ARCHITECTURE.md#107-d-07--statut-et-suivi-des-abonnements--approuvée)). | M |
 | FR-16 | Suggestions de services courants (nom + catégorie pré-remplis, **sans prix imposé** car les prix varient par pays). | S |
 | FR-17 | Catégories personnalisées. | S |
 
