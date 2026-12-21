@@ -439,9 +439,21 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   2. Le résultat final est **arrondi une seule fois** à l'unité mineure de la devise, selon la règle Half Even (principe 4).
   3. Les montants individuels peuvent être arrondis pour leur affichage, mais ces **montants affichés ne sont jamais réutilisés** pour calculer le total.
   4. Une légère **différence entre la somme des montants individuels affichés et le total affiché** est donc possible et acceptable. Exemple : trois abonnements à 1 000 XOF par semaine affichent chacun 4 333 XOF par mois, et le total mensuel affiché est 13 000 XOF.
+- **Représentation des valeurs intermédiaires** (approuvé par le Product Owner le 2026-12-21, option A ; arbitre le point technique 2) :
+  - Les valeurs intermédiaires des calculs financiers sont des **fractions exactes en `BigInt`** : un **numérateur entier** et un **dénominateur entier non nul**.
+  - **Aucune conversion en nombre flottant JavaScript (`Number`)** n'a lieu pendant les calculs financiers.
+  - Les opérations arithmétiques **conservent leur exactitude** ; la **division ne provoque aucune troncature prématurée** (elle produit une nouvelle fraction).
+  - Les fractions **peuvent être simplifiées** pour limiter la croissance des numérateurs et dénominateurs.
+  - La règle Half Even reste appliquée **uniquement au résultat final** (principe 4 et calcul des totaux par devise ci-dessus).
+  - **Implications techniques** :
+    - `BigInt` est un type natif de JavaScript : cette décision n'ajoute **aucune bibliothèque**.
+    - `BigInt` et `Number` ne se mélangent pas dans une même opération : les montants entiers en unités mineures (`amountMinor`) sont convertis explicitement en `BigInt` à l'entrée des calculs de la couche `domain/` (D-01). Le modèle de données et les montants stockés ne changent pas (D-02).
+    - L'arrondi final Half Even s'applique à la fraction exacte, sans passage par `Number`.
+    - Les fractions sont des valeurs dérivées : elles ne sont **pas stockées** (D-02) ni placées dans un store d'interface (D-03).
+    - La conversion du résultat final arrondi pour l'affichage relève du point technique 4 (formatage), qui reste ouvert.
 - **Points techniques restant à décider (propositions, non approuvées)** :
   1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
-  2. **Représentation des valeurs intermédiaires** : fractions d'entiers (numérateur et dénominateur, par exemple en `BigInt`) ou bibliothèque décimale. Aucune bibliothèque n'est choisie.
+  2. **Représentation des valeurs intermédiaires** : **arbitré le 2026-12-21**, voir la représentation des valeurs intermédiaires ci-dessus (fractions exactes en `BigInt`, sans bibliothèque supplémentaire).
   3. **Source du nombre de décimales par devise** : table ISO 4217 embarquée ou valeur fournie par `Intl.NumberFormat` (qui peut différer de la norme pour certaines devises). À valider.
   4. **Formatage** : l'arrondi par défaut de `Intl.NumberFormat` n'est pas Half Even. Proposition : le domaine fournit au formatage un entier en unités mineures déjà arrondi, pour que l'affichage ne réarrondisse jamais. À valider.
   5. **Taux de change manuels (D-04)** : précision maximale d'un taux saisi et représentation exacte de ce taux. À préciser avec la structure des données de taux.
