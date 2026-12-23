@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '../../components/ui/Button';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { totalsByCurrency } from '../../domain/billing/cost';
@@ -14,7 +14,7 @@ import {
 } from '../../domain/subscription/overview';
 import type { Subscription } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
-import { focusPageTitle, PAGE_TITLE_ID } from '../../lib/focus';
+import { PAGE_TITLE_ID } from '../../lib/focus';
 import { useToday } from '../../lib/useToday';
 import { Breakdown } from './Breakdown';
 import { Timeline } from './Timeline';
@@ -35,11 +35,6 @@ type DashboardPageProps = {
 export function DashboardPage({ subscriptions, notices, onAdd, onOpen }: DashboardPageProps) {
   const { common, dashboard, subscriptions: texts } = useI18n().messages;
   const isEmpty = subscriptions?.length === 0;
-
-  // Le bouton d'accueil disparaît après le premier ajout, avec le focus qu'il portait.
-  useEffect(() => {
-    if (!isEmpty && document.activeElement === document.body) focusPageTitle();
-  }, [isEmpty]);
 
   return (
     <>

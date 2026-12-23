@@ -5,4 +5,6 @@ export const common: Messages['common'] = {
   close: 'Close',
   undo: 'Undo',
   navigation: 'Main navigation',
+  loadFailure: 'This page could not be loaded. Check your connection, then reload.',
+  reload: 'Reload',
 };

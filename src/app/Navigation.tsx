@@ -1,4 +1,4 @@
-import { LayoutDashboard, List, type LucideIcon, Settings2 } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, List, type LucideIcon, Settings2 } from 'lucide-react';
 import type { CSSProperties, MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import logo from '../assets/logo.webp';
@@ -9,10 +9,11 @@ import { type SectionId, sectionAt, sections } from './sections';
 const icons: Record<SectionId, LucideIcon> = {
   dashboard: LayoutDashboard,
   subscriptions: List,
+  calendar: CalendarDays,
   settings: Settings2,
 };
 /** Onglets de la barre du bas. Les Paramètres sont à part, dans l'en-tête sur mobile. */
-const tabs = ['dashboard', 'subscriptions'] as const satisfies readonly SectionId[];
+const tabs = ['dashboard', 'subscriptions', 'calendar'] as const satisfies readonly SectionId[];
 
 /** Barre latérale sur grand écran ; en-tête et barre du bas sur mobile et tablette. */
 export function Navigation() {
@@ -28,7 +29,10 @@ export function Navigation() {
       </div>
       <nav aria-label={common.navigation} className="contents">
         <div className="section-bar fixed inset-x-0 bottom-0 z-10 flex justify-center border-border border-t bg-surface px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] lg:static lg:block lg:border-0 lg:bg-transparent lg:p-0">
-          <div className="relative grid auto-cols-[8.75rem] grid-flow-col lg:grid-flow-row lg:auto-cols-auto lg:gap-1">
+          <div
+            className="section-tabs relative grid w-full auto-cols-fr grid-flow-col lg:grid-flow-row lg:gap-1"
+            style={{ '--tabs': tabs.length } as CSSProperties}
+          >
             <span
               aria-hidden="true"
               className="section-pill"

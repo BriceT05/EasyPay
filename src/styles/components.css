@@ -138,12 +138,18 @@
     }
   }
 
+  .section-tabs {
+    @media (width < 1024px) {
+      max-width: calc(var(--tabs) * 8.75rem);
+    }
+  }
+
   /* Repère de l'onglet courant : trait au-dessus sur mobile, fond et trait à gauche sinon. */
   .section-pill {
     position: absolute;
     top: 0;
     left: 0;
-    width: 8.75rem;
+    width: calc(100% / var(--tabs));
     height: 52px;
     border-radius: var(--radius-md);
     transform: translateX(calc(var(--tab) * 100%));
@@ -343,6 +349,83 @@
     }
   }
 
+  /* Nouveau mois ou nouvelle vue : le contenu arrive du côté demandé, puis ses échéances. */
+  .calendar-view[data-from] {
+    --shift: 36px;
+
+    transition:
+      transform 300ms var(--ease-out),
+      opacity 300ms var(--ease-out);
+
+    &[data-from="left"] {
+      --shift: -36px;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: translateX(var(--shift));
+    }
+  }
+
+  .calendar-event {
+    background-color: color-mix(in srgb, var(--color-primary) 11%, transparent);
+    transition:
+      transform var(--transition-duration-press) var(--ease-out),
+      background-color var(--transition-duration-press) ease;
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+      }
+    }
+  }
+
+  [data-from] :is(.calendar-event, .calendar-dot, .calendar-count) {
+    animation: calendar-mark-in var(--transition-duration-base) var(--ease-out)
+      calc(60ms + var(--order) * 35ms) backwards;
+  }
+
+  .calendar-day {
+    border: 1.5px solid transparent;
+    transition:
+      background-color var(--transition-duration-press) ease,
+      border-color var(--transition-duration-press) ease;
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-primary);
+      background-color: color-mix(in srgb, var(--color-primary) 9%, transparent);
+    }
+  }
+
+  .calendar-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+  }
+
+  .calendar-count {
+    color: var(--color-primary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: 0.75rem;
+  }
+
+  .calendar-picked > * {
+    transition:
+      opacity var(--transition-duration-press) ease,
+      transform var(--transition-duration-base) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
   /* Ligne de temps imagée de la première visite. */
   .welcome-line {
     position: relative;
@@ -415,6 +498,13 @@
   from {
     opacity: 0;
     transform: none;
+  }
+}
+
+@keyframes calendar-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
   }
 }
 

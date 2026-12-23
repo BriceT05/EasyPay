@@ -80,3 +80,10 @@ export async function openDashboard(page: Page, subscriptions: object[]) {
     subscriptions.length > 0 ? 'Tableau de bord' : 'Bienvenue dans EasyPay',
   );
 }
+
+/** Ouvre le calendrier le 23 décembre 2026 avec ces abonnements déjà enregistrés. */
+export async function openCalendar(page: Page, subscriptions: object[]) {
+  await open(page, subscriptions);
+  await page.getByRole('link', { name: 'Calendrier', exact: true }).click();
+  await expect(page.getByRole('group', { name: 'Affichage' })).toBeVisible();
+}

@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { ToastProvider } from '../components/ui/Toaster';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
@@ -7,11 +7,19 @@ import { SettingsPage } from '../features/settings/SettingsPage';
 import { ReadProblems } from '../features/subscriptions/ReadProblems';
 import { SubscriptionsPage } from '../features/subscriptions/SubscriptionsPage';
 import { useSubscriptionPanel } from '../features/subscriptions/useSubscriptionPanel';
-import { useSubscriptions } from '../features/subscriptions/useSubscriptions';
+import {
+  type SubscriptionsState,
+  useSubscriptions,
+} from '../features/subscriptions/useSubscriptions';
 import { useI18n } from '../i18n/I18nProvider';
-import { focusPageTitle } from '../lib/focus';
+import { focusPageTitle, PAGE_TITLE_ID } from '../lib/focus';
+import { loadable } from './loadable';
 import { Navigation } from './Navigation';
 import { sectionAt, sections } from './sections';
+
+const CalendarPage = loadable(() =>
+  import('../features/calendar/CalendarPage').then((module) => module.CalendarPage),
+);
 
 export function App() {
   return (
@@ -22,12 +30,19 @@ export function App() {
 }
 
 function Sections() {
+  const { calendar } = useI18n().messages;
   const state = useSubscriptions();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const clearHighlight = useCallback(() => setHighlightedId(null), []);
   useSectionChange();
+  useFocusAfterRemoval(state);
+
+  // Sans attendre la visite, mais après le premier affichage. En cas d'échec, la page réessaiera.
+  useEffect(() => {
+    CalendarPage.preload().catch(() => {});
+  }, []);
 
   const subscriptions = state.status === 'ready' ? state.subscriptions : [];
   const unreadable = state.status === 'ready' ? state.unreadable.length : 0;
@@ -74,6 +89,25 @@ function Sections() {
               }
             />
             <Route
+              path={sections.calendar.path}
+              element={
+                <>
+                  {/* Présent avant la page, chargée à la demande, pour recevoir le focus. */}
+                  <h1
+                    id={PAGE_TITLE_ID}
+                    tabIndex={-1}
+                    className="mb-1 flex min-h-11 items-center text-h1 outline-none"
+                  >
+                    {calendar.title}
+                  </h1>
+                  <ReadProblems state={state} />
+                  {state.status === 'ready' && (
+                    <CalendarPage subscriptions={subscriptions} onOpen={openDetail} />
+                  )}
+                </>
+              }
+            />
+            <Route
               path={sections.settings.path}
               element={
                 <SettingsPage
@@ -90,6 +124,16 @@ function Sections() {
       {panel}
     </>
   );
+}
+
+/** Une modification peut retirer de l'écran l'élément qui a le focus : le titre le reprend. */
+function useFocusAfterRemoval(state: SubscriptionsState) {
+  const previous = useRef(state);
+  useEffect(() => {
+    const wasReady = previous.current.status === 'ready';
+    previous.current = state;
+    if (wasReady && document.activeElement === document.body) focusPageTitle();
+  }, [state]);
 }
 
 /** Titre de l'onglet ; puis, après une navigation, haut de page et focus sur le titre. */

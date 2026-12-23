@@ -18,7 +18,7 @@ export function addDays(date: CivilDate, days: number): CivilDate {
   return toCivilDate(utc.getUTCFullYear(), utc.getUTCMonth() + 1, utc.getUTCDate());
 }
 
-function addMonths(date: CivilDate, months: number, anchorDay: number): CivilDate {
+export function addMonths(date: CivilDate, months: number, anchorDay: number): CivilDate {
   const monthIndex = Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1 + months;
   const year = Math.floor(monthIndex / 12);
   const month = (monthIndex % 12) + 1;
