@@ -228,6 +228,19 @@ Ex. : « Le montant doit être supérieur à 0. » / « Ce fichier n'est pas une
 
 Une seule bibliothèque : **Lucide** (retenue, T-024). Trait 1,5–2 px, tailles 16/20/24 px. Pas de logos de marques tiers dans le MVP (droits d'usage) — utiliser l'initiale du service sur pastille neutre.
 
+### Logo
+
+Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-23.
+
+| Fichier | Usage |
+|---|---|
+| `src/assets/logo.webp` (384 × 321 px, fond transparent) | Interface, en clair comme en sombre |
+| `public/favicon.png` (96 × 96 px) | Icône d'onglet |
+
+- Le logo est la seule image de l'interface à comporter un dégradé ; le principe du §0 (pas de dégradé de fond) ne change pas.
+- Ne pas le recolorer, le déformer ni l'animer. Placé à côté du nom, il est décoratif (`alt=""`).
+- Le nom définitif n'est pas choisi (D-12) : si son initiale n'est pas un « e », le logo sera à revoir avec T-012.
+
 ## 8. Thème
 
 - Trois choix : Clair, Sombre, Système (défaut).

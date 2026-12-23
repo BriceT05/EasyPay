@@ -13,6 +13,15 @@
 
 ## Journal
 
+### 2026-12-23 — Logo de l'application
+
+**Réalisé**
+- Logo fourni par le Product Owner, affiché sur la page provisoire et utilisé comme icône d'onglet, à la place du carré bleu. Image recadrée et réduite, sans être redessinée ([DESIGN_SYSTEM.md §7](../design/DESIGN_SYSTEM.md#7-iconographie)).
+
+**Vérifié** : lisible dès 16 px sur fond clair et sombre ; chargement testé dans Chrome.
+
+**Restent ouverts** : icônes d'installation de l'application (phase 4.6) ; cohérence avec le nom définitif (T-012).
+
 ### 2026-12-23 — Phase 4.0 : socle technique (T-100)
 
 **Réalisé**
