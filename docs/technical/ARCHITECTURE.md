@@ -419,7 +419,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - **D-01** : toutes les règles de calcul et d'arrondi sont des fonctions pures de la couche `domain/`, testées en premier.
   - **D-02** : les montants stockés restent des entiers `amountMinor` ; **ni les montants stockés ni le modèle de données ne changent**. Les valeurs dérivées (coûts normalisés, totaux) ne sont pas stockées.
   - **D-03** : les valeurs arrondies sont calculées, jamais copiées dans un store d'interface.
-  - **D-04** : chaque devise est arrondie à sa propre unité mineure (XOF = 0 décimale, EUR = 2, etc.) ; aucun total n'additionne deux devises ; un montant converti est une estimation arrondie dans la devise de référence selon la même règle.
+  - **D-04** : chaque devise est arrondie à sa propre unité mineure (XOF = 0 décimale, EUR = 2, etc.) ; aucun total n'additionne deux devises ; un montant converti (conversion manuelle, P2, hors MVP) est une estimation arrondie dans la devise de référence selon la même règle.
   - **D-05** : la langue change la présentation (séparateurs, symbole), jamais la valeur arrondie.
   - **D-06 / D-07** : aucun effet.
 - **Exemples de contrôle** (calculés avec les règles de [REQUIREMENTS.md §3.1](../product/REQUIREMENTS.md#31-normalisation) ; proposés comme cas de test, à confirmer en phase 3) :
@@ -462,12 +462,16 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   3. Il transmet à l'interface le résultat arrondi sous forme d'**entier en unités mineures** (nombre de décimales selon la table ISO 4217 embarquée, point 3).
   4. L'interface utilise `Intl.NumberFormat` **uniquement pour le formatage et la présentation**.
   5. L'interface ne réalise **aucun nouvel arrondi financier**.
+- **Taux de change manuels** (approuvé par le Product Owner le 2026-12-23, option A ; arbitre le point technique 5) : cette règle concerne la conversion manuelle (FR-24), **exclue du MVP et reportée en P2** (T-200).
+  1. Le taux est conservé **exactement tel qu'il est saisi**, sous forme de valeur décimale.
+  2. Pour le calcul, il est converti en **fraction exacte `BigInt`** (point 2), **sans passage par `Number`**.
+  3. Sont **reportés à T-200** : la précision maximale d'un taux saisi, le sens de saisie du taux et la structure des données de taux.
 - **Points techniques restant à décider (propositions, non approuvées)** :
   1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
   2. **Représentation des valeurs intermédiaires** : **arbitré le 2026-12-21**, voir la représentation des valeurs intermédiaires ci-dessus (fractions exactes en `BigInt`, sans bibliothèque supplémentaire).
   3. **Source du nombre de décimales par devise** : **arbitré le 2026-12-21**, voir la source du nombre de décimales par devise ci-dessus (table ISO 4217 embarquée).
   4. **Formatage** : **arbitré le 2026-12-21**, voir le formatage des montants ci-dessus (entier en unités mineures déjà arrondi par le domaine ; `Intl.NumberFormat` pour la seule présentation, sans nouvel arrondi).
-  5. **Taux de change manuels (D-04)** : précision maximale d'un taux saisi et représentation exacte de ce taux. À préciser avec la structure des données de taux.
+  5. **Taux de change manuels (D-04 ; P2, hors MVP)** : **arbitré le 2026-12-23**, voir les taux de change manuels ci-dessus (taux conservé tel que saisi, puis fraction exacte `BigInt` ; précision maximale, sens de saisie et structure des données reportés à T-200).
   6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : hors du champ de D-08 ; règle d'arrondi à définir si nécessaire.
   7. **Contenu de la table ISO 4217 embarquée** (ajouté le 2026-12-21, à la suite de l'arbitrage du point 3) : liste des devises prises en charge, et comportement si un code de devise ne figure pas dans la table. À définir.
   8. **Mise à jour de la table** (ajouté le 2026-12-21) : manière de tenir compte des révisions de la norme ISO 4217 (source, fréquence, procédure). À définir.
