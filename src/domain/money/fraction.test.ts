@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, test } from 'vitest';
-import { add, fraction, roundHalfEven } from './fraction';
+import { add, compare, fraction, roundHalfEven } from './fraction';
 
 describe('fractions exactes', () => {
   test('un tiers additionné trois fois donne exactement un', () => {
@@ -39,4 +39,10 @@ describe('arrondi Half Even (D-08)', () => {
   test('reste exact au-delà de la précision des nombres flottants', () => {
     expect(roundHalfEven(fraction(90_071_992_547_409_935n, 10n))).toBe(9_007_199_254_740_994n);
   });
+});
+
+test('compare deux fractions sans les arrondir', () => {
+  expect(compare(fraction(1n, 3n), fraction(333n, 1000n))).toBe(1);
+  expect(compare(fraction(1n, 3n), fraction(2n, 6n))).toBe(0);
+  expect(compare(fraction(-1n, 3n), fraction(0n))).toBe(-1);
 });

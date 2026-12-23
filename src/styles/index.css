@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "./fonts.css";
 @import "./tokens.css";
+@import "./components.css";
+
+/* Sur un écran tactile, l'effet de survol resterait affiché après un appui. */
+@custom-variant can-hover {
+  @media (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
 
 @layer base {
   html {

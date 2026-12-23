@@ -1,0 +1,146 @@
+/* Composants dont l'entrée et la sortie s'animent en CSS (DESIGN_SYSTEM §5 et §6). */
+@layer components {
+  .panel {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: 92dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(100%);
+    transition:
+      transform var(--transition-duration-base) var(--ease-sheet),
+      overlay var(--transition-duration-base) allow-discrete,
+      display var(--transition-duration-base) allow-discrete;
+
+    @media (width >= 768px) {
+      inset: 0 0 0 auto;
+      width: 460px;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      transform: translateX(100%);
+    }
+
+    &::backdrop {
+      background-color: rgb(11 18 32 / 0.45);
+      opacity: 0;
+      transition:
+        opacity var(--transition-duration-base) ease,
+        overlay var(--transition-duration-base) allow-discrete,
+        display var(--transition-duration-base) allow-discrete;
+    }
+  }
+
+  .panel[open] {
+    transform: none;
+    transition-duration: var(--transition-duration-panel);
+
+    &::backdrop {
+      opacity: 1;
+    }
+  }
+
+  @starting-style {
+    .panel[open] {
+      transform: translateY(100%);
+
+      @media (width >= 768px) {
+        transform: translateX(100%);
+      }
+    }
+
+    .panel[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .collapse-area {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--transition-duration-base) var(--ease-out);
+
+    /* La marge laisse visible le contour de focus, sinon coupé par « overflow ». */
+    & > div {
+      min-width: 0;
+      margin-inline: -4px;
+      padding-inline: 4px;
+      overflow: hidden;
+      visibility: hidden;
+      transition: visibility var(--transition-duration-base);
+    }
+
+    &[data-open] {
+      grid-template-rows: 1fr;
+    }
+
+    &[data-open] > div {
+      visibility: visible;
+      transition-duration: 0s;
+    }
+  }
+
+  .field-error {
+    transition:
+      opacity var(--transition-duration-press) ease,
+      transform var(--transition-duration-press) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  .toast {
+    pointer-events: auto;
+    transition:
+      transform 400ms var(--ease-out),
+      opacity var(--transition-duration-base) ease;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(calc(100% + 28px));
+    }
+
+    &[data-leaving] {
+      opacity: 0;
+      transform: translateY(calc(100% + 28px));
+      transition-duration: var(--transition-duration-base);
+    }
+  }
+
+  .toast-ring {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: var(--color-border-strong);
+    stroke-width: 2.5;
+    transform: rotate(-90deg);
+
+    & circle + circle {
+      stroke: var(--color-primary);
+      stroke-dasharray: 57;
+      animation: toast-countdown 5s linear forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+}
+
+@keyframes toast-countdown {
+  to {
+    stroke-dashoffset: 57;
+  }
+}

@@ -1,6 +1,11 @@
 import { anchorDayOf } from '../billing/renewal';
 import type { HistoryEntry } from './history';
-import { type Subscription, storedSubscriptionSchema, subscriptionSchema } from './schema';
+import {
+  type BillingCycle,
+  type Subscription,
+  storedSubscriptionSchema,
+  subscriptionSchema,
+} from './schema';
 
 /** Ce que l'utilisateur saisit ; le reste est géré par l'application. */
 export type SubscriptionDraft = Omit<Subscription, 'id' | 'anchorDay' | 'createdAt' | 'updatedAt'>;
@@ -19,6 +24,8 @@ export function createSubscription(
   });
 }
 
+const usesAnchorDay = ({ unit }: BillingCycle) => unit === 'month' || unit === 'year';
+
 /** Renvoie l'abonnement d'origine, inchangé, si aucune valeur ne change (HIS.2). */
 export function updateSubscription(
   current: Subscription,
@@ -32,10 +39,13 @@ export function updateSubscription(
   const updated = schema.parse(merged);
   if (JSON.stringify(updated) === JSON.stringify(schema.parse(current))) return current;
 
-  const sameDate = updated.nextRenewalDate === current.nextRenewalDate;
+  // Un cycle en jours ou semaines décale la date : le jour d'origine n'y correspond plus (FR-11.4).
+  const keepsAnchorDay =
+    updated.nextRenewalDate === current.nextRenewalDate &&
+    (usesAnchorDay(current.billingCycle) || !usesAnchorDay(updated.billingCycle));
   return {
     ...updated,
-    anchorDay: sameDate ? current.anchorDay : anchorDayOf(updated.nextRenewalDate),
+    anchorDay: keepsAnchorDay ? current.anchorDay : anchorDayOf(updated.nextRenewalDate),
     updatedAt: now,
   };
 }

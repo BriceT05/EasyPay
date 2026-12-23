@@ -57,6 +57,23 @@ describe('modification', () => {
     );
   });
 
+  test('passer de semaines ou jours à mois ou ans repart du jour affiché', () => {
+    const weekly = {
+      ...subscription,
+      billingCycle: { unit: 'week', interval: 1 },
+      nextRenewalDate: '2027-02-04',
+      anchorDay: 28,
+    } as const;
+    const monthly = { billingCycle: { unit: 'month', interval: 1 } } as const;
+    const daily = { billingCycle: { unit: 'day', interval: 10 } } as const;
+    const yearly = { billingCycle: { unit: 'year', interval: 1 } } as const;
+
+    expect(updateSubscription(weekly, monthly, later).anchorDay).toBe(4);
+    expect(updateSubscription({ ...weekly, ...daily }, yearly, later).anchorDay).toBe(4);
+    expect(updateSubscription(weekly, daily, later).anchorDay).toBe(28);
+    expect(updateSubscription(february, yearly, later).anchorDay).toBe(31);
+  });
+
   test('enregistrer sans rien changer ne modifie rien, pas même la date de modification', () => {
     expect(updateSubscription(subscription, { ...draft, name: ' Netflix ' }, later)).toBe(
       subscription,

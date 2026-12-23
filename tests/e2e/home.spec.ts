@@ -1,9 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const { locale, lang, text } of [
-  { locale: 'fr-SN', lang: 'fr', text: "L'application est en cours de construction." },
-  { locale: 'en-GB', lang: 'en', text: 'The app is under construction.' },
+for (const { locale, lang, title, text } of [
+  {
+    locale: 'fr-SN',
+    lang: 'fr',
+    title: 'Abonnements',
+    text: "Vous n'avez encore aucun abonnement.",
+  },
+  { locale: 'en-GB', lang: 'en', title: 'Subscriptions', text: 'You have no subscriptions yet.' },
 ]) {
   test.describe(`navigateur en ${locale}`, () => {
     test.use({ locale });
@@ -23,7 +28,7 @@ for (const { locale, lang, text } of [
 
       await page.goto('/');
 
-      await expect(page.getByRole('heading', { level: 1, name: 'EasyPay' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
       await expect(page.getByText(text)).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       expect(problems).toEqual([]);
@@ -54,7 +59,7 @@ test('aucun défilement horizontal à 320 px', async ({ page }) => {
 test('le logo et l’icône d’onglet se chargent', async ({ page, request }) => {
   await page.goto('/');
 
-  const logo = page.locator('main img');
+  const logo = page.locator('header img');
   await expect(logo).toBeVisible();
   // Décoratif : le nom de l'application est écrit juste à côté.
   await expect(logo).toHaveAttribute('alt', '');

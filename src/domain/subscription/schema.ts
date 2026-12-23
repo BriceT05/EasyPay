@@ -17,8 +17,11 @@ export const categories = [
   'other',
 ] as const;
 
+export const statuses = ['active', 'paused', 'cancelled'] as const;
+export const billingUnits = ['day', 'week', 'month', 'year'] as const;
+
 const billingCycleSchema = z.object({
-  unit: z.enum(['day', 'week', 'month', 'year']),
+  unit: z.enum(billingUnits),
   interval: z.int().min(1).max(999),
 });
 
@@ -38,7 +41,7 @@ export const storedSubscriptionSchema = z.object({
   nextRenewalDate: z.iso.date(),
   anchorDay: z.int().min(1).max(31),
   category: z.enum(categories),
-  status: z.enum(['active', 'paused', 'cancelled']),
+  status: z.enum(statuses),
   tracked: z.boolean(),
   notes: z.string().max(500).optional(),
   createdAt: timestampSchema,
@@ -53,3 +56,4 @@ export const subscriptionSchema = storedSubscriptionSchema.extend({
 export type Subscription = z.infer<typeof subscriptionSchema>;
 export type BillingCycle = Subscription['billingCycle'];
 export type Category = Subscription['category'];
+export type Status = Subscription['status'];

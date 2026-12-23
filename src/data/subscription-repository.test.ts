@@ -1,6 +1,8 @@
 // @vitest-environment node
+// Dexie n'observe les changements que si IndexedDB existe globalement, comme dans un navigateur.
+import 'fake-indexeddb/auto';
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { AppDatabase } from './database';
 import { createSettingsRepository } from './settings-repository';
 import { createSubscriptionRepository } from './subscription-repository';
@@ -126,6 +128,36 @@ describe('abonnements', () => {
     expect(await repository.history(spotify.id)).toHaveLength(1);
   });
 
+  test('annuler une suppression rétablit tout à l’identique (FR-12.3)', async () => {
+    const { id } = await repository.add(draft);
+    await repository.update(id, { status: 'paused' });
+    const before = [await db.subscriptions.toArray(), await db.history.toArray()];
+
+    const removed = await repository.remove(id);
+    expect([await db.subscriptions.count(), await db.history.count()]).toEqual([0, 0]);
+    await repository.restore(removed);
+
+    expect([await db.subscriptions.toArray(), await db.history.toArray()]).toEqual(before);
+  });
+
+  test('l’observateur reçoit la liste, puis chaque changement (FR-11.2)', async () => {
+    const seen: string[][] = [];
+    const stop = repository.observe(
+      ({ subscriptions }) => seen.push(subscriptions.map(({ name }) => name)),
+      (error) => {
+        throw error;
+      },
+    );
+    await vi.waitFor(() => expect(seen).toEqual([[]]));
+
+    await repository.add(draft);
+    await vi.waitFor(() => expect(seen.at(-1)).toEqual(['Netflix']));
+
+    stop();
+    await repository.add({ ...draft, name: 'Spotify' });
+    expect(seen.at(-1)).toEqual(['Netflix']);
+  });
+
   test('un enregistrement illisible est signalé et conservé, sans bloquer les autres', async () => {
     const added = await repository.add(draft);
     await db.table('subscriptions').add({ id: 'abime', name: 'Sans prix' });
@@ -137,6 +169,16 @@ describe('abonnements', () => {
 });
 
 describe('avancement des échéances', () => {
+  test('remettre à « Actif » avance aussitôt une date dépassée', async () => {
+    const { id } = await repository.add({ ...draft, status: 'paused' });
+    now = new Date('2027-03-05T12:00:00.000Z');
+
+    const updated = await repository.update(id, { status: 'active' });
+
+    expect(updated.nextRenewalDate).toBe('2027-03-28');
+    expect((await repository.list()).subscriptions).toEqual([updated]);
+  });
+
   test('n’ajoute rien à l’historique et ne compte pas comme une modification (FR-22.5)', async () => {
     const added = await repository.add(draft);
 

@@ -74,14 +74,14 @@ Ce document dit comment vérifier que chaque exigence **M** (MVP) est remplie. I
 - **FR-10.7** Seules les devises de la table embarquée sont proposées, sauf celles marquées comme retirées.
 - **FR-10.8** Le cycle peut être mensuel, trimestriel, annuel, hebdomadaire, ou « tous les N jours, semaines, mois ou ans ».
 - **FR-10.9** Si l'enregistrement échoue, le panneau reste ouvert, la saisie est conservée et un message dit quoi faire.
-- **FR-10.10** L'abonnement est toujours présent après un rechargement de la page.
+- **FR-10.10** L'abonnement est toujours présent après un rechargement de la page. Un abonnement enregistré devenu illisible est conservé : la liste indique combien le sont, et rien n'est supprimé sans accord (validé par le PO le 2026-12-23).
 
 ### FR-11 — Modifier
 
 - **FR-11.1** Le formulaire s'ouvre avec toutes les valeurs actuelles et suit les règles de saisie de FR-10.
 - **FR-11.2** Après enregistrement, la liste, les totaux, les échéances et les statistiques sont à jour sans recharger la page.
 - **FR-11.3** Fermer sans enregistrer ne modifie rien.
-- **FR-11.4** Modifier un autre champ que la date **conserve le jour d'ancrage** : un abonnement ancré au 31, affiché au 28 février, revient au 31 mars même si son nom a changé. Choisir une nouvelle date redéfinit ce jour.
+- **FR-11.4** Modifier un autre champ que la date **conserve le jour d'ancrage** : un abonnement ancré au 31, affiché au 28 février, revient au 31 mars même si son nom a changé. Choisir une nouvelle date redéfinit ce jour. Passer d'un cycle en jours ou en semaines à un cycle en mois ou en années le redéfinit aussi, à partir de la prochaine échéance affichée (validé par le PO le 2026-12-23).
 - **FR-11.5** Une date passée qui n'a pas été touchée ne bloque pas l'enregistrement, par exemple pour ajouter une note à un abonnement en pause.
 
 ### Historique (REQUIREMENTS §1.1)

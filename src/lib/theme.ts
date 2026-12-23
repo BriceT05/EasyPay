@@ -1,4 +1,5 @@
 import { type ThemePreference, themePreferences } from '../domain/settings/theme';
+import { easing, prefersReducedMotion } from './motion';
 
 /** Position du pointeur, d'où le nouveau thème se révèle. */
 type Origin = { x: number; y: number };
@@ -30,8 +31,7 @@ function applyTheme(origin?: Origin) {
   const update = () => {
     root.dataset.theme = theme;
   };
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!origin || calm || !document.startViewTransition) {
+  if (!origin || prefersReducedMotion() || !document.startViewTransition) {
     update();
     return;
   }
@@ -45,7 +45,7 @@ function applyTheme(origin?: Origin) {
         { clipPath: [`circle(0 ${at})`, `circle(${radius}px ${at})`] },
         {
           duration: 560,
-          easing: getComputedStyle(root).getPropertyValue('--ease-move'),
+          easing: easing('move'),
           pseudoElement: '::view-transition-new(root)',
         },
       ),

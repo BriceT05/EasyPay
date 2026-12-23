@@ -19,6 +19,12 @@ export function add(a: Fraction, b: Fraction): Fraction {
   );
 }
 
+/** Négatif si « a » est plus petit, positif s'il est plus grand, sinon zéro. */
+export function compare(a: Fraction, b: Fraction): number {
+  const difference = a.numerator * b.denominator - b.numerator * a.denominator;
+  return Number(difference > 0n) - Number(difference < 0n);
+}
+
 /** Arrondi bancaire : au plus proche et, à mi-chemin, vers l'entier pair. Résultat final seulement. */
 export function roundHalfEven({ numerator, denominator }: Fraction): bigint {
   let floor = numerator / denominator;

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { database } from './database';
 
 test.use({ locale: 'fr-FR', colorScheme: 'light' });
 
@@ -7,29 +8,6 @@ const THEME_KEY = 'subscription-tracker:theme';
 
 const choice = (page: Page, name: string) =>
   page.getByRole('group', { name: 'Thème' }).getByRole('button', { name });
-
-/** Lit ou écrit directement dans IndexedDB, sans passer par le code de l'application. */
-function database(page: Page, store: string, action: { put: object } | { get: string }) {
-  return page.evaluate(
-    ([storeName, request]) =>
-      new Promise<unknown>((resolve, reject) => {
-        const opening = indexedDB.open('subscription-tracker');
-        opening.onerror = () => reject(opening.error);
-        opening.onsuccess = () => {
-          const db = opening.result;
-          const transaction = db.transaction(storeName, 'readwrite');
-          const table = transaction.objectStore(storeName);
-          const operation = 'put' in request ? table.put(request.put) : table.get(request.get);
-          transaction.oncomplete = () => {
-            db.close();
-            resolve(operation.result);
-          };
-          transaction.onerror = () => reject(transaction.error);
-        };
-      }),
-    [store, action] as const,
-  );
-}
 
 async function chooseDark(page: Page) {
   await page.goto('/');
