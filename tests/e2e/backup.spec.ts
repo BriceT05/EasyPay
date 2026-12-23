@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
-import { NETFLIX, open, panel, row, rows, stored } from './app';
+import { NETFLIX, open, openSettings, openSubscriptions, panel, row, rows, stored } from './app';
 import { database } from './database';
 
 test.use({ locale: 'fr-FR', colorScheme: 'light' });
@@ -48,6 +48,7 @@ test('exporter, tout supprimer puis restaurer rend les mêmes données (FR-60, F
   page,
 }) => {
   await open(page);
+  await openSettings(page);
   await database(page, 'history', { put: historyEntry });
   await page.getByRole('group', { name: 'Thème' }).getByRole('button', { name: 'Sombre' }).click();
   const before = await content(page);
@@ -82,17 +83,20 @@ test('exporter, tout supprimer puis restaurer rend les mêmes données (FR-60, F
   await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
+  await openSettings(page);
   await chooseFile(page, text);
   await expect(panel(page)).toContainText('3 abonnements trouvés');
   await inPanel(page, 'Remplacer').first().click();
   await inPanel(page, 'Remplacer').last().click();
   await expect(page.getByText('Sauvegarde restaurée')).toBeVisible();
+  await openSubscriptions(page);
   await expect(rows(page)).toHaveCount(2);
   expect(await content(page)).toEqual(before);
 });
 
 test('abandonner la suppression totale ne modifie rien (FR-62.2)', async ({ page }) => {
   await open(page);
+  await openSettings(page);
   const before = await content(page);
 
   await button(page, 'Tout supprimer').click();
@@ -119,6 +123,7 @@ test('un « Annuler » encore affiché ne ramène rien après une suppression to
   await inPanel(page, 'Supprimer Netflix').click();
   await expect(button(page, 'Annuler')).toBeVisible();
 
+  await openSettings(page);
   await button(page, 'Tout supprimer').click();
   await inPanel(page, 'Continuer sans exporter').click();
   await inPanel(page, 'Tout supprimer').click();
@@ -141,6 +146,7 @@ for (const [reason, value, message] of [
 ] as const) {
   test(`un fichier est refusé sans rien modifier : ${reason} (FR-61.3)`, async ({ page }) => {
     await open(page);
+    await openSettings(page);
     const before = await content(page);
     await chooseFile(page, value);
     await expect(panel(page).getByRole('alert')).toContainText(message);
@@ -153,6 +159,7 @@ test('l’aperçu montre le contenu, et le fermer ne modifie rien (FR-61.1, FR-6
   page,
 }) => {
   await open(page);
+  await openSettings(page);
   const before = await content(page);
   await chooseFile(page, file());
   await expect(panel(page)).toContainText('1 abonnement trouvé');
@@ -171,6 +178,7 @@ test('« Fusionner » ajoute sans rien effacer et signale les homonymes (FR-61.5
   page,
 }) => {
   await open(page);
+  await openSettings(page);
   const name = '<img src=x onerror="document.title=1">';
   await chooseFile(
     page,
@@ -186,10 +194,11 @@ test('« Fusionner » ajoute sans rien effacer et signale les homonymes (FR-61.5
   await inPanel(page, 'Fusionner').last().click();
 
   await expect(page.getByText('2 abonnements ajoutés')).toBeVisible();
+  await openSubscriptions(page);
   await expect(row(page, 'Netflix')).toHaveCount(2);
   // Un nom contenant du HTML reste du texte (FR-61.9).
   await expect(rows(page).getByText(name)).toBeVisible();
-  await expect(page).toHaveTitle('EasyPay');
+  await expect(page).toHaveTitle('Abonnements – EasyPay');
 });
 
 test('le rappel de sauvegarde suit V-3 (FR-65)', async ({ page }) => {
@@ -224,6 +233,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 320, height: 640 });
     await open(page);
+    await openSettings(page);
     const check = async () => {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       const overflow = await page.evaluate(() =>

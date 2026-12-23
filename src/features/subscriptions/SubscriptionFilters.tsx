@@ -44,6 +44,8 @@ export function SubscriptionFilters({ criteria, onChange }: SubscriptionFiltersP
           onChange={(tracking) => onChange({ tracking })}
         />
       </div>
+      {/* Recherche et suivi sur une ligne, listes sur la suivante, tant que tout ne tient pas sur une seule. */}
+      <div aria-hidden="true" className="-mt-3 hidden basis-full md:max-[1343px]:block" />
       <Select
         aria-label={texts.statusFilter.label}
         value={criteria.status}

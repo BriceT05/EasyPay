@@ -61,7 +61,7 @@ describe('export', () => {
       schemaVersion: 1,
       exportedAt: '2026-12-23T10:00:00.000Z',
       history: [{ before: { amountMinor: 5_000 }, after: { amountMinor: 6_000 } }],
-      settings: { theme: 'dark' },
+      settings: { theme: 'dark', noticeDays: 3 },
     });
     expect(backup.subscriptions.map(({ name }) => name).sort()).toEqual(['Canva', 'Netflix']);
     expect(unreadable).toBe(0);

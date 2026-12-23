@@ -1,24 +1,17 @@
 import { type ThemePreference, themePreferences } from '../domain/settings/theme';
+import { readLocalCopy, removeLocalCopy, writeLocalCopy } from './local-copy';
 import { easing, prefersReducedMotion } from './motion';
 
 /** Position du pointeur, d'où le nouveau thème se révèle. */
 type Origin = { x: number; y: number };
 
-/* Copie lue avant le premier rendu par le script de index.html, qui doit utiliser la même clé.
-   IndexedDB fait foi : src/app/startup.ts corrige cette copie en cas d'écart (D-05, point 5). */
-const STORAGE_PREFIX = 'subscription-tracker:';
-const STORAGE_KEY = `${STORAGE_PREFIX}theme`;
-
 let preference = readStoredPreference();
 const listeners = new Set<() => void>();
 
 function readStoredPreference(): ThemePreference {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return themePreferences.find((candidate) => candidate === stored) ?? 'system';
-  } catch {
-    return 'system';
-  }
+  // Même clé que le script de index.html, qui applique le thème avant le premier rendu.
+  const stored = readLocalCopy('theme');
+  return themePreferences.find((candidate) => candidate === stored) ?? 'system';
 }
 
 const systemPrefersDark = () => matchMedia('(prefers-color-scheme: dark)');
@@ -68,25 +61,15 @@ export function subscribeToThemePreference(listener: () => void) {
 /** Sans origine, par exemple au clavier, le changement est immédiat. */
 export function setThemePreference(next: ThemePreference, origin?: Origin) {
   preference = next;
-  try {
-    localStorage.setItem(STORAGE_KEY, next);
-  } catch {
-    // Stockage refusé par le navigateur : le choix vaut pour la session.
-  }
+  writeLocalCopy('theme', next);
   applyTheme(origin);
   for (const listener of listeners) listener();
 }
 
-/** Revient au réglage par défaut et efface toutes les copies gardées dans localStorage (FR-62). */
+/** Revient au réglage par défaut et efface la copie locale (FR-62). */
 export function resetThemePreference() {
   preference = 'system';
-  try {
-    for (const key of Object.keys(localStorage)) {
-      if (key.startsWith(STORAGE_PREFIX)) localStorage.removeItem(key);
-    }
-  } catch {
-    // Stockage refusé par le navigateur : il n'y a rien à effacer.
-  }
+  removeLocalCopy('theme');
   applyTheme();
   for (const listener of listeners) listener();
 }

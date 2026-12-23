@@ -7,7 +7,26 @@ const count = (value: number) =>
 const unchanged = 'No data has been changed.';
 
 export const settings: Messages['settings'] = {
+  title: 'Settings',
   theme: { label: 'Theme', light: 'Light', dark: 'Dark', system: 'System' },
+  language: 'Language',
+  notice: {
+    title: 'Upcoming renewals',
+    help: `Renewals that are coming up are highlighted in the app. ${common.appName} cannot notify you when it is closed.`,
+    label: 'Notice period',
+    days: (value) => `${value} ${plural('en', value, { one: 'day', other: 'days' })}`,
+    failed: 'The notice period could not be saved. Please try again.',
+  },
+  privacy: {
+    title: 'Privacy',
+    help: 'No account, no analytics, no tracking. Your subscriptions are not sent to a server. Our hosting provider, Cloudflare, processes the technical data needed to deliver the pages, such as your IP address.',
+  },
+  feedback: {
+    title: 'Your feedback',
+    help: 'Messages are public, posted on GitHub, and require a GitHub account. Please do not include any personal or financial information.',
+    open: 'Give feedback',
+    newTab: '(new tab)',
+  },
   backup: {
     title: 'Backup',
     help: 'Your subscriptions are stored on this device only. Clearing your browser data erases them, so please export a backup regularly.',

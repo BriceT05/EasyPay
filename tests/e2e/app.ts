@@ -61,3 +61,13 @@ export async function open(page: Page, subscriptions: object[] = samples) {
     await expect(rows(page).first()).toBeVisible();
   }
 }
+
+export async function openSettings(page: Page) {
+  await page.getByRole('link', { name: 'Paramètres', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Paramètres' })).toBeVisible();
+}
+
+export async function openSubscriptions(page: Page) {
+  await page.getByRole('link', { name: 'Abonnements', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Abonnements' })).toBeVisible();
+}

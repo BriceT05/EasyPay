@@ -54,8 +54,11 @@ export function createBackupRepository(
           return data && ids.has(data.subscriptionId) ? [data] : [];
         });
         const theme = (await settingsRepository.getTheme()) ?? 'system';
+        const language = await settingsRepository.getLanguage();
+        const noticeDays = await settingsRepository.getNoticeDays();
+        const settings = { theme, noticeDays, ...(language && { language }) };
         return {
-          backup: createBackup({ exportedAt, subscriptions, history, settings: { theme } }),
+          backup: createBackup({ exportedAt, subscriptions, history, settings }),
           unreadable: unreadable.length,
         };
       }),

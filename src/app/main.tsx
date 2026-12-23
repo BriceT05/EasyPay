@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import { I18nProvider } from '../i18n/I18nProvider';
 import { App } from './App';
 import { startApplication } from './startup';
@@ -12,7 +13,10 @@ startApplication();
 createRoot(root).render(
   <StrictMode>
     <I18nProvider preferences={navigator.languages}>
-      <App />
+      {/* Sans « transitions » React, un changement de section est appliqué d'un seul coup. */}
+      <BrowserRouter useTransitions={false}>
+        <App />
+      </BrowserRouter>
     </I18nProvider>
   </StrictMode>,
 );

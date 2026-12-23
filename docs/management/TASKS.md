@@ -51,7 +51,7 @@
 | T-120 | Persistance Dexie + repository + migrations, avec historique des changements de prix et de statut (sans suppression logique) — terminé le 2026-12-23 | NFR-09, FR-53 (historique) | P1 | ✅ |
 | T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable pendant 5 secondes puis définitive, historique associé compris) — terminé le 2026-12-23 ; ouverture depuis le tableau de bord et le calendrier avec leurs tâches | FR-10…15 | P1 | ✅ |
 | T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris), rappel de sauvegarde — terminé le 2026-12-23 ; accès provisoire en bas de page jusqu'à T-123, rappel à placer sur le tableau de bord avec T-130 | FR-60…62, FR-65 | P1 | ✅ |
-| T-123 | Écran Paramètres : accès au thème (T-101), à la langue (T-201), au délai des rappels, à l'export/import et à la suppression totale (T-122) | FR-40, FR-63, FR-64 | P1 | ⏸ |
+| T-123 | Écran Paramètres : accès au thème (T-101), à la langue (T-201), au délai des rappels, à l'export/import et à la suppression totale (T-122) — terminé le 2026-12-23, avec la navigation entre sections (React Router) ; le délai prendra effet avec T-130 et T-142 | FR-40, FR-63, FR-64 | P1 | ✅ |
 | T-130 | Tableau de bord (totaux et répartition séparés par devise) | FR-01…05 | P1 | ⏸ |
 | T-140 | Calendrier (mois + agenda) | FR-30, FR-31 | P1 | ⏸ |
 | T-141 | Export .ics | FR-32 | P1 | ⏸ |
@@ -61,7 +61,7 @@
 | T-170 | Audit final : Lighthouse, axe, lecteur d'écran, responsive | NFR-01…04 | P1 | ⏸ |
 | T-171 | Vérification de la compatibilité des navigateurs | NFR-11 | P1 | ⏸ |
 | T-200 | Conversion manuelle de devises, avec taux saisis et datés — exclue du MVP, reportée en P2 (arbitrage C1) ; aucune conversion automatique par API. À définir dans cette tâche (point 5 de D-08) : précision maximale d'un taux saisi, sens de saisie, structure des données de taux | FR-24 | P2 | ⬜ |
-| T-201 | Français et anglais dès le MVP : choix de la langue conservé, traductions centralisées, formats régionaux (D-05) | FR-64, NFR-12 | P1 | ⏸ |
+| T-201 | Français et anglais dès le MVP : choix de la langue conservé, traductions centralisées, formats régionaux (D-05) — terminé le 2026-12-23 avec T-123 | FR-64, NFR-12 | P1 | ✅ |
 | T-202 | Graphique d'évolution (après le MVP ; l'historique est conservé dès le MVP, T-120) | FR-53 | P2 | ⏸ |
 | T-203 | Notifications système | FR-41 | P2 | ⏸ |
 | T-204 | Vérification annuelle de la table ISO 4217 embarquée (point 8 de D-08) ; première vérification un an après la création de la table (T-110) | FR-23 | P2 | ⏸ |

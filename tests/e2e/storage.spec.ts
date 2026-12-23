@@ -10,7 +10,7 @@ const choice = (page: Page, name: string) =>
   page.getByRole('group', { name: 'Thème' }).getByRole('button', { name });
 
 async function chooseDark(page: Page) {
-  await page.goto('/');
+  await page.goto('/settings');
   await choice(page, 'Sombre').click();
   await expect
     .poll(() => database(page, 'settings', { get: 'theme' }))
@@ -81,7 +81,7 @@ test('sans base disponible, l’application démarre et le thème reste utilisab
     };
   });
 
-  await page.goto('/');
+  await page.goto('/settings');
   await choice(page, 'Sombre').click();
   await page.reload();
 

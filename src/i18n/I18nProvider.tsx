@@ -1,6 +1,14 @@
-import { createContext, type ReactNode, useContext, useLayoutEffect, useMemo } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useSyncExternalStore,
+} from 'react';
 import { en } from './en';
 import { fr, type Messages } from './fr';
+import { getLanguagePreference, subscribeToLanguagePreference } from './language-preference';
 import { detectLanguage, type Language, resolveLocale } from './locale';
 
 type I18n = {
@@ -20,7 +28,8 @@ type I18nProviderProps = {
 };
 
 export function I18nProvider({ preferences, children }: I18nProviderProps) {
-  const language = detectLanguage(preferences);
+  const chosen = useSyncExternalStore(subscribeToLanguagePreference, getLanguagePreference);
+  const language = chosen ?? detectLanguage(preferences);
   const locale = resolveLocale(language, preferences);
   const value = useMemo(
     () => ({ language, locale, messages: catalogs[language] }),

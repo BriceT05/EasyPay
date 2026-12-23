@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import type { Messages } from '../../i18n/fr';
 import { useI18n } from '../../i18n/I18nProvider';
 import { focusPageTitle } from '../../lib/focus';
 
@@ -14,7 +15,8 @@ const VISIBLE_MS = 5000;
 const EXIT_MS = 260;
 
 type ToastOptions = {
-  message: string;
+  /** Fonction si la langue peut changer au moment même de l'affichage. */
+  message: string | ((messages: Messages) => string);
   onUndo?: () => void;
   /** Retire les « Annuler » encore affichés : ils ramèneraient des données remplacées ou effacées. */
   clearsUndo?: boolean;
@@ -53,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         role="status"
         aria-atomic="false"
-        className="pointer-events-none fixed inset-x-4 bottom-[calc(1.75rem+env(safe-area-inset-bottom))] z-20 flex flex-col items-center gap-2"
+        className="toaster pointer-events-none fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-20 flex flex-col lg:bottom-7 items-center gap-2"
       >
         {toasts.map((toast) => (
           <Toast key={toast.id} toast={toast} onRemove={remove} />
@@ -64,7 +66,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 function Toast({ toast, onRemove }: { toast: ToastItem; onRemove: (id: number) => void }) {
-  const { common } = useI18n().messages;
+  const { messages } = useI18n();
   const { id, message, onUndo } = toast;
   const [leaving, setLeaving] = useState(false);
   const undoRef = useRef<HTMLButtonElement>(null);
@@ -90,7 +92,9 @@ function Toast({ toast, onRemove }: { toast: ToastItem; onRemove: (id: number) =
       data-leaving={leaving || undefined}
       className="toast flex max-w-full items-center gap-3 rounded-lg border border-transparent bg-surface-raised py-1.5 pr-1.5 pl-4.5 text-text shadow-lg"
     >
-      <span className="wrap-anywhere min-w-0 py-2">{message}</span>
+      <span className="wrap-anywhere min-w-0 py-2">
+        {typeof message === 'string' ? message : message(messages)}
+      </span>
       {onUndo ? (
         <>
           <svg viewBox="0 0 22 22" aria-hidden="true" className="toast-ring">
@@ -107,7 +111,7 @@ function Toast({ toast, onRemove }: { toast: ToastItem; onRemove: (id: number) =
             }}
             className="h-11 rounded-md px-3 font-semibold text-primary transition-transform duration-press ease-out active:scale-97"
           >
-            {common.undo}
+            {messages.common.undo}
           </button>
         </>
       ) : (

@@ -9,12 +9,21 @@ const variants = {
 
 type ButtonProps = ComponentProps<'button'> & { variant?: keyof typeof variants };
 
+const buttonClass = (variant: keyof typeof variants, className: string) =>
+  `inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4.5 font-semibold transition-[transform,background-color,filter] duration-press ease-out active:scale-97 ${variants[variant]} ${className}`;
+
 export function Button({ variant = 'primary', className = '', ...props }: ButtonProps) {
+  return <button type="button" {...props} className={buttonClass(variant, className)} />;
+}
+
+/** Lien vers un autre site, ouvert dans un nouvel onglet et présenté comme un bouton. */
+export function ExternalLink({ className = '', ...props }: ComponentProps<'a'>) {
   return (
-    <button
-      type="button"
+    <a
       {...props}
-      className={`inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4.5 font-semibold transition-[transform,background-color,filter] duration-press ease-out active:scale-97 ${variants[variant]} ${className}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={buttonClass('secondary', className)}
     />
   );
 }

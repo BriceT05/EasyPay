@@ -15,7 +15,7 @@ async function expectBackground(page: Page, color: string) {
 
 test('sans choix, le thème suit l’appareil sans recharger la page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await page.goto('/settings');
   await expect(choice(page, 'Système')).toHaveAttribute('aria-pressed', 'true');
   await expectBackground(page, DARK);
 
@@ -25,7 +25,7 @@ test('sans choix, le thème suit l’appareil sans recharger la page', async ({ 
 
 test('le choix prime sur l’appareil et il est conservé', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('/settings');
   await choice(page, 'Sombre').click();
   await expectBackground(page, DARK);
 
@@ -43,7 +43,7 @@ test('le choix prime sur l’appareil et il est conservé', async ({ page }) => 
 
 test('le bon thème est appliqué avant le démarrage de l’application', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('/settings');
   await choice(page, 'Sombre').click();
 
   // Sans son JavaScript, la page ne peut dépendre que du script placé avant le rendu.
@@ -65,7 +65,7 @@ test('sans stockage disponible, l’application démarre et le choix vaut pour l
     });
   });
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('/settings');
   await choice(page, 'Sombre').click();
   await expectBackground(page, DARK);
 
@@ -77,7 +77,7 @@ test('sans stockage disponible, l’application démarre et le choix vaut pour l
 
 test('le thème se choisit au clavier', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('/settings');
   await choice(page, 'Sombre').focus();
   await page.keyboard.press('Enter');
   await expectBackground(page, DARK);
@@ -86,7 +86,7 @@ test('le thème se choisit au clavier', async ({ page }) => {
 for (const theme of ['Clair', 'Sombre']) {
   test(`aucune erreur d’accessibilité détectée par axe en thème ${theme}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/settings');
     await choice(page, theme).click();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);

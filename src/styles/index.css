@@ -29,10 +29,59 @@
 }
 
 /* Changement de thème : le nouveau thème se révèle depuis le bouton utilisé. */
-::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-old(*),
+::view-transition-new(*) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Changement de section : seul le contenu glisse, sous la barre et les notifications. */
+[data-sliding] {
+  & main {
+    view-transition-name: section;
+  }
+
+  & .section-bar {
+    view-transition-name: section-bar;
+  }
+
+  & .toaster {
+    view-transition-name: toaster;
+  }
+}
+
+::view-transition-group(section) {
+  animation-duration: 0s;
+}
+
+::view-transition-old(section) {
+  animation: section-out 110ms ease both;
+}
+
+::view-transition-new(section) {
+  animation: section-in var(--transition-duration-base) var(--ease-out) 60ms both;
+}
+
+[data-sliding] {
+  --section-shift: 18px;
+}
+
+[data-sliding="back"] {
+  --section-shift: -18px;
+}
+
+@keyframes section-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--section-shift)));
+  }
+}
+
+@keyframes section-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--section-shift));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

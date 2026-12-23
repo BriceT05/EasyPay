@@ -1,5 +1,6 @@
-export const languages = ['fr', 'en'] as const;
-export type Language = (typeof languages)[number];
+import { type Language, languages } from '../domain/settings/language';
+
+export type { Language };
 
 const defaultLocales: Record<Language, string> = { fr: 'fr-FR', en: 'en-US' };
 

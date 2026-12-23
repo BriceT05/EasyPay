@@ -6,7 +6,26 @@ const count = (value: number) =>
 const unchanged = "Aucune donnée n'a été modifiée.";
 
 export const settings = {
+  title: 'Paramètres',
   theme: { label: 'Thème', light: 'Clair', dark: 'Sombre', system: 'Système' },
+  language: 'Langue',
+  notice: {
+    title: 'Échéances à signaler',
+    help: `Les renouvellements proches sont mis en évidence dans l'application. ${common.appName} ne peut pas vous prévenir quand il est fermé.`,
+    label: 'Délai',
+    days: (value: number) => `${value} ${plural('fr', value, { one: 'jour', other: 'jours' })}`,
+    failed: "Le délai n'a pas pu être enregistré. Réessayez.",
+  },
+  privacy: {
+    title: 'Confidentialité',
+    help: "Aucun compte, aucune mesure d'audience, aucun suivi. Vos abonnements ne sont pas envoyés à un serveur. Notre hébergeur, Cloudflare, traite les données techniques nécessaires à l'envoi des pages, comme votre adresse IP.",
+  },
+  feedback: {
+    title: 'Votre avis',
+    help: "Les messages sont publics, sur GitHub, et demandent un compte GitHub. N'y indiquez aucune information personnelle ou financière.",
+    open: 'Donner votre avis',
+    newTab: '(nouvel onglet)',
+  },
   backup: {
     title: 'Sauvegarde',
     help: 'Vos abonnements sont enregistrés uniquement sur cet appareil. Si vous videz les données du navigateur, ils sont effacés : exportez régulièrement une sauvegarde.',
