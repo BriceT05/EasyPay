@@ -52,7 +52,7 @@
 | T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable pendant 5 secondes puis définitive, historique associé compris) — terminé le 2026-12-23 ; ouverture depuis le tableau de bord et le calendrier avec leurs tâches | FR-10…15 | P1 | ✅ |
 | T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris), rappel de sauvegarde — terminé le 2026-12-23 ; accès provisoire en bas de page jusqu'à T-123, rappel à placer sur le tableau de bord avec T-130 | FR-60…62, FR-65 | P1 | ✅ |
 | T-123 | Écran Paramètres : accès au thème (T-101), à la langue (T-201), au délai des rappels, à l'export/import et à la suppression totale (T-122) — terminé le 2026-12-23, avec la navigation entre sections (React Router) ; le délai prendra effet avec T-130 et T-142 | FR-40, FR-63, FR-64 | P1 | ✅ |
-| T-130 | Tableau de bord (totaux et répartition séparés par devise) | FR-01…05 | P1 | ⏸ |
+| T-130 | Tableau de bord (totaux et répartition séparés par devise) — terminé le 2026-12-23 ; c'est l'accueil de l'application, avec l'écran de première visite et le rappel de sauvegarde | FR-01…05 | P1 | ✅ |
 | T-140 | Calendrier (mois + agenda) | FR-30, FR-31 | P1 | ⏸ |
 | T-141 | Export .ics | FR-32 | P1 | ⏸ |
 | T-142 | Rappels in-app | FR-40 | P1 | ⏸ |

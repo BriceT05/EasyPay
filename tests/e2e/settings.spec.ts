@@ -45,10 +45,10 @@ test('les sections ont une adresse, un titre et suivent le bouton Retour', async
   await expect(rows(page).first()).toBeVisible();
 });
 
-test('une adresse inconnue mène aux abonnements', async ({ page }) => {
+test('une adresse inconnue mène au tableau de bord', async ({ page }) => {
   await page.goto('/nulle-part');
-  await expect(page).toHaveURL('/subscriptions');
-  await expect(title(page)).toHaveText('Abonnements');
+  await expect(page).toHaveURL('/');
+  await expect(title(page)).toHaveText('Bienvenue dans EasyPay');
 });
 
 test('le changement de section est animé à la souris, immédiat au clavier', async ({ page }) => {
@@ -118,7 +118,7 @@ test('tout supprimer rend aussi la langue du navigateur (FR-62)', async ({ page 
   await panel(page).getByRole('button', { name: 'Continue without exporting' }).click();
   await panel(page).getByRole('button', { name: 'Delete everything' }).click();
 
-  await expect(title(page)).toHaveText('Abonnements');
+  await expect(title(page)).toHaveText('Bienvenue dans EasyPay');
   await expect(title(page)).toBeFocused();
   await expect(page.getByText('Toutes les données ont été supprimées')).toBeVisible();
   expect(await page.evaluate(() => localStorage.length)).toBe(0);

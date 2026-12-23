@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import { Avatar } from '../../components/ui/Avatar';
 import type { Subscription } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useMoney } from '../../i18n/useMoney';
 import { formatCivilDate } from '../../lib/dates';
 import { prefersReducedMotion } from '../../lib/motion';
-import { StatusBadge, UntrackedBadge, useMoney } from './parts';
+import { StatusBadge, UntrackedBadge } from './parts';
 import { useListMotion } from './useListMotion';
 
 type SubscriptionListProps = {

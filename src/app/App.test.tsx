@@ -12,8 +12,13 @@ beforeAll(() => {
 });
 
 test.each([
-  [['fr-SN'], 'fr', 'Abonnements', "Vous n'avez encore aucun abonnement."],
-  [['en-GB'], 'en', 'Subscriptions', 'You have no subscriptions yet.'],
+  [
+    ['fr-SN'],
+    'fr',
+    'Bienvenue dans EasyPay',
+    "Vos données restent sur cet appareil. Aucun compte n'est nécessaire.",
+  ],
+  [['en-GB'], 'en', 'Welcome to EasyPay', 'Your data stays on this device. No account is needed.'],
 ])('avec les préférences %j, la page est en « %s »', async (preferences, lang, title, text) => {
   render(
     <I18nProvider preferences={preferences}>
@@ -23,8 +28,8 @@ test.each([
     </I18nProvider>,
   );
 
-  expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-  expect(await screen.findByText(text)).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+  expect(screen.getByText(text)).toBeInTheDocument();
   expect(document.documentElement).toHaveAttribute('lang', lang);
-  expect(document.title).toBe(`${title} – EasyPay`);
+  expect(document.title).toMatch(/^(Tableau de bord|Dashboard) – EasyPay$/);
 });

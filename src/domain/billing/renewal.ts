@@ -12,7 +12,7 @@ const toCivilDate = (year: number, month: number, day: number): CivilDate =>
 const dayOf = (date: CivilDate) => Number(date.slice(8));
 
 /** Calcul en UTC, où chaque jour dure 24 heures : l'heure d'été n'a aucun effet. */
-function addDays(date: CivilDate, days: number): CivilDate {
+export function addDays(date: CivilDate, days: number): CivilDate {
   const utc = new Date(`${date}T00:00:00Z`);
   utc.setUTCDate(utc.getUTCDate() + days);
   return toCivilDate(utc.getUTCFullYear(), utc.getUTCMonth() + 1, utc.getUTCDate());
@@ -26,6 +26,10 @@ function addMonths(date: CivilDate, months: number, anchorDay: number): CivilDat
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   return toCivilDate(year, month, Math.min(anchorDay, daysInMonth));
 }
+
+/** Nombre de jours civils entre deux dates, sans effet de l'heure d'été. */
+export const daysBetween = (from: CivilDate, to: CivilDate) =>
+  (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
 
 /** Date locale de l'appareil. */
 export function civilDateOf(date: Date): CivilDate {

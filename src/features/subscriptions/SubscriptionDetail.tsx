@@ -9,9 +9,9 @@ import { roundHalfEven } from '../../domain/money/fraction';
 import type { SubscriptionDraft } from '../../domain/subscription/changes';
 import { type Subscription, statuses } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useMoney } from '../../i18n/useMoney';
 import { formatCivilDate } from '../../lib/dates';
 import { prefersReducedMotion } from '../../lib/motion';
-import { useMoney } from './parts';
 
 type SubscriptionDetailProps = {
   subscription: Subscription;

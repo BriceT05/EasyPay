@@ -51,7 +51,7 @@ export const addButton = (page: Page) =>
 /** Ouvre l'application le 23 décembre 2026 avec ces abonnements déjà enregistrés. */
 export async function open(page: Page, subscriptions: object[] = samples) {
   await page.clock.setSystemTime(new Date(2026, 11, 23, 12));
-  await page.goto('/');
+  await page.goto('/subscriptions');
   await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
   for (const subscription of subscriptions) {
     await database(page, 'subscriptions', { put: subscription });
@@ -70,4 +70,13 @@ export async function openSettings(page: Page) {
 export async function openSubscriptions(page: Page) {
   await page.getByRole('link', { name: 'Abonnements', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Abonnements' })).toBeVisible();
+}
+
+/** Ouvre le tableau de bord le 23 décembre 2026 avec ces abonnements déjà enregistrés. */
+export async function openDashboard(page: Page, subscriptions: object[]) {
+  await open(page, subscriptions);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    subscriptions.length > 0 ? 'Tableau de bord' : 'Bienvenue dans EasyPay',
+  );
 }

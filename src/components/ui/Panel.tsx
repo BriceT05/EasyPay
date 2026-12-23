@@ -62,8 +62,10 @@ export function Panel({ open, onClose, title, contentKey, children }: PanelProps
     };
     const onClosed = () => {
       onClose();
-      // L'élément qui avait ouvert le panneau peut avoir disparu.
-      if (document.activeElement === document.body) focusPageTitle();
+      // L'élément qui avait ouvert le panneau peut avoir disparu : le focus reste alors
+      // dans le panneau, encore affiché le temps de sa sortie.
+      const { activeElement } = document;
+      if (activeElement === document.body || dialog.contains(activeElement)) focusPageTitle();
     };
     dialog.addEventListener('pointerdown', onPress);
     dialog.addEventListener('click', onClick);

@@ -50,6 +50,11 @@
   }
 }
 
+/* La barre est déjà à jour : son ancienne image se verrait sous la nouvelle. */
+::view-transition-old(section-bar) {
+  display: none;
+}
+
 ::view-transition-group(section) {
   animation-duration: 0s;
 }
@@ -92,5 +97,7 @@
     transition-duration: 0s !important;
     /* biome-ignore lint/complexity/noImportantStyles: doit l'emporter sur toute animation. */
     animation-duration: 0s !important;
+    /* biome-ignore lint/complexity/noImportantStyles: doit l'emporter sur toute animation. */
+    animation-delay: 0s !important;
   }
 }

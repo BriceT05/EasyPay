@@ -137,10 +137,296 @@
       display: none;
     }
   }
+
+  /* Repère de l'onglet courant : trait au-dessus sur mobile, fond et trait à gauche sinon. */
+  .section-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8.75rem;
+    height: 52px;
+    border-radius: var(--radius-md);
+    transform: translateX(calc(var(--tab) * 100%));
+    transition:
+      transform 320ms var(--ease-out),
+      opacity var(--transition-duration-press) ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: calc(50% - 12px);
+      width: 24px;
+      height: 3px;
+      border-radius: 3px;
+      background-color: var(--color-primary);
+    }
+
+    &[data-hidden] {
+      opacity: 0;
+    }
+
+    @media (width >= 1024px) {
+      width: 100%;
+      height: 44px;
+      background-color: var(--color-hover);
+      transform: translateY(calc(var(--tab) * 48px));
+
+      &::before {
+        top: 12px;
+        left: 0;
+        width: 3px;
+        height: 20px;
+      }
+    }
+  }
+
+  /* Panneau sombre dans les deux thèmes ; il porte aussi data-theme="dark". */
+  .night {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    [data-theme="dark"] & {
+      background-color: var(--color-surface);
+    }
+  }
+
+  .rolling {
+    position: relative;
+    display: inline-flex;
+    /* Un très grand montant rétrécit pour tenir sur une ligne. */
+    font-size: min(var(--rolling-size), calc(165cqi / var(--characters)));
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    white-space: pre;
+
+    --rolling-size: 1.375rem;
+
+    @media (width >= 1024px) {
+      --rolling-size: 1.75rem;
+    }
+  }
+
+  .rolling-large {
+    --rolling-size: var(--text-display);
+  }
+
+  .rolling-digit {
+    height: 1.1em;
+    overflow: clip;
+  }
+
+  .rolling-column {
+    display: block;
+    transition: transform 620ms var(--ease-out);
+
+    & > span {
+      display: block;
+    }
+  }
+
+  /* Chiffres ajoutés quand le montant s'allonge, jamais au premier affichage. */
+  [data-changed] .rolling-digit {
+    transition: opacity var(--transition-duration-base) ease;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .timeline-tick {
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    color: var(--color-text-subtle);
+    font-size: var(--text-caption);
+    line-height: 1rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      width: 1px;
+      height: 7px;
+      background-color: var(--color-border-strong);
+    }
+  }
+
+  /* Aussi large que la ligne : son décalage en pourcentage suit la largeur sans calcul. */
+  .timeline-mark {
+    position: absolute;
+    inset: auto 0 26px;
+    height: 0;
+    pointer-events: none;
+    transform: translateX(var(--x));
+    transition: transform 520ms var(--ease-out);
+
+    &[data-picked] {
+      z-index: 1;
+    }
+  }
+
+  .timeline-stem {
+    position: absolute;
+    bottom: 0;
+    left: -1.5px;
+    width: 3px;
+    height: 100px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--color-border-strong);
+    transform: scaleY(calc(var(--h) / 100));
+    transform-origin: bottom;
+    transition:
+      transform 520ms var(--ease-out),
+      background-color var(--transition-duration-press) ease;
+    animation: timeline-stem-in 520ms var(--ease-out) calc(80ms + var(--order) * 50ms) backwards;
+
+    [data-picked] > & {
+      background-color: var(--color-primary);
+    }
+  }
+
+  .timeline-cap {
+    position: absolute;
+    bottom: 0;
+    left: -17px;
+    transform: translateY(calc(var(--h) * -1px));
+    transition:
+      transform 520ms var(--ease-out),
+      opacity var(--transition-duration-press) ease;
+    animation: timeline-cap-in 520ms var(--ease-out) calc(80ms + var(--order) * 50ms) backwards;
+
+    [data-crowded] > & {
+      opacity: 0;
+    }
+
+    [data-picked] > & {
+      opacity: 1;
+    }
+  }
+
+  .timeline-disc {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--color-segment);
+    color: var(--color-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition:
+      transform var(--transition-duration-base) var(--ease-out),
+      background-color var(--transition-duration-press) ease,
+      color var(--transition-duration-press) ease;
+
+    [data-picked] & {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      transform: scale(1.18);
+    }
+  }
+
+  .timeline-reading > * {
+    transition:
+      opacity 140ms ease,
+      filter 140ms ease;
+
+    @starting-style {
+      opacity: 0.25;
+      filter: blur(2px);
+    }
+  }
+
+  /* Ligne de temps imagée de la première visite. */
+  .welcome-line {
+    position: relative;
+    height: 190px;
+    margin-top: 8px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 36px;
+      height: 1px;
+      background-color: var(--color-border-strong);
+      transform-origin: left;
+      animation: welcome-line-in 700ms var(--ease-out) backwards;
+    }
+  }
+
+  .welcome-mark {
+    position: absolute;
+    bottom: 36px;
+    width: 3px;
+    margin-left: -1.5px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--color-border-strong);
+    animation: welcome-mark-in 620ms var(--ease-out) 180ms backwards;
+
+    &:nth-child(2) {
+      animation-delay: 250ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 310ms;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 360ms;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -28px;
+      left: -14px;
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background-color: var(--color-segment);
+    }
+
+    &[data-picked],
+    &[data-picked]::after {
+      background-color: var(--color-primary);
+    }
+  }
 }
 
 @keyframes toast-countdown {
   to {
     stroke-dashoffset: 57;
+  }
+}
+
+@keyframes timeline-stem-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes timeline-cap-in {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes welcome-line-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes welcome-mark-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }

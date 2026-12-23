@@ -5,10 +5,15 @@ for (const { locale, lang, title, text } of [
   {
     locale: 'fr-SN',
     lang: 'fr',
-    title: 'Abonnements',
-    text: "Vous n'avez encore aucun abonnement.",
+    title: 'Bienvenue dans EasyPay',
+    text: "Vos données restent sur cet appareil. Aucun compte n'est nécessaire.",
   },
-  { locale: 'en-GB', lang: 'en', title: 'Subscriptions', text: 'You have no subscriptions yet.' },
+  {
+    locale: 'en-GB',
+    lang: 'en',
+    title: 'Welcome to EasyPay',
+    text: 'Your data stays on this device. No account is needed.',
+  },
 ]) {
   test.describe(`navigateur en ${locale}`, () => {
     test.use({ locale });

@@ -16,6 +16,7 @@ import {
   statuses,
 } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useMoney } from '../../i18n/useMoney';
 import {
   type CyclePreset,
   chargeOf,
@@ -27,7 +28,6 @@ import {
   validate,
   valuesOf,
 } from './form-values';
-import { useMoney } from './parts';
 
 type SubscriptionFormProps = {
   /** Absent pour un ajout. */

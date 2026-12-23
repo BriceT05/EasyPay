@@ -1,7 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
-import { NETFLIX, open, openSettings, openSubscriptions, panel, row, rows, stored } from './app';
+import {
+  NETFLIX,
+  open,
+  openDashboard,
+  openSettings,
+  openSubscriptions,
+  panel,
+  row,
+  rows,
+  samples,
+  stored,
+} from './app';
 import { database } from './database';
 
 test.use({ locale: 'fr-FR', colorScheme: 'light' });
@@ -71,7 +82,9 @@ test('exporter, tout supprimer puis restaurer rend les mêmes données (FR-60, F
   await inPanel(page, 'Continuer sans exporter').click();
   await inPanel(page, 'Tout supprimer').click();
 
-  await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Bienvenue dans EasyPay' }),
+  ).toBeVisible();
   await expect(page.getByText('Toutes les données ont été supprimées')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -80,7 +93,9 @@ test('exporter, tout supprimer puis restaurer rend les mêmes données (FR-60, F
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
 
   await page.reload();
-  await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Bienvenue dans EasyPay' }),
+  ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
   await openSettings(page);
@@ -204,7 +219,7 @@ test('« Fusionner » ajoute sans rien effacer et signale les homonymes (FR-61.5
 test('le rappel de sauvegarde suit V-3 (FR-65)', async ({ page }) => {
   const reminder = page.getByText('Pensez à exporter une sauvegarde.');
   // Abonnements créés le 1er décembre à 10 h UTC.
-  await open(page);
+  await openDashboard(page, samples);
   await expect(reminder).toBeHidden();
 
   await page.clock.setSystemTime(new Date('2026-12-31T10:00:00Z'));

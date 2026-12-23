@@ -9,9 +9,34 @@
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
 | 2 — Revue et décisions | ✅ **Terminée** le 2026-12-23 : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; filtre par suivi de la liste (suivis par défaut) approuvé et documenté le 2026-12-21 ; valeurs par défaut à la création (`active`, suivi) approuvées et documentées le 2026-12-21 ; calcul des totaux par devise (point 1 de D-08) approuvé et documenté le 2026-12-21 ; valeurs intermédiaires en fractions `BigInt` (point 2 de D-08) approuvées et documentées le 2026-12-21 ; table ISO 4217 embarquée (point 3 de D-08) approuvée et documentée le 2026-12-21 ; formatage des montants (point 4 de D-08) approuvé et documenté le 2026-12-21 ; REQUIREMENTS §3.3 harmonisé avec D-08 le 2026-12-23 ; taux de change manuels (point 5 de D-08) approuvés et documentés le 2026-12-23 ; valeurs non monétaires (point 6 de D-08) approuvées et documentées le 2026-12-23 ; contenu de la table ISO 4217 (point 7 de D-08) approuvé et documenté le 2026-12-23 ; mise à jour de cette table (point 8 de D-08) approuvée et documentée le 2026-12-23 ; D-07 entièrement arbitrée le 2026-12-23 (décision par délégation du PO) ; points 1 à 6 de D-05 arbitrés le 2026-12-23 (décision par délégation du PO) ; choix techniques de T-024 et budget NFR-01 arbitrés le 2026-12-23 (décision par délégation du PO) ; points restants de D-06 et D-11 à D-14 et points mineurs de l'audit arbitrés le 2026-12-23 (décision par délégation du PO) ; **clôture demandée par le PO le 2026-12-23** |
 | 3 — Conception | ✅ **Terminée** le 2026-12-23 : parcours, maquette, critères d'acceptation, couleurs, textes de confidentialité et analyse concurrentielle validés par le PO ; entretiens (T-014) reportés pendant la phase 4 |
-| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) thèmes (T-101) et police (T-103) en place le même jour ; calculs et règles de la phase 4.1 terminés (T-110 à T-113) ; phase 4.2 commencée avec le stockage local (T-120), les écrans des abonnements (T-121), la sauvegarde (T-122), l'écran Paramètres (T-123) et le choix de la langue (T-201) |
+| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) thèmes (T-101) et police (T-103) en place le même jour ; calculs et règles de la phase 4.1 terminés (T-110 à T-113) ; phase 4.2 commencée avec le stockage local (T-120), les écrans des abonnements (T-121), la sauvegarde (T-122), l'écran Paramètres (T-123), le choix de la langue (T-201) et le tableau de bord (T-130) |
 
 ## Journal
+
+### 2026-12-23 — Phase 4.2 : tableau de bord (T-130)
+
+**Réalisé**
+- Tableau de bord conforme à la maquette, devenu l'accueil (`/`) : compteurs, dépense estimée par mois ou par an, ligne de temps des 30 prochains jours, cinq prochains renouvellements, répartition par catégorie.
+- Un total par devise, jamais additionnés ni convertis. La devise choisie règle la ligne de temps et la répartition.
+- Écran de première visite. Le premier ajout affiche les premiers totaux ; les suivants mènent à la liste, comme dans la maquette.
+- Le délai choisi dans les Paramètres met en évidence les échéances proches, par la couleur et par le texte.
+- Le rappel de sauvegarde a rejoint le tableau de bord. Une adresse inconnue et la suppression totale y ramènent.
+- Animations : chiffres qui défilent, total choisi qui grandit, repères et barres qui glissent vers leur nouvelle valeur, repère d'onglet qui glisse. Rien ne bouge en mouvement réduit.
+- Le détail et le formulaire d'un abonnement s'ouvrent depuis les deux écrans avec le même panneau.
+
+**Précisions, à confirmer par le PO**
+- La devise affichée en premier est celle du plus grand nombre d'abonnements comptés, puis l'ordre alphabétique.
+- Plusieurs prélèvements le même jour partagent un repère, qui porte leur nombre et leur somme.
+
+**Corrigé en cours de route**
+- Le focus se perdait après un ajout quand le bouton d'origine avait disparu.
+
+**Vérifié** : FR-01 à FR-05, FR-40.2, FR-40.3 (tableau de bord), FR-62.4.
+
+**Restent ouverts**
+- Les onglets Calendrier et Statistiques apparaîtront avec T-140 et T-150.
+- Sur le poste de développement (Windows), Playwright s'est parfois arrêté sans bilan, avec un code de réussite, après un test en échec dont il enregistrait la trace. Avec `--trace off`, ou avec `CI=1`, l'échec était bien signalé. Cause non établie : en local, un résultat ne compte que si le bilan final (« N passed ») est affiché.
+- Non testé : Firefox, Safari, vrai téléphone, lecteur d'écran.
 
 ### 2026-12-23 — Phase 4.2 : écran Paramètres, navigation et choix de la langue (T-123, T-201)
 

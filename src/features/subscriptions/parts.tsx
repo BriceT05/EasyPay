@@ -1,13 +1,5 @@
-import { formatMoney } from '../../domain/money/format';
 import type { Status } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
-
-export function useMoney() {
-  const { locale, messages } = useI18n();
-  return (amountMinor: number | bigint, currency: string) =>
-    formatMoney(BigInt(amountMinor), currency, locale) ??
-    messages.subscriptions.unknownCurrency(currency);
-}
 
 const statusStyles: Record<Status, string> = {
   active: 'border-transparent bg-success-soft text-success',
