@@ -163,6 +163,7 @@ Règles issues de l'arbitrage C1 de l'audit T-010, approuvé par le PO le 2026-1
 - Les **comparaisons mensuelles et annuelles** sont effectuées **séparément par devise**.
 - La **conversion manuelle** (FR-24) est **exclue du MVP** et **reportée en P2**. Lorsqu'elle sera implémentée, les taux manuels devront être **datés**.
 - **Aucune conversion automatique par API** n'est prévue dans le périmètre actuellement approuvé.
+- **Devises prises en charge** (décision du PO du 2026-12-23, [ARCHITECTURE.md §10.8](../technical/ARCHITECTURE.md#108-d-08--règles-darrondi-financier--approuvée)) : toutes les monnaies ayant cours dans la norme ISO 4217. Un code absent de la table embarquée ne peut pas être saisi, et un import qui en contient un est refusé en entier. Un abonnement déjà enregistré avec un tel code est conservé et signalé, mais exclu des totaux.
 - Formatage via `Intl.NumberFormat`, pour la seule présentation : symbole et séparateurs selon la locale ; nombre de décimales selon la table ISO 4217 embarquée ; aucun nouvel arrondi financier (D-08, [ARCHITECTURE.md §10.8](../technical/ARCHITECTURE.md#108-d-08--règles-darrondi-financier--approuvée)).
 
 ## 4. Exigences non fonctionnelles
