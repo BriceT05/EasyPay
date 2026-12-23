@@ -80,7 +80,7 @@ Ce document détaille les cinq parcours de [UI_UX_GUIDELINES.md §3](UI_UX_GUIDE
 
 ## 6. Points précisés dans T-023
 
-Règles proposées dans [ACCEPTANCE_CRITERIA.md §1](../product/ACCEPTANCE_CRITERIA.md#1-règles-proposées-à-valider), à valider par le Product Owner :
+Règles validées par le Product Owner le 2026-12-23 ([ACCEPTANCE_CRITERIA.md §1](../product/ACCEPTANCE_CRITERIA.md#1-règles-précisées-et-validées)) :
 
 - Règles de fusion à l'import (doublons, abonnement modifié des deux côtés) : V-1 et V-2.
 - Fréquence du rappel de sauvegarde (FR-65) : V-3.

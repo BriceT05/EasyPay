@@ -1,20 +1,20 @@
 # Critères d'acceptation du MVP — EasyPay
 
-> Statut : **Proposition — à valider par le Product Owner** (T-023)
+> Statut : **Validé par le Product Owner le 2026-12-23**, règles V-1 à V-7 comprises (T-023)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [REQUIREMENTS.md](REQUIREMENTS.md) · [USER_FLOWS.md](../design/USER_FLOWS.md) · [maquette interactive](../design/mockups/index.html)
 
 Ce document dit comment vérifier que chaque exigence **M** (MVP) est remplie. Il couvre les 28 exigences FR du MVP et l'historique, à conserver dès le MVP. Il ne crée aucune exigence.
 
 - **Un critère par ligne**, vérifiable séparément. Son numéro (`FR-10.3`) sert dans les tests et les comptes rendus.
-- **Les règles viennent des documents approuvés.** Celles qui n'étaient pas encore décidées sont regroupées au [§1](#1-règles-proposées-à-valider) et signalées par `V-x` dans les critères concernés.
+- **Les règles viennent des documents approuvés.** Celles que ce document a précisées sont regroupées au [§1](#1-règles-précisées-et-validées) et signalées par `V-x` dans les critères concernés.
 - **Exigences non fonctionnelles** (NFR) : elles portent déjà leurs mesures dans [REQUIREMENTS.md §4](REQUIREMENTS.md#4-exigences-non-fonctionnelles). La [Definition of Done](../../PROJECT_RULES.md#5-definition-of-done) s'applique à chaque fonctionnalité, notamment les deux langues, les deux thèmes, le clavier et les largeurs de 320 à 1440 px.
 
 « Actif et suivi » signifie toujours `status = active` **et** `tracked = true`.
 
-## 1. Règles proposées, à valider
+## 1. Règles précisées et validées
 
-| N° | Sujet | Proposition | Pourquoi |
+| N° | Sujet | Règle | Pourquoi |
 |---|---|---|---|
 | **V-1** | Fusion à l'import | Un abonnement est reconnu par son **identifiant interne**, jamais par son nom. Inconnu : il est ajouté. Déjà présent : la version **modifiée le plus récemment** est gardée ; à égalité, celle de l'appareil. Les historiques sont réunis sans doublon. La fusion ne supprime rien. L'aperçu signale les abonnements de même nom mais d'identifiant différent ; ils sont ajoutés. | Deux abonnements peuvent porter le même nom (deux comptes Netflix). Les réunir d'office ferait perdre des données. |
 | **V-2** | Paramètres à l'import | Les paramètres figurent dans le fichier exporté, mais l'import **ne modifie pas** ceux de l'appareil, avec « Fusionner » comme avec « Remplacer ». | L'écran validé n'annonce que le remplacement des abonnements et de leur historique. |
