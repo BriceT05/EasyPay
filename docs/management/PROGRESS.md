@@ -13,6 +13,14 @@
 
 ## Journal
 
+### 2026-12-23 — Phase 4.1 : coûts mensuels et annuels (T-111)
+
+**Réalisé**, dans `src/domain/billing/cost.ts` : coût mensuel et annuel de chaque abonnement, et totaux séparés par devise, calculés sur les valeurs exactes et arrondis une seule fois.
+
+**Vérifié** : les huit lignes du tableau de FR-20 ; l'exemple de référence (9 500 et 114 000 XOF) ; trois abonnements à 1 000 XOF par semaine donnent 13 000 et non 12 999 (FR-20.2) ; deux devises ne sont jamais additionnées (FR-23.1).
+
+**Reste ouvert** : le choix des abonnements à compter (actifs et suivis, FR-02) vient avec le tableau de bord (T-130).
+
 ### 2026-12-23 — Phase 4.1 : montants et devises (T-110)
 
 **Réalisé**, dans `src/domain/money/`
