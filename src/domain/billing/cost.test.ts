@@ -1,9 +1,15 @@
 // @vitest-environment node
 import { describe, expect, test } from 'vitest';
 import { roundHalfEven } from '../money/fraction';
-import { annualCost, type BillingUnit, monthlyCost, totalsByCurrency } from './cost';
+import type { BillingCycle } from '../subscription/schema';
+import { annualCost, monthlyCost, totalsByCurrency } from './cost';
 
-const charge = (amountMinor: number, currency: string, interval: number, unit: BillingUnit) => ({
+const charge = (
+  amountMinor: number,
+  currency: string,
+  interval: number,
+  unit: BillingCycle['unit'],
+) => ({
   amountMinor,
   currency,
   billingCycle: { interval, unit },

@@ -47,7 +47,7 @@
 | T-110 | Domaine `money` : unités mineures, ISO 4217, formatage — terminé le 2026-12-23 | FR-23 | P0 | ✅ |
 | T-111 | Domaine `billing` : normalisation mensuelle/annuelle (+ cas de référence 9 500 / 114 000 XOF) — terminé le 2026-12-23 | FR-20 | P0 | ✅ |
 | T-112 | Domaine `billing` : prochaine échéance, jour d'ancrage, avancement auto — terminé le 2026-12-23 | FR-21, FR-22 | P0 | ✅ |
-| T-113 | Schémas de validation du modèle avec Zod (T-024) | — | P0 | ⏸ |
+| T-113 | Schémas de validation du modèle avec Zod (T-024) — terminé le 2026-12-23 | — | P0 | ✅ |
 | T-120 | Persistance Dexie + repository + migrations, avec historique des changements de prix et de statut (sans suppression logique) | NFR-09, FR-53 (historique) | P1 | ⏸ |
 | T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable pendant 5 secondes puis définitive, historique associé compris) | FR-10…15 | P1 | ⏸ |
 | T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris) | FR-60…62, FR-65 | P1 | ⏸ |

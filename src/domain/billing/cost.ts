@@ -1,13 +1,17 @@
 import { decimalsOf } from '../money/currencies';
 import { add, type Fraction, fraction, roundHalfEven } from '../money/fraction';
+import type { BillingCycle, Subscription } from '../subscription/schema';
 
-export type BillingUnit = 'day' | 'week' | 'month' | 'year';
-export type BillingCycle = { unit: BillingUnit; interval: number };
-export type Charge = { amountMinor: number; currency: string; billingCycle: BillingCycle };
+export type Charge = Pick<Subscription, 'amountMinor' | 'currency' | 'billingCycle'>;
 export type CurrencyTotal = { currency: string; monthly: bigint; annual: bigint };
 
 /** Facturations par an pour un intervalle de 1 : convention de REQUIREMENTS.md §3.1. */
-const billingsPerYear: Record<BillingUnit, bigint> = { day: 365n, week: 52n, month: 12n, year: 1n };
+const billingsPerYear: Record<BillingCycle['unit'], bigint> = {
+  day: 365n,
+  week: 52n,
+  month: 12n,
+  year: 1n,
+};
 
 const perMonth = ({ numerator, denominator }: Fraction) => fraction(numerator, denominator * 12n);
 

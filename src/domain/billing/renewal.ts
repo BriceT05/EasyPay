@@ -1,15 +1,9 @@
-import type { BillingCycle } from './cost';
+import type { Subscription } from '../subscription/schema';
 
 /** Date civile « AAAA-MM-JJ », sans heure ni fuseau. Deux dates se comparent comme du texte. */
 export type CivilDate = string;
-export type SubscriptionStatus = 'active' | 'paused' | 'cancelled';
-
-type Renewal = {
-  nextRenewalDate: CivilDate;
-  billingCycle: BillingCycle;
-  /** Jour du mois d'origine : un abonnement au 31 revient au 31 après un mois court. */
-  anchorDay: number;
-};
+/** « anchorDay » est le jour du mois d'origine : le 31 revient après un mois court. */
+type Renewal = Pick<Subscription, 'nextRenewalDate' | 'billingCycle' | 'anchorDay'>;
 
 const pad = (value: number, length: number) => String(value).padStart(length, '0');
 const toCivilDate = (year: number, month: number, day: number): CivilDate =>
@@ -60,7 +54,7 @@ export function nextRenewal({ nextRenewalDate, billingCycle, anchorDay }: Renewa
 
 /** Première échéance du jour ou à venir. En pause ou annulé, la date est conservée (FR-22). */
 export function advanceRenewal(
-  renewal: Renewal & { status: SubscriptionStatus },
+  renewal: Renewal & Pick<Subscription, 'status'>,
   today: CivilDate,
 ): CivilDate {
   let { nextRenewalDate } = renewal;

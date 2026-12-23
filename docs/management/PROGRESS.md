@@ -13,6 +13,20 @@
 
 ## Journal
 
+### 2026-12-23 — Phase 4.1 : validation d'un abonnement (T-113)
+
+**Réalisé**
+- `src/domain/subscription/schema.ts` : règles de REQUIREMENTS §1 pour chaque champ, avec Zod. Les types du code en sont déduits.
+- Une devise inconnue est refusée à la saisie et à l'import, mais tolérée pour un abonnement déjà enregistré (D-08).
+- `src/domain/money/parse.ts` : lecture d'un prix saisi, avec virgule ou point, sans nombre flottant (FR-10.6). « 1.234,56 » est refusé plutôt que deviné.
+- La fréquence est limitée à 999 partout, comme dans le formulaire (FR-10.5).
+
+**Vérifié** : chaque champ manquant et chaque valeur invalide testés ; la validation ne génère pas de code à la volée, ce que la future politique de sécurité interdira (T-102).
+
+**Restent ouverts**
+- Règles propres au formulaire (date passée, messages d'erreur) : T-121. Format de l'historique : T-120. Fichier d'import complet : T-122.
+- À préciser avec T-121 : le jour d'origine à retenir quand un abonnement passe d'un cycle en jours ou en semaines à un cycle en mois sans changement de date. FR-11.4 conserve l'ancien jour, qui peut différer de la prochaine échéance affichée.
+
 ### 2026-12-23 — Phase 4.1 : prochaines échéances (T-112)
 
 **Réalisé**, dans `src/domain/billing/renewal.ts` : prochaine échéance avec conservation du jour d'origine en fin de mois, avancement automatique des abonnements actifs, date du jour selon l'appareil.

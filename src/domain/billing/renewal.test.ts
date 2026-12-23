@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import type { BillingCycle } from './cost';
+import type { BillingCycle } from '../subscription/schema';
 import { advanceRenewal, anchorDayOf, civilDateOf, nextRenewal } from './renewal';
 
 const cycle = (interval: number, unit: BillingCycle['unit']): BillingCycle => ({ interval, unit });
