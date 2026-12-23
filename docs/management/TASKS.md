@@ -50,7 +50,7 @@
 | T-113 | Schémas de validation du modèle avec Zod (T-024) — terminé le 2026-12-23 | — | P0 | ✅ |
 | T-120 | Persistance Dexie + repository + migrations, avec historique des changements de prix et de statut (sans suppression logique) — terminé le 2026-12-23 | NFR-09, FR-53 (historique) | P1 | ✅ |
 | T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable pendant 5 secondes puis définitive, historique associé compris) — terminé le 2026-12-23 ; ouverture depuis le tableau de bord et le calendrier avec leurs tâches | FR-10…15 | P1 | ✅ |
-| T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris) | FR-60…62, FR-65 | P1 | ⏸ |
+| T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris), rappel de sauvegarde — terminé le 2026-12-23 ; accès provisoire en bas de page jusqu'à T-123, rappel à placer sur le tableau de bord avec T-130 | FR-60…62, FR-65 | P1 | ✅ |
 | T-123 | Écran Paramètres : accès au thème (T-101), à la langue (T-201), au délai des rappels, à l'export/import et à la suppression totale (T-122) | FR-40, FR-63, FR-64 | P1 | ⏸ |
 | T-130 | Tableau de bord (totaux et répartition séparés par devise) | FR-01…05 | P1 | ⏸ |
 | T-140 | Calendrier (mois + agenda) | FR-30, FR-31 | P1 | ⏸ |

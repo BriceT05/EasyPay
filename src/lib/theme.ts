@@ -6,7 +6,8 @@ type Origin = { x: number; y: number };
 
 /* Copie lue avant le premier rendu par le script de index.html, qui doit utiliser la même clé.
    IndexedDB fait foi : src/app/startup.ts corrige cette copie en cas d'écart (D-05, point 5). */
-const STORAGE_KEY = 'subscription-tracker:theme';
+const STORAGE_PREFIX = 'subscription-tracker:';
+const STORAGE_KEY = `${STORAGE_PREFIX}theme`;
 
 let preference = readStoredPreference();
 const listeners = new Set<() => void>();
@@ -73,6 +74,20 @@ export function setThemePreference(next: ThemePreference, origin?: Origin) {
     // Stockage refusé par le navigateur : le choix vaut pour la session.
   }
   applyTheme(origin);
+  for (const listener of listeners) listener();
+}
+
+/** Revient au réglage par défaut et efface toutes les copies gardées dans localStorage (FR-62). */
+export function resetThemePreference() {
+  preference = 'system';
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(STORAGE_PREFIX)) localStorage.removeItem(key);
+    }
+  } catch {
+    // Stockage refusé par le navigateur : il n'y a rien à effacer.
+  }
+  applyTheme();
   for (const listener of listeners) listener();
 }
 

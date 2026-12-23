@@ -88,6 +88,7 @@ src/
 ├── domain/         # Métier pur : types, schémas de validation, calculs (aucun import React/DOM)
 │   ├── money/      # Montants en unités mineures, formatage, devises ISO 4217
 │   ├── billing/    # Normalisation des cycles, calcul des échéances
+│   ├── backup/     # Format du fichier de sauvegarde, fusion, rappel
 │   └── subscription/
 ├── data/           # Repository, Dexie, migrations, export/import
 ├── features/       # dashboard/, subscriptions/, calendar/, stats/, settings/

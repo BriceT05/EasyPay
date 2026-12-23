@@ -17,7 +17,7 @@ import { SubscriptionDetail } from './SubscriptionDetail';
 import { SubscriptionFilters } from './SubscriptionFilters';
 import { SubscriptionForm } from './SubscriptionForm';
 import { SubscriptionList } from './SubscriptionList';
-import { useSubscriptions } from './useSubscriptions';
+import type { SubscriptionsState } from './useSubscriptions';
 
 /** Contenu du panneau. Il reste en place pendant l'animation de fermeture. */
 type View =
@@ -27,11 +27,10 @@ type View =
 let openings = 0;
 const newKey = () => String(++openings);
 
-export function SubscriptionsPage() {
+export function SubscriptionsPage({ state }: { state: SubscriptionsState }) {
   const { locale, messages } = useI18n();
   const texts = messages.subscriptions;
   const showToast = useToast();
-  const state = useSubscriptions();
   const [criteria, setCriteria] = useState(defaultCriteria);
   const [view, setView] = useState<View | null>(null);
   const [isOpen, setIsOpen] = useState(false);

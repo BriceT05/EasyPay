@@ -1,4 +1,5 @@
 import { type ReactNode, useId, useState } from 'react';
+import { Avatar } from '../../components/ui/Avatar';
 import { Button } from '../../components/ui/Button';
 import { Collapse } from '../../components/ui/Collapse';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
@@ -10,7 +11,7 @@ import { type Subscription, statuses } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
 import { formatCivilDate } from '../../lib/dates';
 import { prefersReducedMotion } from '../../lib/motion';
-import { Avatar, useMoney } from './parts';
+import { useMoney } from './parts';
 
 type SubscriptionDetailProps = {
   subscription: Subscription;

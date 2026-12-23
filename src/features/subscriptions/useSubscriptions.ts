@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { subscriptionRepository } from '../../data';
 import type { SubscriptionList } from '../../data/subscription-repository';
 
-type State =
+export type SubscriptionsState =
   { status: 'loading' } | { status: 'failed' } | ({ status: 'ready' } & SubscriptionList);
 
 /** Abonnements enregistrés, tenus à jour à chaque changement de la base. */
-export function useSubscriptions(): State {
-  const [state, setState] = useState<State>({ status: 'loading' });
+export function useSubscriptions(): SubscriptionsState {
+  const [state, setState] = useState<SubscriptionsState>({ status: 'loading' });
 
   useEffect(
     () =>

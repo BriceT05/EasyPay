@@ -1,68 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { addButton, open, panel, row, rows, samples } from './app';
 import { database } from './database';
 
 test.use({ locale: 'fr-FR', colorScheme: 'light' });
-
-const NETFLIX = '3f2b8a4e-6c1d-4e5f-8a9b-0c1d2e3f4a5b';
-const CANVA = '4f2b8a4e-6c1d-4e5f-8a9b-0c1d2e3f4a5b';
-const ICLOUD = '5f2b8a4e-6c1d-4e5f-8a9b-0c1d2e3f4a5b';
-
-const stored = (id: string, name: string, changes: object = {}) => ({
-  id,
-  name,
-  amountMinor: 5000,
-  currency: 'XOF',
-  billingCycle: { unit: 'month', interval: 1 },
-  nextRenewalDate: '2026-12-28',
-  anchorDay: 28,
-  category: 'streaming',
-  status: 'active',
-  tracked: true,
-  createdAt: '2026-12-01T10:00:00.000Z',
-  updatedAt: '2026-12-01T10:00:00.000Z',
-  ...changes,
-});
-
-const samples = [
-  stored(NETFLIX, 'Netflix'),
-  stored(CANVA, 'Canva', {
-    amountMinor: 30_000,
-    billingCycle: { unit: 'year', interval: 1 },
-    nextRenewalDate: '2027-01-15',
-    anchorDay: 15,
-    category: 'software',
-    status: 'paused',
-  }),
-  stored(ICLOUD, 'iCloud+', {
-    amountMinor: 299,
-    currency: 'EUR',
-    nextRenewalDate: '2026-12-26',
-    anchorDay: 26,
-    category: 'cloud',
-    tracked: false,
-  }),
-];
-
-const rows = (page: Page) => page.getByRole('list', { name: 'Abonnements' }).getByRole('listitem');
-const row = (page: Page, name: string) => rows(page).getByRole('button', { name });
-const panel = (page: Page) => page.getByRole('dialog');
-const addButton = (page: Page) =>
-  page.getByRole('button', { name: 'Ajouter un abonnement', exact: true });
-
-/** Ouvre l'application le 23 décembre 2026 avec ces abonnements déjà enregistrés. */
-async function open(page: Page, subscriptions: object[] = samples) {
-  await page.clock.setSystemTime(new Date(2026, 11, 23, 12));
-  await page.goto('/');
-  await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
-  for (const subscription of subscriptions) {
-    await database(page, 'subscriptions', { put: subscription });
-  }
-  if (subscriptions.length > 0) {
-    await page.reload();
-    await expect(rows(page).first()).toBeVisible();
-  }
-}
 
 async function fill(page: Page, name: string, price: string, date = '2027-01-02') {
   await panel(page).getByLabel('Nom', { exact: true }).fill(name);
@@ -417,5 +358,5 @@ test('aucun défilement horizontal à 320 px, dans la page comme dans le panneau
 
   await addButton(page).click();
   await panel(page).getByRole('button', { name: 'Autre fréquence' }).click();
-  expect(await overflow('dialog')).toBe(0);
+  expect(await overflow('dialog[open]')).toBe(0);
 });

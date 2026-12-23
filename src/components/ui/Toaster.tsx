@@ -13,7 +13,12 @@ import { focusPageTitle } from '../../lib/focus';
 const VISIBLE_MS = 5000;
 const EXIT_MS = 260;
 
-type ToastOptions = { message: string; onUndo?: () => void };
+type ToastOptions = {
+  message: string;
+  onUndo?: () => void;
+  /** Retire les « Annuler » encore affichés : ils ramèneraient des données remplacées ou effacées. */
+  clearsUndo?: boolean;
+};
 type ToastItem = ToastOptions & { id: number };
 
 const ToastContext = createContext<((toast: ToastOptions) => void) | null>(null);
@@ -32,7 +37,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const show = useCallback((toast: ToastOptions) => {
     const id = nextId.current++;
     // Un simple message remplace le précédent ; une suppression annulable reste affichée.
-    setToasts((current) => [...current.filter(({ onUndo }) => onUndo), { ...toast, id }]);
+    setToasts((current) => [
+      ...current.filter(({ onUndo }) => onUndo && !toast.clearsUndo),
+      { ...toast, id },
+    ]);
   }, []);
   const remove = useCallback(
     (id: number) => setToasts((current) => current.filter((toast) => toast.id !== id)),
