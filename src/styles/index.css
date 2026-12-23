@@ -6,6 +6,8 @@
   html {
     background-color: var(--color-bg);
     color: var(--color-text);
+    /* Sans cela, Linux arrondit chaque chiffre au pixel et décale les colonnes de montants. */
+    text-rendering: geometricPrecision;
   }
 
   :focus-visible {

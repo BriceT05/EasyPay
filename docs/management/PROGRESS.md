@@ -13,6 +13,11 @@
 
 ## Journal
 
+### 2026-12-23 — Correction : alignement des chiffres sous Linux (T-103)
+
+- Le premier envoi de T-103 a échoué sur GitHub : sous Linux, Chromium arrondissait la largeur de chaque chiffre au pixel (écart de 1 px entre « 1 » et « 0 » à 100 px). Le fichier de police est correct ; l'affichage demande maintenant des largeurs exactes (`text-rendering: geometricPrecision`). Le test n'a pas été assoupli.
+- GitHub Actions affiche désormais le détail des tests navigateur en échec.
+
 ### 2026-12-23 — Phase 4.0 : police Inter (T-103)
 
 **Réalisé**
