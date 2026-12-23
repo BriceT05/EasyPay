@@ -94,12 +94,14 @@ describe('devise inconnue', () => {
   });
 });
 
-test('la validation ne génère pas de code, ce que la politique de sécurité interdira', () => {
+test('la validation ne génère pas de code, ce que la politique de sécurité interdira', async () => {
+  // Zod ne fait cet essai qu'une fois : il faut une copie neuve du module pour l'observer.
+  vi.resetModules();
   const generator = vi.fn();
   vi.stubGlobal('Function', generator);
   try {
-    subscriptionSchema.parse(valid);
-    storedSubscriptionSchema.parse(valid);
+    const fresh = await import('./schema');
+    expect(fresh.subscriptionSchema.safeParse(valid).success).toBe(true);
   } finally {
     vi.unstubAllGlobals();
   }
