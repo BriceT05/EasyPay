@@ -455,7 +455,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - La source du nombre de décimales par devise est une **table ISO 4217 embarquée dans EasyPay**.
   - Cette table est la **référence utilisée par le domaine** pour déterminer le nombre de décimales associé à chaque devise (principe 5). `Intl.NumberFormat` n'est pas utilisé comme source de ce nombre.
   - Cohérence : les montants restent stockés en unités mineures entières (principe 1, D-02) ; la table indique l'unité mineure à laquelle le résultat final est arrondi selon Half Even (principe 4), les calculs intermédiaires restant des fractions exactes `BigInt` (point 2) ; le formatage relève du point 4, arbitré le 2026-12-21 (voir ci-dessous).
-  - Le contenu de la table (point 7) est arbitré le 2026-12-23 (voir ci-dessous) ; sa mise à jour (point 8) n'est pas arbitrée.
+  - Le contenu de la table (point 7) et sa mise à jour (point 8) sont arbitrés le 2026-12-23 (voir ci-dessous).
 - **Formatage des montants** (approuvé par le Product Owner le 2026-12-21, option A ; arbitre le point technique 4) : le domaine fournit à l'interface un montant **déjà arrondi en unités mineures entières**.
   1. Le domaine effectue les calculs financiers avec les fractions exactes `BigInt` (point 2).
   2. Il applique l'arrondi Half Even **uniquement au résultat final** (principe 4 et point 1).
@@ -474,11 +474,17 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   5. Une somme des pourcentages affichés légèrement différente de 100 % est **acceptée**. Exemple : trois catégories de même montant affichent 33 %, 33 % et 33 %, soit 99 %.
   6. `Number` est autorisé **uniquement pour dessiner** les graphiques (longueurs, angles). Ces valeurs ne servent jamais à calculer un montant ou un pourcentage affiché.
 - **Contenu de la table ISO 4217 embarquée** (approuvé par le Product Owner le 2026-12-23, option A ; arbitre le point technique 7) :
-  1. La table contient **toutes les monnaies ayant cours** dans la norme ISO 4217. Elle exclut les métaux précieux, les unités de compte et de fonds, les codes de test et les anciennes monnaies.
-  2. **À la saisie**, seules les devises de la table peuvent être choisies.
+  1. La table contient **toutes les monnaies ayant cours** dans la norme ISO 4217. Elle exclut les métaux précieux, les unités de compte et de fonds, les codes de test et les anciennes monnaies, c'est-à-dire celles **déjà retirées de la norme au moment de la création de la table** (précision du point 8).
+  2. **À la saisie**, seules les devises de la table peuvent être choisies, sauf celles marquées comme retirées (point 8).
   3. **À l'import**, un fichier contenant un code absent de la table est **refusé en entier, sans rien modifier** ; le message indique le code concerné.
   4. **Dans les données déjà enregistrées**, un abonnement dont le code est absent de la table est **conservé et signalé**. Il est **exclu des totaux**, car son montant ne peut pas être interprété de façon fiable.
   5. Dans tous les cas, **aucun nombre de décimales n'est supposé**.
+- **Mise à jour de la table ISO 4217 embarquée** (approuvé par le Product Owner le 2026-12-23, option A ; arbitre le point technique 8) :
+  1. **Source** : la liste officielle publiée par l'organisme chargé de tenir la norme ISO 4217 (SIX).
+  2. **Fréquence** : une vérification manuelle **par an**, plus une mise à jour dès qu'un changement utile est connu.
+  3. **Procédure** : la table est modifiée dans un **commit dédié**, qui indique la date de la liste consultée, puis diffusée avec une nouvelle version de l'application.
+  4. **Monnaie retirée de la norme** : elle n'est **jamais supprimée** de la table, mais **marquée comme retirée**. Elle n'est plus proposée pour un nouvel abonnement ; les abonnements existants restent lisibles, comptés dans les totaux et importables.
+  5. **Changement du nombre de décimales d'une monnaie** : il n'est **jamais appliqué sans traitement prévu pour les montants déjà enregistrés**, dont la valeur serait sinon mal interprétée. Ce cas est soumis au Product Owner avant toute modification.
 - **Points techniques restant à décider (propositions, non approuvées)** :
   1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
   2. **Représentation des valeurs intermédiaires** : **arbitré le 2026-12-21**, voir la représentation des valeurs intermédiaires ci-dessus (fractions exactes en `BigInt`, sans bibliothèque supplémentaire).
@@ -487,7 +493,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   5. **Taux de change manuels (D-04 ; P2, hors MVP)** : **arbitré le 2026-12-23**, voir les taux de change manuels ci-dessus (taux conservé tel que saisi, puis fraction exacte `BigInt` ; précision maximale, sens de saisie et structure des données reportés à T-200).
   6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : **arbitré le 2026-12-23**, voir les valeurs non monétaires ci-dessus (pourcentages entiers arrondis séparément ; somme pouvant différer de 100 % ; `Number` pour le seul dessin des graphiques).
   7. **Contenu de la table ISO 4217 embarquée** (ajouté le 2026-12-21, à la suite de l'arbitrage du point 3) : **arbitré le 2026-12-23**, voir le contenu de la table ISO 4217 embarquée ci-dessus (toutes les monnaies ayant cours ; code absent refusé à la saisie et à l'import, sans décimales supposées).
-  8. **Mise à jour de la table** (ajouté le 2026-12-21) : manière de tenir compte des révisions de la norme ISO 4217 (source, fréquence, procédure). À définir.
+  8. **Mise à jour de la table** (ajouté le 2026-12-21) : **arbitré le 2026-12-23**, voir la mise à jour de la table ISO 4217 embarquée ci-dessus (vérification manuelle annuelle ; monnaies retirées marquées, jamais supprimées).
 - **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15 (approuvées depuis, §10.9 à §10.15).
 
 ### 10.9 D-09 — Hébergement : APPROUVÉE
