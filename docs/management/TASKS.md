@@ -44,7 +44,7 @@
 | T-101 | Tokens CSS clair/sombre + bascule de thème sans flash — terminé le 2026-12-23 ; le choix sera relié à IndexedDB avec T-120 et à l'écran Paramètres avec T-123 | NFR-05, FR-63 | P0 | ✅ |
 | T-102 | Déploiement sur Cloudflare Pages depuis `main` (D-09) : intégration Git native, `main` en production, sans prévisualisation ; en-têtes de sécurité (CSP), routage SPA, cache PWA et limites de l'offre gratuite à préciser lors de la configuration réelle | NFR-07 | P0 | ⏸ |
 | T-103 | Intégration de la police Inter auto-hébergée (D-10), fichiers accompagnés de la licence SIL OFL 1.1 — terminé le 2026-12-23 | — | P1 | ✅ |
-| T-110 | Domaine `money` : unités mineures, ISO 4217, formatage | FR-23 | P0 | ⏸ |
+| T-110 | Domaine `money` : unités mineures, ISO 4217, formatage — terminé le 2026-12-23 | FR-23 | P0 | ✅ |
 | T-111 | Domaine `billing` : normalisation mensuelle/annuelle (+ cas de référence 9 500 / 114 000 XOF) | FR-20 | P0 | ⏸ |
 | T-112 | Domaine `billing` : prochaine échéance, jour d'ancrage, avancement auto | FR-21, FR-22 | P0 | ⏸ |
 | T-113 | Schémas de validation du modèle avec Zod (T-024) | — | P0 | ⏸ |
