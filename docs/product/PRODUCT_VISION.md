@@ -45,7 +45,7 @@ L'interface et la communication ne doivent jamais laisser croire le contraire.
 - **Multi-devises dès le départ**, y compris les devises sans décimales (FCFA / XOF, XAF), souvent mal gérées par les outils existants.
 - **Qualité d'exécution** : interface sobre, rapide, accessible, utilisable sur mobile.
 
-> Une [analyse concurrentielle courte](COMPETITIVE_ANALYSIS.md) de cinq produits a été réalisée le 2026-12-23, à partir de leurs pages publiques (T-013). Elle est à relire avant de figer ce positionnement : les devises multiples, notamment, ne sont pas une différence en soi.
+> Une [analyse concurrentielle courte](COMPETITIVE_ANALYSIS.md) de cinq produits a été réalisée le 2026-12-23, à partir de leurs pages publiques (T-013). Conclusion validée par le Product Owner le même jour : le périmètre du MVP ne change pas, et l'atout à mettre en avant est l'ensemble « gratuit, sans compte, dans le navigateur, données sur l'appareil », plutôt que les devises seules.
 
 ## 5. Public cible
 

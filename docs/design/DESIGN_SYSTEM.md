@@ -1,6 +1,6 @@
 # Design system — EasyPay
 
-> Statut : **v0.5 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Palette des graphiques et fonds de badges proposés le 2026-12-23 (§1.1 et §1.2), **à valider par le Product Owner** (T-022)
+> Statut : **v0.5 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Palette des graphiques et fonds de badges validés le 2026-12-23 (§1.1 et §1.2, T-022)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
@@ -48,7 +48,7 @@ Notes :
 
 ### 1.2 Palette des graphiques
 
-Six couleurs catégorielles, dans un ordre fixe. Valeurs proposées le 2026-12-23 (T-022), à valider par le Product Owner.
+Six couleurs catégorielles, dans un ordre fixe. Valeurs validées par le Product Owner le 2026-12-23 (T-022).
 
 | Ordre | Teinte | Clair | Sombre |
 |---|---|---|---|

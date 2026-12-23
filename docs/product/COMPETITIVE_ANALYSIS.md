@@ -1,6 +1,6 @@
 # Analyse concurrentielle courte — EasyPay
 
-> Statut : **Proposition — à relire par le chef de projet et le Product Owner** (T-013)
+> Statut : **Validé par le Product Owner le 2026-12-23** (T-013)
 > Pages consultées le 2026-12-23
 > Documents liés : [PRODUCT_VISION.md](PRODUCT_VISION.md) · [REQUIREMENTS.md](REQUIREMENTS.md)
 
@@ -38,7 +38,7 @@ Sources : [Rocket Money](https://www.rocketmoney.com/), [gestion des abonnements
 - **Faiblesse d'EasyPay** : quatre produits annoncent des rappels de paiement. EasyPay ne peut pas prévenir quand il est fermé. Il faut le dire clairement, comme prévu (FR-40.4).
 - **Fin d'essai gratuit** : ReSubs la signale. EasyPay n'a pas cette fonction ; c'est une piste pour après le MVP, sans décision.
 
-**Conclusion proposée** : aucun changement du périmètre du MVP. Le positionnement le plus défendable est l'ensemble « gratuit, sans compte, dans le navigateur, données sur l'appareil », plutôt que les devises seules.
+**Conclusion validée** : aucun changement du périmètre du MVP. Le positionnement le plus défendable est l'ensemble « gratuit, sans compte, dans le navigateur, données sur l'appareil », plutôt que les devises seules.
 
 ## 3. Limites
 

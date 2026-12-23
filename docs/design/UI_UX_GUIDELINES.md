@@ -65,7 +65,7 @@ Parcours détaillés (T-020), validés le 2026-12-23 : [USER_FLOWS.md](USER_FLOW
 
 ### Textes de confidentialité (T-026)
 
-Contenu fixé par [ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée). Le français est validé avec la maquette ; l'anglais, proposé le 2026-12-23, est **à valider par le Product Owner**. Les deux versions sont relues avant le lancement public.
+Contenu fixé par [ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée). Le français est validé avec la maquette et l'anglais séparément, par le Product Owner, le 2026-12-23. Les deux versions sont relues avant le lancement public.
 
 | Emplacement | Français | Anglais |
 |---|---|---|
