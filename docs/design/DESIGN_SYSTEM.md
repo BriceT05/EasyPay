@@ -1,7 +1,7 @@
 # Design system — EasyPay
 
-> Statut : **Proposition v0.2 — à valider en phase 3 avec maquettes** (la police, D-10, est approuvée ; le reste du document reste une proposition)
-> Dernière mise à jour : 2026-12-21
+> Statut : **Proposition v0.3 — à valider en phase 3 avec maquettes** (la police, D-10, est approuvée ; le reste du document reste une proposition)
+> Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
 ## 0. Principes
@@ -27,13 +27,14 @@ Valeurs proposées. Les ratios de contraste ont été **calculés** le 2026-12-1
 | `border-strong` | Contour des champs de formulaire (≥ 3:1 requis) | `#7D8799` (3,62:1) | `#5E6C8C` (3,27:1) |
 | `text` | Texte principal | `#101828` (16,70:1 sur bg) | `#E6EAF2` (14,25:1 sur surface) |
 | `text-muted` | Texte secondaire, libellés | `#475467` (7,69:1) | `#9AA4B8` (6,85:1) |
-| `text-subtle` | Métadonnées, aide | `#667085` (4,97:1 surface / 4,68:1 bg) | `#8590A6` (5,35:1 surface / 5,83:1 bg) — *proposition du 2026-12-21, à confirmer en T-022* |
+| `text-subtle` | Métadonnées, aide | `#667085` (4,97:1 surface / 4,68:1 bg) | `#8590A6` (5,35:1 surface / 5,83:1 bg) |
 | `primary` | Action principale, lien, sélection | `#2563EB` (5,17:1) | `#6B96FF` (6,08:1) |
 | `on-primary` | Texte sur `primary` | `#FFFFFF` (5,17:1) | `#0B1220` (6,63:1) |
 | `accent` | Accent secondaire (graphiques, badge Premium futur) | `#6D28D9` (7,10:1) | `#A594F9` (6,71:1) |
 | `success` | Actif, réussite | `#067647` (5,69:1) | `#4ADE80` (9,86:1) |
 | `warning` | Échéance proche, en pause | `#B54708` (5,43:1) | `#FBBF24` (10,29:1) |
-| `danger` | Erreur, suppression, annulé | `#D92D20` (4,83:1) | `#F87171` (6,21:1) |
+| `danger` | Erreur, suppression | `#D92D20` (4,83:1) | `#F87171` (6,21:1) |
+| `neutral` | Badges « Annulé » et « Non suivi » | `#475467` (7,69:1) | `#9AA4B8` (6,85:1) |
 | `focus-ring` | Anneau de focus | `primary` 2 px + décalage 2 px | `primary` 2 px + décalage 2 px |
 
 Ratios mesurés sur `surface` sauf mention contraire. Tous les textes atteignent ≥ 4,5:1 (AA). La valeur sombre de `text-subtle` a été distinguée de `text-muted` le 2026-12-21 (ratio calculé avec la même formule ; 4,88:1 sur `surface-raised`).
@@ -75,7 +76,7 @@ Pas plus de 3 graisses (400, 500, 600). Pas de texte en capitales sur plus de 2 
 - Gouttière de page : 16 px mobile, 24 px tablette, 32 px desktop.
 - Largeur de contenu max : 1200 px.
 - Points de rupture : `sm 640`, `md 768`, `lg 1024`, `xl 1280`.
-- Navigation : barre inférieure (4 entrées max) sur mobile, barre latérale sur `lg+`.
+- Navigation : barre inférieure (4 entrées max) sur mobile et tablette (sous `lg`, 1024 px), barre latérale sur `lg+`.
 
 ## 4. Bordures, rayons, ombres
 
@@ -157,7 +158,7 @@ Conteneur `surface`, `radius-lg`, `border`, padding 16/24 px. Une carte = **une 
 
 ### 6.7 Badges de statut
 
-`Actif` (success), `En pause` (warning), `Annulé` (texte muted, barré non utilisé), `Non suivi` (neutre). Toujours texte + couleur.
+`Actif` (success), `En pause` (warning), `Annulé` (neutral, barré non utilisé), `Non suivi` (neutral, contour seul). Toujours texte + couleur.
 
 ### 6.8 États de chargement
 

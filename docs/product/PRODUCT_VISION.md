@@ -1,7 +1,7 @@
 # Vision produit — EasyPay
 
-> Statut : **Proposition — en attente de validation du Product Owner**
-> Dernière mise à jour : 2026-12-21
+> Statut : **Contenu arrêté le 2026-12-23 (décisions restantes prises par délégation du Product Owner) ; revue finale du chef de projet en attente (T-010)**
+> Dernière mise à jour : 2026-12-23
 > Documents liés : [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
 ## 1. Problème
@@ -71,9 +71,9 @@ Le périmètre du Premium et les tarifs ne sont **pas définis**.
 
 **Décision D-14 (approuvée le 2026-12-20)** : aucun outil d'analytics au MVP ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)). Les indicateurs d'activation et de rétention ne sont donc **pas mesurables automatiquement au MVP** ; les mesurer exigerait une nouvelle décision du Product Owner. Seuls les retours qualitatifs volontaires restent possibles.
 
-- Activation : % de visiteurs ajoutant au moins 3 abonnements.
-- Rétention : % d'utilisateurs revenant à 7 et 30 jours.
-- Utilité perçue : retours qualitatifs volontaires, par un canal restant à définir (T-025), dans le respect de D-14.
+- Activation : l'utilisateur ajoute au moins 3 abonnements. Au MVP, vérifié seulement auprès de personnes volontaires (entretiens, T-014).
+- Rétention : l'utilisateur revient après 7 et 30 jours. Au MVP, déclaratif, auprès des mêmes personnes.
+- Utilité perçue : retours qualitatifs volontaires, par les tickets du dépôt GitHub (T-025, [ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)), dans le respect de D-14.
 
 ## 8. Hors périmètre de la première phase
 

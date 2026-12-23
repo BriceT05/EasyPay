@@ -1,7 +1,7 @@
 # Architecture technique — EasyPay
 
 > Statut : **Décisions D-01 à D-15 approuvées** — D-01 (stack front, 2026-12-17), D-02 (stockage local, 2026-12-20), D-03 (gestion de l'état, 2026-12-20), D-04 (devises, 2026-12-20), D-05 (langues, 2026-12-20), D-06 (modèle économique, 2026-12-20), D-07 (statut et suivi, 2026-12-20), D-08 (arrondi financier, 2026-12-20), D-09 (hébergement, 2026-12-20), D-10 (police, 2026-12-20), D-11 (ton rédactionnel, 2026-12-20), D-12 (nom du produit, 2026-12-20), D-13 (licence du dépôt, 2026-12-20), D-14 (analytics, 2026-12-20) et D-15 (gestionnaire de paquets, 2026-12-20) sont **approuvées** (voir §10) ; aucune décision du registre ne reste en attente. Le document reste soumis à la relecture de fin de phase 2 (T-010)
-> Dernière mise à jour : 2026-12-21
+> Dernière mise à jour : 2026-12-23
 > Décideurs : Fabrice Diédhiou (Product Owner) · Chef de projet (PM)
 > Rédaction : Claude (développeur)
 
@@ -334,11 +334,11 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Le MVP ne contient **aucun** écran de paiement, prix, période d'essai, paywall, quota, fonctionnalité verrouillée ni bannière incitant à payer.
   - La séparation en couches (D-01) et le repository (§2, §9) permettent d'ajouter plus tard des services serveur sans réécrire l'interface ni la logique métier. La séparation gratuit / Premium sera conçue à ce moment, avec des droits **vérifiés côté serveur**.
   - Le modèle de données anticipe déjà la synchronisation (UUID, `updatedAt`, §5), sans suppression logique au MVP (arbitrage C2), ce qui prépare les services qu'un futur Premium pourrait offrir.
-- **Points restant à décider (non approuvés)** :
+- **Points reportés à la phase 6** (report confirmé le 2026-12-23, par délégation du Product Owner ; aucun n'est nécessaire au MVP) :
   1. **Périmètre du Premium** : la piste documentée en §8 (Premium fondé sur des services serveur, par exemple synchronisation, sauvegarde, rappels par e-mail) reste une **proposition**, à valider avec le périmètre backend.
   2. **Tarifs, périodicité et éventuelle période d'essai** : non définis.
   3. **Prestataire de paiement** : les pistes citées en §8 (Stripe, Paddle ; Wave, Orange Money, CinetPay, PayDunya pour l'Afrique de l'Ouest) sont des **propositions à étudier**, non retenues.
-  4. **Moment et forme de la spécification du modèle commercial** (principe 6) : à planifier par le PO, au plus tard avec le cadrage du backend (phase 6).
+  4. **Spécification du modèle commercial** (principe 6) : rédigée avec le cadrage du backend (phase 6), après les retours utilisateurs de la phase 5, puis soumise au PO.
 - **Hors périmètre de cette décision** : le choix d'un backend (§9), la tarification, le prestataire de paiement et les décisions D-07 à D-15 (approuvées depuis, §10.7 à §10.15).
 
 ### 10.7 D-07 — Statut et suivi des abonnements : APPROUVÉE
@@ -608,9 +608,20 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 
 - **À éviter** : le tutoiement, les familiarités (« Oups ! », « Super ! »), le jargon technique (« IndexedDB », « erreur 500 », « synchronisation du store »), les formulations culpabilisantes ou alarmistes, les points d'exclamation répétés.
 - **Conséquences** : les fichiers de traduction (D-05) et les maquettes (phase 3) appliquent ces principes ; la revue de chaque écran vérifie le ton dans les deux langues.
-- **Points restant à préciser (propositions, non approuvées)** :
-  1. **Variante d'anglais** (américain ou britannique) pour l'orthographe et les formats de date.
-  2. **Glossaire bilingue** des termes fixes (*abonnement / subscription*, *prochaine échéance / next renewal*, etc.), à établir avec les maquettes.
+- **Points (arbitrés le 2026-12-23, par délégation du Product Owner)** :
+  1. **Variante d'anglais** : **anglais américain** pour l'orthographe des textes. Les dates et nombres suivent la règle de format régional de D-05 (§10.5, point 4).
+  2. **Glossaire bilingue** de base, à compléter avec les maquettes (T-021) :
+
+| Français | Anglais |
+|---|---|
+| abonnement | subscription |
+| renouvellement | renewal |
+| prochaine échéance | next renewal |
+| cycle de facturation | billing cycle |
+| coût mensuel estimé | estimated monthly cost |
+| actif / en pause / annulé | active / paused / canceled |
+| suivi / non suivi | tracked / not tracked |
+
 - **Hors périmètre de cette décision** : le nom du produit (D-12) et les décisions D-12 à D-15 (approuvées depuis, §10.12 à §10.15).
 
 ### 10.12 D-12 — Nom du produit : APPROUVÉE
@@ -637,12 +648,12 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Conséquences** :
   - Aucun lancement public sous le nom « EasyPay » ; la tâche T-012 couvre la recherche d'identité et les vérifications avant adoption.
   - Aucun domaine ni aucune marque n'est réservé à ce stade.
-- **Points restant à décider (propositions, non approuvées)** :
-  1. **Calendrier** du choix du nom : au plus tard avant le lancement public ; idéalement avant les maquettes définitives (phase 3) ou la phase 4.0, pour limiter les reprises.
-  2. **Textes visibles par l'utilisateur** contenant le nom (titre de l'application, manifeste PWA, messages comme « sauvegarde EasyPay » dans DESIGN_SYSTEM §6) : proposition, faire passer le nom par une seule entrée des fichiers de traduction pour le remplacer en un point.
-  3. **Identifiants techniques dérivés du nom** (nom de la base IndexedDB, format ou nom des fichiers d'export) : proposition, utiliser des identifiants neutres, indépendants du nom commercial, afin qu'un changement de nom n'impose pas de migration. À valider avant l'implémentation.
-  4. **Renommage éventuel du dépôt** après le choix du nom : décision du PO.
-  5. **Périmètre de la vérification** (offices de marques, extensions de domaine, réseaux sociaux) : la ligne initiale citait INPI, EUIPO et OAPI ; périmètre exact à fixer par le PO.
+- **Points (arbitrés le 2026-12-23, par délégation du Product Owner)** ; le choix du nom lui-même reste au Product Owner (principe 6) :
+  1. **Calendrier** : nom choisi et vérifié au plus tard **avant la phase 4.6** (manifeste PWA définitif et MVP public), si possible avant la validation des maquettes. Son absence ne bloque ni la phase 3 ni les phases 4.0 à 4.5.
+  2. **Textes visibles contenant le nom** : le nom passe par **une seule entrée des fichiers de traduction**, reprise partout, y compris dans le titre de l'application et le manifeste PWA.
+  3. **Identifiants techniques neutres** : base IndexedDB, clés `localStorage`, format et nom des fichiers d'export ne contiennent pas le nom commercial (par exemple `subscription-tracker`). Un changement de nom n'impose ainsi aucune migration.
+  4. **Renommage du dépôt** : pas avant le choix du nom ; recommandé à ce moment-là, sur action du PO, avec vérification de la connexion à Cloudflare Pages.
+  5. **Périmètre de la vérification** : première recherche dans la base mondiale des marques de l'OMPI, puis INPI, EUIPO, OAPI et USPTO ; domaines `.com` et `.app` ; noms de compte sur les principaux réseaux sociaux. Cette recherche ne remplace pas un avis juridique avant un dépôt de marque.
 - **Hors périmètre de cette décision** : le choix du nouveau nom, la licence du dépôt (D-13) et les décisions D-13 à D-15 (approuvées depuis, §10.13 à §10.15).
 
 ### 10.13 D-13 — Licence du dépôt : APPROUVÉE
@@ -671,9 +682,9 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Aucun fichier `LICENSE` n'est créé.
   - Le README indique que le dépôt n'a pas de licence et que tous les droits sont réservés.
   - Les contributions externes ne sont pas prévues ; leur accueil éventuel demanderait une décision du PO.
-- **Points restant à décider (propositions, non approuvées)** :
-  1. **Identification du titulaire des droits** (personne ou structure) dans le README ou une mention de droits d'auteur : à préciser par le PO.
-  2. **Liste des licences des dépendances** (fichier de notices tierces) à fournir avec l'application lors de la phase 4 : format et emplacement à définir.
+- **Points restants** :
+  1. **Identification du titulaire des droits** (personne ou structure) dans le README ou une mention de droits d'auteur : **à préciser par le PO** ; c'est une information juridique que lui seul peut donner. En attendant, la formule « titulaire des droits d'auteur » est conservée.
+  2. **Licences des dépendances** (décidé le 2026-12-23, par délégation du Product Owner) : un fichier de notices tierces est généré au build, livré avec l'application et accessible depuis « À propos ». À mettre en place au plus tard en phase 4.6.
 - **Hors périmètre de cette décision** : la protection de la marque et du nom (D-12, T-012), la mesure d'audience (D-14) et le gestionnaire de paquets (D-15).
 
 ### 10.14 D-14 — Analytics : APPROUVÉE
@@ -703,10 +714,18 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Aucune bibliothèque ni aucun script d'analytics n'est ajouté au projet.
   - Les indicateurs de succès de [PRODUCT_VISION.md §7](../product/PRODUCT_VISION.md#7-indicateurs-de-succès-proposition) (activation, rétention) **ne sont pas mesurables automatiquement au MVP** ; seuls les retours qualitatifs volontaires restent possibles.
   - Aucun bandeau de consentement aux cookies n'est nécessaire pour des analytics.
-- **Points restant à décider (propositions, non approuvées)** :
-  1. **Canal de retours utilisateurs** (formulaire, adresse de contact, lien vers le dépôt) pour mesurer l'utilité perçue sans suivi : à définir par le PO.
-  2. **Réglages de l'hébergeur** : vérifier lors de la configuration de Cloudflare Pages (T-102) qu'aucun outil d'analytics n'est activé par défaut côté client.
-  3. **Mention dans l'interface ou une page de confidentialité** indiquant l'absence de suivi : à décider avec les textes (phase 3).
+- **Points (arbitrés le 2026-12-23, par délégation du Product Owner)** :
+  1. **Canal de retours utilisateurs** (T-025) : un lien « Donner votre avis » dans « À propos », vers les **tickets (issues) du dépôt GitHub**, sans formulaire tiers ni adresse e-mail publiée.
+     - Un texte avertit que ces messages sont **publics** et demande de ne pas y mettre d'informations personnelles ou financières.
+     - Limite connue : un compte GitHub est nécessaire. Les entretiens (T-014) complètent ce canal, et une adresse dédiée pourra être ajoutée avec le futur domaine (T-012).
+  2. **Réglages de l'hébergeur** : la vérification qu'aucun outil d'analytics n'est activé fait partie de T-102.
+  3. **Mention de confidentialité** (T-026) : une phrase courte à la première visite et une section « Confidentialité » dans les paramètres, en français et en anglais. Elle indique :
+     - que les données d'abonnement restent sur l'appareil et ne sont pas envoyées à un serveur ;
+     - l'absence de compte, d'analytics et de suivi ;
+     - que l'hébergeur (Cloudflare) traite les données techniques de connexion nécessaires à l'envoi des pages, comme l'adresse IP ;
+     - que vider les données du navigateur efface les abonnements, d'où l'intérêt de la sauvegarde.
+
+     Les textes définitifs sont rédigés avec les maquettes (T-021) et relus avant le lancement public.
 - **Hors périmètre de cette décision** : le suivi d'erreurs externe, le gestionnaire de paquets (D-15) et tout futur backend.
 
 ### 10.15 D-15 — Gestionnaire de paquets : APPROUVÉE
@@ -751,4 +770,4 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | Monétisation impossible en local-first | Élevé (business) | Certaine | Assumé : Premium lié au backend. |
 | Changement de nom tardif (« EasyPay » nom de travail, D-12) | Moyen (textes, manifeste PWA, domaine, identifiants) | Certaine avant le lancement public | Nouvelle identité recherchée avant le lancement public (T-012) ; textes d'interface centralisés (NFR-12), ce qui limite les remplacements. |
 | Coût de deux langues dès le MVP (D-05) | Moyen (conception, recette, longueur des textes) | Élevée | Traductions centralisées (NFR-12) ; contrôle des textes français et anglais dans la Definition of Done ; maquettes et recette dans les deux langues (§10.5). |
-| Absence de signal utilisateur (aucun analytics, D-14) | Moyen (priorisation de la phase 5) | Élevée | Canal de retours à définir (T-025) ; entretiens utilisateurs (T-014). |
+| Absence de signal utilisateur (aucun analytics, D-14) | Moyen (priorisation de la phase 5) | Élevée | Retours par les tickets du dépôt GitHub (T-025, §10.14) ; entretiens utilisateurs (T-014). |

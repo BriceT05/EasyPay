@@ -1,7 +1,7 @@
 # Exigences — EasyPay
 
-> Statut : **Proposition — en attente de validation (T-010)**. Les règles issues des décisions D-01 à D-15 et des arbitrages C1 et C2 sont approuvées ; les autres éléments restent à valider.
-> Dernière mise à jour : 2026-12-21
+> Statut : **Contenu arrêté le 2026-12-23 (décisions restantes prises par délégation du Product Owner) ; revue finale du chef de projet en attente (T-010)**.
+> Dernière mise à jour : 2026-12-23
 > Priorités : **M** = MVP obligatoire · **S** = souhaitable après MVP · **L** = plus tard (nécessite souvent un backend)
 
 Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TASKS.md](../management/TASKS.md), les messages de commit, les comptes rendus de tâche et les tests.
@@ -79,7 +79,7 @@ Règles issues de l'arbitrage C2 de l'audit T-010, approuvé par le PO le 2026-1
 |---|---|---|
 | FR-30 | Vue mensuelle des renouvellements, navigable mois par mois — abonnements actifs et suivis uniquement (règle d'inclusion, §1). | M |
 | FR-31 | Vue liste chronologique (« agenda ») — vue par défaut sur mobile ; abonnements actifs et suivis uniquement (règle d'inclusion, §1). | M |
-| FR-32 | Export `.ics` (iCalendar) des renouvellements avec alarmes, importable dans Google Agenda / Apple Calendrier / Outlook — abonnements actifs et suivis uniquement (règle d'inclusion, §1). | M (recommandé, cf. rappels) |
+| FR-32 | Export `.ics` (iCalendar) des renouvellements avec alarmes, importable dans Google Agenda / Apple Calendrier / Outlook — abonnements actifs et suivis uniquement (règle d'inclusion, §1). | M |
 
 ### E. Rappels
 

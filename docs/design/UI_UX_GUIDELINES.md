@@ -1,7 +1,7 @@
 # Règles UI/UX — EasyPay
 
-> Statut : **Proposition — à valider**
-> Dernière mise à jour : 2026-12-21
+> Statut : **Contenu arrêté le 2026-12-23 (décisions restantes prises par délégation du Product Owner) ; revue finale du chef de projet en attente (T-010)** ; détails visuels validés avec les maquettes (phase 3)
+> Dernière mise à jour : 2026-12-23
 > Documents liés : [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · [REQUIREMENTS.md](../product/REQUIREMENTS.md)
 
 ## 1. Principes d'expérience
@@ -12,9 +12,9 @@
 4. **Réversibilité** : toute action destructive est confirmée ou annulable.
 5. **Mobile d'abord**, desktop enrichi (plus de colonnes, pas plus de fonctionnalités).
 
-## 2. Architecture de l'information (proposition)
+## 2. Architecture de l'information
 
-| Section | Contenu | Mobile | Desktop |
+| Section | Contenu | Mobile et tablette (< 1024 px) | Desktop (≥ 1024 px) |
 |---|---|---|---|
 | Tableau de bord | Totaux, prochaines échéances, répartition | Onglet 1 | Barre latérale |
 | Abonnements | Liste, recherche, filtres, détail | Onglet 2 | Barre latérale |

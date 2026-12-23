@@ -1,7 +1,7 @@
 # Feuille de route — EasyPay
 
-> Statut : **Proposition — en attente de validation**
-> Dernière mise à jour : 2026-12-21
+> Statut : **Contenu arrêté le 2026-12-23 (décisions restantes prises par délégation du Product Owner) ; revue finale du chef de projet en attente (T-010)**
+> Dernière mise à jour : 2026-12-23
 > Aucune date n'est fixée : le rythme dépend des validations. Chaque jalon se termine par une revue du Product Owner.
 
 ## Vue d'ensemble
@@ -18,7 +18,7 @@
 | **Phase 4.4 — Calendrier & rappels** | Anticiper les échéances | FR-30 à FR-32, FR-40 | Recette PO |
 | **Phase 4.5 — Statistiques** | Comprendre ses dépenses | FR-50 à FR-52, séparément par devise (REQUIREMENTS §3.3) | Recette PO |
 | **Phase 4.6 — PWA & finitions** | Installable, hors ligne, audit qualité | NFR-01 à NFR-12 vérifiées, audit accessibilité | **MVP public (bêta)** |
-| **Phase 5 — Apprentissage** | Retours utilisateurs | Feedback (canal à définir, T-025), analyse concurrentielle, priorisation | Décision sur le backend |
+| **Phase 5 — Apprentissage** | Retours utilisateurs | Retours par les tickets GitHub (T-025) et les entretiens, mise à jour de l'analyse concurrentielle (T-013), priorisation | Décision sur le backend |
 | **Phase 6 — Backend (optionnel)** | Comptes, synchronisation, rappels fiables, Premium | Selon décision | — |
 | **Plus tard** | Assistant IA, i18n étendue, partage familial | — | — |
 
