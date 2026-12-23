@@ -13,6 +13,14 @@
 
 ## Journal
 
+### 2026-12-23 — Phase 4.1 : prochaines échéances (T-112)
+
+**Réalisé**, dans `src/domain/billing/renewal.ts` : prochaine échéance avec conservation du jour d'origine en fin de mois, avancement automatique des abonnements actifs, date du jour selon l'appareil.
+
+**Vérifié** : les six lignes du tableau de FR-21, dans quatre fuseaux horaires et aux changements d'heure ; FR-22.1 à FR-22.3.
+
+**Restent ouverts** : déclencher l'avancement au chargement de l'application (FR-22.4) et ne rien ajouter à l'historique (FR-22.5) viennent avec la base de données locale (T-120).
+
 ### 2026-12-23 — Phase 4.1 : coûts mensuels et annuels (T-111)
 
 **Réalisé**, dans `src/domain/billing/cost.ts` : coût mensuel et annuel de chaque abonnement, et totaux séparés par devise, calculés sur les valeurs exactes et arrondis une seule fois.
