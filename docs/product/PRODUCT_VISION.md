@@ -45,7 +45,7 @@ L'interface et la communication ne doivent jamais laisser croire le contraire.
 - **Multi-devises dès le départ**, y compris les devises sans décimales (FCFA / XOF, XAF), souvent mal gérées par les outils existants.
 - **Qualité d'exécution** : interface sobre, rapide, accessible, utilisable sur mobile.
 
-> ⚠️ Une analyse concurrentielle (Bobby, Rocket Money, Subscriptions Tracker, TrackMySubs, tableurs personnels…) n'a **pas** été réalisée dans cette phase. Elle est recommandée avant de figer le positionnement (voir [TASKS.md](../management/TASKS.md)).
+> Une [analyse concurrentielle courte](COMPETITIVE_ANALYSIS.md) de cinq produits a été réalisée le 2026-12-23, à partir de leurs pages publiques (T-013). Elle est à relire avant de figer ce positionnement : les devises multiples, notamment, ne sont pas une différence en soi.
 
 ## 5. Public cible
 

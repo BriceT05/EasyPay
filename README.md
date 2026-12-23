@@ -29,6 +29,7 @@ Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
 | [docs/product/ROADMAP.md](docs/product/ROADMAP.md) | Étapes de réalisation |
 | [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md) | Tokens (couleurs, typo, espacements…) et composants |
 | [docs/design/UI_UX_GUIDELINES.md](docs/design/UI_UX_GUIDELINES.md) | Règles d'expérience, accessibilité, microcopie |
+| [docs/product/COMPETITIVE_ANALYSIS.md](docs/product/COMPETITIVE_ANALYSIS.md) | Analyse concurrentielle courte |
 | [docs/product/ACCEPTANCE_CRITERIA.md](docs/product/ACCEPTANCE_CRITERIA.md) | Critères d'acceptation du MVP, par exigence |
 | [docs/design/USER_FLOWS.md](docs/design/USER_FLOWS.md) | Parcours utilisateurs détaillés |
 | [docs/design/mockups/index.html](docs/design/mockups/index.html) | Maquette interactive (données fictives, pas de code applicatif) |
