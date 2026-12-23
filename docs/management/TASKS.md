@@ -41,14 +41,14 @@
 | ID | Tâche | Exigences | Prio | Statut |
 |---|---|---|---|---|
 | T-100 | Socle : Vite + TS strict (D-01), lint, format, tests unitaires et de bout en bout, CI — avec pnpm (D-15) ; CI GitHub Actions (modalités de D-09, §10.9 point 1) ; infrastructure de traduction français/anglais (D-05, modalité approuvée le 2026-12-21 ; fichiers de messages typés, sans bibliothèque) ; autres outils retenus dans T-024 (Vitest, Testing Library, Playwright, Biome) ; Node.js 26 et pnpm 12, versions exactes fixées : 26.15.1 et 12.30.1 (2026-12-23) | NFR-10 | P0 | ✅ |
-| T-101 | Tokens CSS clair/sombre + bascule de thème sans flash — terminé le 2026-12-23 ; le choix sera relié à IndexedDB avec T-120 et à l'écran Paramètres avec T-123 | NFR-05, FR-63 | P0 | ✅ |
+| T-101 | Tokens CSS clair/sombre + bascule de thème sans flash — terminé le 2026-12-23 ; choix relié à IndexedDB (T-120) ; écran Paramètres avec T-123 | NFR-05, FR-63 | P0 | ✅ |
 | T-102 | Déploiement sur Cloudflare Pages depuis `main` (D-09) : intégration Git native, `main` en production, sans prévisualisation ; en-têtes de sécurité (CSP), routage SPA, cache PWA et limites de l'offre gratuite à préciser lors de la configuration réelle | NFR-07 | P0 | ⏸ |
 | T-103 | Intégration de la police Inter auto-hébergée (D-10), fichiers accompagnés de la licence SIL OFL 1.1 — terminé le 2026-12-23 | — | P1 | ✅ |
 | T-110 | Domaine `money` : unités mineures, ISO 4217, formatage — terminé le 2026-12-23 | FR-23 | P0 | ✅ |
 | T-111 | Domaine `billing` : normalisation mensuelle/annuelle (+ cas de référence 9 500 / 114 000 XOF) — terminé le 2026-12-23 | FR-20 | P0 | ✅ |
 | T-112 | Domaine `billing` : prochaine échéance, jour d'ancrage, avancement auto — terminé le 2026-12-23 | FR-21, FR-22 | P0 | ✅ |
 | T-113 | Schémas de validation du modèle avec Zod (T-024) — terminé le 2026-12-23 | — | P0 | ✅ |
-| T-120 | Persistance Dexie + repository + migrations, avec historique des changements de prix et de statut (sans suppression logique) | NFR-09, FR-53 (historique) | P1 | ⏸ |
+| T-120 | Persistance Dexie + repository + migrations, avec historique des changements de prix et de statut (sans suppression logique) — terminé le 2026-12-23 | NFR-09, FR-53 (historique) | P1 | ✅ |
 | T-121 | CRUD abonnements (formulaire, liste, détail, suppression annulable pendant 5 secondes puis définitive, historique associé compris) | FR-10…15 | P1 | ⏸ |
 | T-122 | Export / import JSON, suppression totale avec effacement réel de toutes les données locales (historiques compris) | FR-60…62, FR-65 | P1 | ⏸ |
 | T-123 | Écran Paramètres : accès au thème (T-101), à la langue (T-201), au délai des rappels, à l'export/import et à la suppression totale (T-122) | FR-40, FR-63, FR-64 | P1 | ⏸ |

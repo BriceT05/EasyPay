@@ -1,14 +1,14 @@
-export const themePreferences = ['light', 'dark', 'system'] as const;
-export type ThemePreference = (typeof themePreferences)[number];
+import { type ThemePreference, themePreferences } from '../domain/settings/theme';
 
 /** Position du pointeur, d'où le nouveau thème se révèle. */
 type Origin = { x: number; y: number };
 
 /* Copie lue avant le premier rendu par le script de index.html, qui doit utiliser la même clé.
-   Quand les paramètres seront dans IndexedDB (T-120), IndexedDB fera foi (D-05, point 5). */
+   IndexedDB fait foi : src/app/startup.ts corrige cette copie en cas d'écart (D-05, point 5). */
 const STORAGE_KEY = 'subscription-tracker:theme';
 
 let preference = readStoredPreference();
+const listeners = new Set<() => void>();
 
 function readStoredPreference(): ThemePreference {
   try {
@@ -57,6 +57,13 @@ function applyTheme(origin?: Origin) {
 
 export const getThemePreference = () => preference;
 
+export function subscribeToThemePreference(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 /** Sans origine, par exemple au clavier, le changement est immédiat. */
 export function setThemePreference(next: ThemePreference, origin?: Origin) {
   preference = next;
@@ -66,6 +73,7 @@ export function setThemePreference(next: ThemePreference, origin?: Origin) {
     // Stockage refusé par le navigateur : le choix vaut pour la session.
   }
   applyTheme(origin);
+  for (const listener of listeners) listener();
 }
 
 /** Suit les changements de l'appareil tant que la préférence est « system ». */

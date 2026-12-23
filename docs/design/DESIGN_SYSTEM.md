@@ -256,7 +256,7 @@ Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-
 - Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash. Le script lit une copie technique du choix dans `localStorage` ; IndexedDB reste la source de vérité ([ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée), point 5).
 - Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`. Tailwind CSS (retenu, T-024) est configuré pour lire ces variables.
 - Code : `src/styles/tokens.css` (toutes les valeurs ; celles de Tailwind par défaut sont effacées), `src/lib/theme.ts` et le script de `index.html`, qui utilisent la même clé `subscription-tracker:theme`.
-- Tant qu'IndexedDB n'est pas en place (T-120), le choix n'est gardé que dans `localStorage`.
+- Le choix est enregistré dans IndexedDB, qui fait foi ; `src/app/startup.ts` corrige la copie de `localStorage` en cas d'écart (T-120).
 
 ## 9. Gouvernance
 
