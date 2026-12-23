@@ -13,6 +13,16 @@
 
 ## Journal
 
+### 2026-12-23 — Phase 3 : couleurs des graphiques et des badges (T-022)
+
+**Réalisé**
+- Palette de six couleurs proposée pour les graphiques, en clair et en sombre ([DESIGN_SYSTEM.md §1.2](../design/DESIGN_SYSTEM.md#12-palette-des-graphiques)). Les barres du MVP gardent la seule couleur principale, comme dans la maquette validée.
+- **Défaut corrigé** dans la maquette : en clair, sur une ligne survolée, les badges « Actif » (4,45:1) et « En pause » (4,36:1) passaient sous 4,5:1. Le contrôle précédent n'avait pas couvert le survol. Les fonds de badges sont maintenant opaques.
+
+**Vérifié** par calcul : contrastes des badges sur les trois surfaces de chaque thème ; contraste et séparation de toutes les paires de la palette, en vision normale et en simulation de daltonisme.
+
+**Restent ouverts** : validation de T-022 par le PO ; avis de personnes daltoniennes.
+
 ### 2026-12-23 — Phase 3 : critères d'acceptation validés (T-023)
 
 **Décision du Product Owner**

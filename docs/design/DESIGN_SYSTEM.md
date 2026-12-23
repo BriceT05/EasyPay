@@ -1,6 +1,6 @@
 # Design system — EasyPay
 
-> Statut : **v0.5 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Restent à définir : la palette des graphiques et la validation des fonds de badges (T-022)
+> Statut : **v0.5 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Palette des graphiques et fonds de badges proposés le 2026-12-23 (§1.1 et §1.2), **à valider par le Product Owner** (T-022)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
@@ -44,11 +44,27 @@ Notes :
 - `border` (1,47:1 clair / 1,85:1 sombre) est **réservé aux séparateurs décoratifs** ; un champ de formulaire utilise toujours `border-strong` (WCAG 1.4.11).
 - En sombre, `primary` est éclairci et le texte posé dessus devient foncé : c'est volontaire pour conserver le contraste.
 - Les couleurs sémantiques ne portent **jamais seules** une information : elles sont toujours accompagnées d'un texte ou d'une icône (daltonisme).
-- Variantes « fond doux » (`success-soft`, etc., pour badges) : couleur du badge à 9 % sur la surface (7 % pour `En pause`, 10 % pour `Annulé`), comme dans la maquette validée ; contrôle de contraste complet dans T-022.
+- Variantes « fond doux » (`success-soft`, etc., pour badges) : couleur du badge à 9 % sur la surface (7 % pour `En pause`, 10 % pour `Annulé`), comme dans la maquette validée. Ce mélange est **opaque** : il se fait avec `surface`, jamais avec la transparence. Le contraste reste ainsi le même sur une ligne survolée. Ratios calculés le 2026-12-23 (T-022) : `Actif` 5,01 en clair et 8,27 en sombre ; `En pause` 4,91 et 9,04 ; `Annulé` 6,61 et 5,82 ; message d'erreur (`danger` à 4 %) 4,55 et 5,93. `Non suivi`, sans fond, vaut au moins 6,25 sur toutes les surfaces.
 
 ### 1.2 Palette des graphiques
 
-6 couleurs catégorielles distinguables en clair et en sombre, ordre fixe, au-delà de 6 catégories : regroupement « Autres ». Valeurs à définir et valider en phase 3 (contraste ≥ 3:1 avec la surface, test de simulation daltonisme).
+Six couleurs catégorielles, dans un ordre fixe. Valeurs proposées le 2026-12-23 (T-022), à valider par le Product Owner.
+
+| Ordre | Teinte | Clair | Sombre |
+|---|---|---|---|
+| 1 | Bleu (`primary`) | `#2563EB` | `#6B96FF` |
+| 2 | Brun orangé | `#7D4007` | `#B45018` |
+| 3 | Sarcelle | `#1B9A94` | `#118568` |
+| 4 | Rose | `#BA126F` | `#D973B0` |
+| 5 | Violet | `#7106B2` | `#823CED` |
+| 6 | Ocre | `#B08020` | `#AE9D32` |
+| — | « Autres » | `neutral` | `neutral` |
+
+- **Barres du MVP** (FR-04, FR-50) : une seule couleur, `primary`, comme dans la maquette validée. Le nom écrit identifie déjà la catégorie ; la longueur porte la valeur.
+- **Emploi de la palette** : seulement quand la couleur identifie une série, par exemple le futur graphique d'évolution (FR-53). Au-delà de six séries, les suivantes sont regroupées dans « Autres ».
+- **Une catégorie garde sa couleur** quand un filtre ou un tri change ; la couleur ne suit jamais le rang.
+- **Jamais la couleur seule** : une légende ou une étiquette accompagne toujours la série. Les textes utilisent les couleurs de texte, pas celles de la palette.
+- **Contrôles** : contraste d'au moins 3:1 avec `surface` et `bg` ; toutes les paires, pas seulement les voisines, restent distinctes en vision normale et en simulation des daltonismes rouge, vert et bleu. L'écart le plus faible est de 9,1 pour le rouge et le vert (minimum visé : 8) et de 7,8 pour le bleu, un daltonisme rare. Une simulation ne remplace pas l'avis de personnes concernées.
 
 ## 2. Typographie
 

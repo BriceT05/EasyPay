@@ -30,7 +30,7 @@
 |---|---|---|---|
 | T-020 | Détailler les parcours utilisateurs (5 parcours de UI_UX §3) — rédigés le 2026-12-23 ([USER_FLOWS.md](../design/USER_FLOWS.md)), **validés par le PO** le même jour | P0 | ✅ |
 | T-021 | Maquettes mobile + desktop, clair + sombre : tableau de bord, liste, formulaire, calendrier, stats, paramètres — première [maquette interactive](../design/mockups/index.html) le 2026-12-23, **direction visuelle validée par le PO** le même jour ; écrans complétés le même jour (première visite, import, suppression des données, export `.ics`, langue, cycle personnalisé, statut et notes, filtre par catégorie) et **validés par le PO** | P0 | ✅ |
-| T-022 | Valider palette graphique et variantes « soft » (contrastes) | P1 | ⏸ |
+| T-022 | Valider palette graphique et variantes « soft » (contrastes) — valeurs proposées et contrôlées le 2026-12-23 ([DESIGN_SYSTEM.md §1](../design/DESIGN_SYSTEM.md#1-couleurs)), **à valider par le PO** | P1 | 🟦 |
 | T-023 | Critères d'acceptation détaillés par exigence FR-xx du MVP — rédigés le 2026-12-23 ([ACCEPTANCE_CRITERIA.md](../product/ACCEPTANCE_CRITERIA.md)), avec sept règles précisées (V-1 à V-7), **validés par le PO** le même jour | P0 | ✅ |
 | T-024 | Finaliser les choix techniques nécessaires au socle — décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées), §10.5, §10.10 et §10.15) ; les décisions D-01 à D-15 sont inchangées | P0 | ✅ |
 | T-025 | Canal de retours utilisateurs — décidé le 2026-12-23 par délégation du PO : tickets du dépôt GitHub, sans formulaire tiers ni e-mail publié ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) | P1 | ✅ |
