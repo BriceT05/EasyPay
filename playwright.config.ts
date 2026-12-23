@@ -8,7 +8,7 @@ const channel = process.env.PLAYWRIGHT_CHANNEL;
 export default defineConfig({
   testDir: './tests/e2e',
   forbidOnly: Boolean(process.env.CI),
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL, trace: 'retain-on-failure', ...(channel && { channel }) },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
