@@ -158,6 +158,7 @@ Règles issues de l'arbitrage C1 de l'audit T-010, approuvé par le PO le 2026-1
 
 - Un total n'additionne **que** des montants de même devise. Les totaux sont **toujours présentés séparément par devise** : le tableau de bord affiche un total par devise (ex. « 9 500 XOF + 12,99 EUR »).
 - Les **graphiques et répartitions** ne mélangent jamais des montants de devises différentes.
+- Les **pourcentages de répartition**, s'ils sont affichés, sont calculés à partir des montants exacts et arrondis séparément à l'entier ; une part non nulle inférieure à 1 % s'affiche « < 1 % », et leur somme peut différer légèrement de 100 % (décision du PO du 2026-12-23, [ARCHITECTURE.md §10.8](../technical/ARCHITECTURE.md#108-d-08--règles-darrondi-financier--approuvée)).
 - Les **classements** d'abonnements sont établis **séparément pour chaque devise**.
 - Les **comparaisons mensuelles et annuelles** sont effectuées **séparément par devise**.
 - La **conversion manuelle** (FR-24) est **exclue du MVP** et **reportée en P2**. Lorsqu'elle sera implémentée, les taux manuels devront être **datés**.

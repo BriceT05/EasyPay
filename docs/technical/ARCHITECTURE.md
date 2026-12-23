@@ -466,13 +466,20 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   1. Le taux est conservé **exactement tel qu'il est saisi**, sous forme de valeur décimale.
   2. Pour le calcul, il est converti en **fraction exacte `BigInt`** (point 2), **sans passage par `Number`**.
   3. Sont **reportés à T-200** : la précision maximale d'un taux saisi, le sens de saisie du taux et la structure des données de taux.
+- **Valeurs non monétaires** (approuvé par le Product Owner le 2026-12-23, option A ; arbitre le point technique 6) : ces règles s'appliquent aux pourcentages de répartition, **s'ils sont affichés** (FR-04, FR-50), et au dessin des graphiques.
+  1. Un pourcentage est calculé à partir des **montants exacts**, jamais des montants arrondis pour l'affichage, et **séparément pour chaque devise**.
+  2. Il est arrondi **une seule fois**, à l'**entier**, selon Half Even. Chaque part est arrondie séparément.
+  3. Une part supérieure à 0 mais inférieure à 1 % s'affiche « **< 1 %** ».
+  4. Si le total est nul, **aucun pourcentage n'est affiché**.
+  5. Une somme des pourcentages affichés légèrement différente de 100 % est **acceptée**. Exemple : trois catégories de même montant affichent 33 %, 33 % et 33 %, soit 99 %.
+  6. `Number` est autorisé **uniquement pour dessiner** les graphiques (longueurs, angles). Ces valeurs ne servent jamais à calculer un montant ou un pourcentage affiché.
 - **Points techniques restant à décider (propositions, non approuvées)** :
   1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
   2. **Représentation des valeurs intermédiaires** : **arbitré le 2026-12-21**, voir la représentation des valeurs intermédiaires ci-dessus (fractions exactes en `BigInt`, sans bibliothèque supplémentaire).
   3. **Source du nombre de décimales par devise** : **arbitré le 2026-12-21**, voir la source du nombre de décimales par devise ci-dessus (table ISO 4217 embarquée).
   4. **Formatage** : **arbitré le 2026-12-21**, voir le formatage des montants ci-dessus (entier en unités mineures déjà arrondi par le domaine ; `Intl.NumberFormat` pour la seule présentation, sans nouvel arrondi).
   5. **Taux de change manuels (D-04 ; P2, hors MVP)** : **arbitré le 2026-12-23**, voir les taux de change manuels ci-dessus (taux conservé tel que saisi, puis fraction exacte `BigInt` ; précision maximale, sens de saisie et structure des données reportés à T-200).
-  6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : hors du champ de D-08 ; règle d'arrondi à définir si nécessaire.
+  6. **Valeurs non monétaires** (pourcentages de répartition, graphiques) : **arbitré le 2026-12-23**, voir les valeurs non monétaires ci-dessus (pourcentages entiers arrondis séparément ; somme pouvant différer de 100 % ; `Number` pour le seul dessin des graphiques).
   7. **Contenu de la table ISO 4217 embarquée** (ajouté le 2026-12-21, à la suite de l'arbitrage du point 3) : liste des devises prises en charge, et comportement si un code de devise ne figure pas dans la table. À définir.
   8. **Mise à jour de la table** (ajouté le 2026-12-21) : manière de tenir compte des révisions de la norme ISO 4217 (source, fréquence, procédure). À définir.
 - **Hors périmètre de cette décision** : le choix d'une bibliothèque, la modification du modèle de données et des montants stockés, et les décisions D-09 à D-15 (approuvées depuis, §10.9 à §10.15).
