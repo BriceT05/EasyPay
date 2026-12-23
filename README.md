@@ -1,6 +1,6 @@
 # EasyPay
 
-> **Statut : phase 2 (revue et décisions) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15 sont approuvées. La phase 3 (conception) est en cours : parcours et maquette validés, critères d'acceptation à rédiger. Aucune ligne de code applicatif n'a encore été écrite : ce dépôt contient la documentation de référence.
+> **Statut : phase 2 (revue et décisions) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15 sont approuvées. La phase 3 (conception) est en cours : parcours et maquette validés, critères d'acceptation à valider. Aucune ligne de code applicatif n'a encore été écrite : ce dépôt contient la documentation de référence.
 
 EasyPay (**nom de travail provisoire** : il ne sera pas retenu comme nom public définitif, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
 
@@ -29,6 +29,7 @@ Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
 | [docs/product/ROADMAP.md](docs/product/ROADMAP.md) | Étapes de réalisation |
 | [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md) | Tokens (couleurs, typo, espacements…) et composants |
 | [docs/design/UI_UX_GUIDELINES.md](docs/design/UI_UX_GUIDELINES.md) | Règles d'expérience, accessibilité, microcopie |
+| [docs/product/ACCEPTANCE_CRITERIA.md](docs/product/ACCEPTANCE_CRITERIA.md) | Critères d'acceptation du MVP, par exigence |
 | [docs/design/USER_FLOWS.md](docs/design/USER_FLOWS.md) | Parcours utilisateurs détaillés |
 | [docs/design/mockups/index.html](docs/design/mockups/index.html) | Maquette interactive (données fictives, pas de code applicatif) |
 | [docs/technical/ARCHITECTURE.md](docs/technical/ARCHITECTURE.md) | Architecture, limites sans backend, registre des décisions techniques (D-01 à D-15 approuvées) |

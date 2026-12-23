@@ -78,8 +78,11 @@ Ce document détaille les cinq parcours de [UI_UX_GUIDELINES.md §3](UI_UX_GUIDE
 - **Fichier invalide** : « Ce fichier n'est pas une sauvegarde EasyPay valide. Aucune donnée n'a été modifiée. »
 - **Abandon à l'aperçu** : aucune donnée n'est modifiée.
 
-## 6. Points à préciser dans T-023
+## 6. Points précisés dans T-023
 
-- Règles de fusion à l'import (doublons, abonnement modifié des deux côtés).
-- Fréquence du rappel de sauvegarde (FR-65).
-- Texte exact de l'écran de première visite, avec la mention de confidentialité (T-026).
+Règles proposées dans [ACCEPTANCE_CRITERIA.md §1](../product/ACCEPTANCE_CRITERIA.md#1-règles-proposées-à-valider), à valider par le Product Owner :
+
+- Règles de fusion à l'import (doublons, abonnement modifié des deux côtés) : V-1 et V-2.
+- Fréquence du rappel de sauvegarde (FR-65) : V-3.
+
+Le texte français de la première visite et de la confidentialité est validé avec la maquette ; le texte anglais relève de T-026.

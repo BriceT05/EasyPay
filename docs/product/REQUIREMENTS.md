@@ -185,4 +185,6 @@ Règles issues de l'arbitrage C1 de l'audit T-010, approuvé par le PO le 2026-1
 
 ## 5. Critères d'acceptation transverses (Definition of Done)
 
+Critères détaillés par exigence FR du MVP (T-023), à valider : [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+
 Voir [PROJECT_RULES.md §5](../../PROJECT_RULES.md#5-definition-of-done).
