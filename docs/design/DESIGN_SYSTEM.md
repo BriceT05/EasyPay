@@ -1,6 +1,6 @@
 # Design system — EasyPay
 
-> Statut : **Proposition v0.4 — à valider en phase 3 avec maquettes** (la police, D-10, est approuvée ; le reste du document reste une proposition)
+> Statut : **v0.5 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Restent à définir : la palette des graphiques et la validation des fonds de badges (T-022)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
@@ -44,7 +44,7 @@ Notes :
 - `border` (1,47:1 clair / 1,85:1 sombre) est **réservé aux séparateurs décoratifs** ; un champ de formulaire utilise toujours `border-strong` (WCAG 1.4.11).
 - En sombre, `primary` est éclairci et le texte posé dessus devient foncé : c'est volontaire pour conserver le contraste.
 - Les couleurs sémantiques ne portent **jamais seules** une information : elles sont toujours accompagnées d'un texte ou d'une icône (daltonisme).
-- Variantes « fond doux » (`success-soft`, etc., pour badges) : à définir en phase 3 avec vérification de contraste.
+- Variantes « fond doux » (`success-soft`, etc., pour badges) : couleur du badge à 9 % sur la surface (7 % pour `En pause`, 10 % pour `Annulé`), comme dans la maquette validée ; contrôle de contraste complet dans T-022.
 
 ### 1.2 Palette des graphiques
 
@@ -61,7 +61,7 @@ Notes :
 
 | Token | Taille / interligne | Graisse | Usage |
 |---|---|---|---|
-| `display` | 2,25 / 2,5 | 600 | Montant principal du tableau de bord |
+| `display` | 3,5 sur grand écran, 2,625 sur mobile, 2,25 sous 375 px / 1,1 (relatif) | 600 | Montant principal du tableau de bord |
 | `h1` | 1,5 / 2 | 600 | Titre de page |
 | `h2` | 1,125 / 1,5 | 600 | Titre de section, de carte |
 | `body` | 1 / 1,5 | 400 | Texte courant, champs (16 px minimum sur mobile pour éviter le zoom iOS) |
@@ -84,7 +84,8 @@ Pas plus de 3 graisses (400, 500, 600). Pas de texte en capitales sur plus de 2 
 |---|---|---|
 | `radius-sm` | 6 px | Badges, cases |
 | `radius-md` | 8 px | Boutons, champs |
-| `radius-lg` | 12 px | Cartes, modales |
+| `radius-lg` | 12 px | Cartes |
+| `radius-xl` | 20 px (18 px sur mobile pour le panneau du total) | Panneau du total, haut des panneaux bas |
 | `border-width` | 1 px | Partout |
 | `shadow-sm` | `0 1px 2px rgb(16 24 40 / 0.06)` | Cartes en clair |
 | `shadow-md` | `0 4px 12px rgb(16 24 40 / 0.10)` | Menus, popovers |
@@ -94,7 +95,7 @@ En sombre, l'élévation est exprimée par une **surface plus claire** (`surface
 
 ## 5. Mouvement
 
-> Révisé le 2026-12-23 : le Product Owner demande des animations « fluides », « jolies » et « modernes ». Valeurs proposées, à valider avec la [maquette](mockups/index.html).
+> Révisé le 2026-12-23 : le Product Owner demande des animations « fluides », « jolies » et « modernes ». Valeurs validées avec la [maquette](mockups/index.html) le même jour.
 
 **Règle** : une animation répond à une action ou montre ce qui a changé. Une seule séquence se joue sans action : la mise en place de la ligne de temps à l'ouverture.
 
@@ -136,7 +137,7 @@ Les composants s'appuient sur des primitives accessibles **restylées avec nos t
 | `ghost` | Actions tertiaires, barres d'outils. |
 | `danger` | Suppression, uniquement dans un contexte de confirmation. |
 
-Tailles : `sm` 32 px, `md` 40 px (défaut), `lg` 48 px. Cible tactile minimale 44 × 44 px sur mobile (zone cliquable étendue si besoin).
+Tailles : `sm` 32 px, `md` 44 px (défaut), `lg` 48 px. Cible tactile minimale 44 × 44 px sur mobile (zone cliquable étendue si besoin).
 États : défaut, survol, pressé, focus (anneau visible), désactivé (avec raison explicite à proximité si possible), chargement (libellé conservé + indicateur, bouton non cliquable).
 Bouton icône seul : `aria-label` obligatoire + infobulle.
 
@@ -159,6 +160,8 @@ Bouton icône seul : `aria-label` obligatoire + infobulle.
 
 Conteneur `surface`, `radius-lg`, `border`, padding 16/24 px. Une carte = **une information ou une action cohérente**. Pas de grille de cartes identiques quand un tableau ou une liste est plus lisible.
 
+**Panneau du total** (tableau de bord) : seul élément à fond sombre dans les deux thèmes, rayon `radius-xl`. Il réunit le total estimé par devise, le choix mois / an et la ligne de temps des 30 prochains jours.
+
 ### 6.4 Tableau / liste d'abonnements
 
 - Desktop : tableau (nom + catégorie, montant, cycle, prochaine échéance, statut, actions). Montants alignés à droite, chiffres tabulaires.
@@ -167,8 +170,8 @@ Conteneur `surface`, `radius-lg`, `border`, padding 16/24 px. Une carte = **une 
 
 ### 6.5 Modale / panneau
 
-- Desktop : modale centrée (max 560 px) pour formulaires courts.
-- Mobile : feuille plein écran ou panneau bas.
+- Desktop : panneau latéral droit (460 px) pour le détail et les formulaires.
+- Mobile : panneau bas, qui se ferme aussi en le faisant glisser.
 - Focus piégé, fermeture par Échap, retour du focus à l'élément déclencheur, titre relié par `aria-labelledby`.
 - Les confirmations destructives nomment l'objet (« Supprimer Netflix ? »).
 
@@ -220,15 +223,3 @@ Une seule bibliothèque : **Lucide** (retenue, T-024). Trait 1,5–2 px, tailles
 - Toute nouvelle couleur, taille ou espacement passe par un token documenté ici.
 - Valeurs « en dur » dans les composants interdites (règle de lint à mettre en place si possible).
 - Version de ce document incrémentée à chaque changement de token.
-
-## 10. Propositions de la maquette à valider
-
-La [maquette interactive](mockups/index.html) (T-021) s'écarte des sections précédentes sur ces points. Ils ne sont **pas approuvés** ; les sections concernées seront mises à jour après la réponse du Product Owner.
-
-| Sujet | Règle actuelle | Proposition de la maquette |
-|---|---|---|
-| Panneau du total | Carte `surface`, rayon 12 px (§6.3) | Panneau sombre dans les deux thèmes, rayon 18 à 20 px, avec la ligne de temps des 30 prochains jours |
-| Montant principal | `display` 2,25 rem (§2) | 3,5 rem sur grand écran, 2,625 rem sur mobile |
-| Formulaire et détail | Modale centrée sur grand écran (§6.5) | Panneau latéral droit |
-| Boutons | 40 px par défaut (§6.1) | 44 px |
-| Fonds de badges | Non définis (§1.1) | Couleur du badge à 9 % (7 % pour « En pause », 10 % pour « Annulé ») |

@@ -1,6 +1,6 @@
 # EasyPay
 
-> **Statut : phase 2 (revue et décisions) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15 sont approuvées. La phase 3 (conception) est en cours : parcours et première maquette à valider. Aucune ligne de code applicatif n'a encore été écrite : ce dépôt contient la documentation de référence.
+> **Statut : phase 2 (revue et décisions) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15 sont approuvées. La phase 3 (conception) est en cours : direction visuelle validée, écrans à compléter et parcours à valider. Aucune ligne de code applicatif n'a encore été écrite : ce dépôt contient la documentation de référence.
 
 EasyPay (**nom de travail provisoire** : il ne sera pas retenu comme nom public définitif, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
 
