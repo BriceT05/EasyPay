@@ -1,6 +1,6 @@
 # Design system — EasyPay
 
-> Statut : **v0.5 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Palette des graphiques et fonds de badges validés le 2026-12-23 (§1.1 et §1.2, T-022)
+> Statut : **v0.6 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Palette des graphiques et fonds de badges validés le 2026-12-23 (§1.1 et §1.2, T-022)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
@@ -23,6 +23,8 @@ Valeurs proposées. Les ratios de contraste ont été **calculés** le 2026-12-1
 | `bg` | Fond de l'application | `#F7F8FA` | `#0B1220` (bleu nuit) |
 | `surface` | Cartes, panneaux, modales | `#FFFFFF` | `#121B2E` |
 | `surface-raised` | Menus, popovers, survol de ligne | `#FFFFFF` + ombre | `#18233A` |
+| `hover` | Survol, élément sélectionné de la navigation, fond des choix segmentés | `#EEF1F6` | `#18233A` |
+| `segment` | Option choisie d'un choix segmenté | `#FFFFFF` | `#2A3857` |
 | `border` | Séparateurs, contours décoratifs | `#E4E7EC` | `#243049` |
 | `border-strong` | Contour des champs de formulaire (≥ 3:1 requis) | `#7D8799` (3,62:1) | `#5E6C8C` (3,27:1) |
 | `text` | Texte principal | `#101828` (16,70:1 sur bg) | `#E6EAF2` (14,25:1 sur surface) |
@@ -41,6 +43,7 @@ Ratios mesurés sur `surface` sauf mention contraire. Tous les textes atteignent
 
 Notes :
 
+- `hover` et `segment` viennent de la maquette validée ; ils ont été ajoutés à ce tableau le 2026-12-23 (T-101).
 - `border` (1,47:1 clair / 1,85:1 sombre) est **réservé aux séparateurs décoratifs** ; un champ de formulaire utilise toujours `border-strong` (WCAG 1.4.11).
 - En sombre, `primary` est éclairci et le texte posé dessus devient foncé : c'est volontaire pour conserver le contraste.
 - Les couleurs sémantiques ne portent **jamais seules** une information : elles sont toujours accompagnées d'un texte ou d'une icône (daltonisme).
@@ -246,6 +249,8 @@ Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-
 - Trois choix : Clair, Sombre, Système (défaut).
 - Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash. Le script lit une copie technique du choix dans `localStorage` ; IndexedDB reste la source de vérité ([ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée), point 5).
 - Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`. Tailwind CSS (retenu, T-024) est configuré pour lire ces variables.
+- Code : `src/styles/tokens.css` (toutes les valeurs ; celles de Tailwind par défaut sont effacées), `src/lib/theme.ts` et le script de `index.html`, qui utilisent la même clé `subscription-tracker:theme`.
+- Tant qu'IndexedDB n'est pas en place (T-120), le choix n'est gardé que dans `localStorage`.
 
 ## 9. Gouvernance
 
