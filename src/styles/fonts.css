@@ -1,0 +1,19 @@
+/* Inter 4.1, sous-ensemble latin et symboles monétaires, graisses 400 à 600.
+   Origine et licence : src/assets/fonts/inter/, DESIGN_SYSTEM.md §2. */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter/inter-variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Arial mise aux proportions d'Inter, pour que le texte ne bouge pas quand Inter arrive. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}

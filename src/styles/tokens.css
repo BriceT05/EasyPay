@@ -27,7 +27,7 @@
   --color-danger-soft: color-mix(in srgb, var(--color-danger) 4%, var(--color-surface));
 
   --font-*: initial;
-  --font-sans: system-ui, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
 
   --text-*: initial;
   --text-display: 2.25rem;

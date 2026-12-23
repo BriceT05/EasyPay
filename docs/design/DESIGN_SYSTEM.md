@@ -76,6 +76,12 @@ Six couleurs catégorielles, dans un ordre fixe. Valeurs validées par le Produc
 | Police | **Inter**, auto-hébergée — **approuvée** (D-10, 2026-12-20, [ARCHITECTURE.md §10.10](../technical/ARCHITECTURE.md#1010-d-10--police-de-caractères--approuvée)) ; licence SIL OFL 1.1 conservée avec les fichiers ; version variable en WOFF2. Raisons : excellente lisibilité aux petites tailles, chiffres tabulaires (`font-variant-numeric: tabular-nums`), large couverture de langues. Alternative non retenue : pile système (zéro téléchargement). |
 | Chiffres | Toujours `tabular-nums` pour les montants et les dates. |
 
+**Fichiers** (T-103, 2026-12-23), dans `src/assets/fonts/inter/` :
+
+- `inter-variable.woff2` (71 Ko) : Inter 4.1, tirée de `docs/font-files/InterVariable.woff2` du dépôt officiel `rsms/inter`, étiquette `v4.1` (SHA-256 `693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3`), puis réduite avec fonttools : graisses 400 à 600, taille optique fixée à 14, latin, latin étendu et symboles monétaires.
+- `LICENSE.txt` : licence SIL OFL 1.1 d'origine. Elle ne déclare aucun nom réservé : la version réduite peut garder le nom « Inter ». Les mentions de droits et de licence sont aussi conservées dans le fichier de police.
+- La police de repli (Arial) est mise aux proportions d'Inter, pour limiter le décalage du texte pendant le chargement. Sur un appareil sans Arial, `system-ui` prend le relais, sans cet ajustement.
+
 Échelle (rem, base 16 px) :
 
 | Token | Taille / interligne | Graisse | Usage |
