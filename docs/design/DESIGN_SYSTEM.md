@@ -1,12 +1,12 @@
 # Design system — EasyPay
 
-> Statut : **Proposition v0.3 — à valider en phase 3 avec maquettes** (la police, D-10, est approuvée ; le reste du document reste une proposition)
+> Statut : **Proposition v0.4 — à valider en phase 3 avec maquettes** (la police, D-10, est approuvée ; le reste du document reste une proposition)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [ARCHITECTURE.md](../technical/ARCHITECTURE.md)
 
 ## 0. Principes
 
-1. **Chaque élément a une fonction.** Pas de décoration gratuite : pas de dégradés de fond, pas de glassmorphism, pas d'animation décorative, pas d'illustration générique.
+1. **Chaque élément a une fonction.** Pas de décoration gratuite : pas de dégradés de fond, pas de glassmorphism, pas d'illustration générique. Les animations sont soignées et fluides, et chacune montre un changement (§5).
 2. **Les chiffres sont le contenu principal.** La typographie des montants (chiffres tabulaires, alignement, hiérarchie) prime sur tout le reste.
 3. **Un seul système, deux thèmes.** Les composants ne référencent que des **tokens sémantiques** (`--color-surface`, jamais `#FFFFFF`). Changer de thème = changer les valeurs des tokens, rien d'autre.
 4. **Sobriété assumée.** Une couleur d'accent, utilisée avec parcimonie pour l'action principale et l'état sélectionné.
@@ -94,10 +94,34 @@ En sombre, l'élévation est exprimée par une **surface plus claire** (`surface
 
 ## 5. Mouvement
 
-- Durées : `fast 120 ms` (survol, pression), `base 200 ms` (ouverture menu/modale).
-- Courbe : `cubic-bezier(0.2, 0, 0, 1)`.
-- Uniquement pour expliquer un changement d'état (apparition, fermeture). **Aucune animation décorative.**
-- `prefers-reduced-motion: reduce` → transitions supprimées ou réduites à un fondu.
+> Révisé le 2026-12-23 : le Product Owner demande des animations « fluides », « jolies » et « modernes ». Valeurs proposées, à valider avec la [maquette](mockups/index.html).
+
+**Règle** : une animation répond à une action ou montre ce qui a changé. Une seule séquence se joue sans action : la mise en place de la ligne de temps à l'ouverture.
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Entrées, réponses à une action |
+| `ease-move` | `cubic-bezier(0.77, 0, 0.175, 1)` | Changement de thème |
+| `ease-sheet` | `cubic-bezier(0.32, 0.72, 0, 1)` | Panneaux |
+| `press` | 160 ms | Pression, survol, couleurs |
+| `base` | 260 ms | Choix segmentés, changement de section, fermeture d'un panneau |
+| `panel` | 420 ms | Ouverture d'un panneau, changement de devise |
+| `data` | 520 à 620 ms | Chiffres, barres et ligne de temps qui changent de valeur |
+
+| Élément | Comportement |
+|---|---|
+| Montants | Les chiffres défilent vers leur nouvelle valeur quand l'utilisateur la fait changer. Jamais de compteur qui part de zéro au chargement. |
+| Ligne de temps, barres | Se déplacent de l'ancienne valeur à la nouvelle. |
+| Liste | Les lignes glissent vers leur nouvelle place après un tri ou un filtre. Pas d'animation pendant la saisie d'une recherche. |
+| Sections | Léger glissement dans le sens de la navigation ; immédiat au clavier. |
+| Panneau | Entre par la droite sur grand écran, par le bas sur mobile, où il se ferme aussi en le faisant glisser. |
+| Notification | Entre et sort par le bas ; un anneau montre les 5 secondes d'annulation. |
+| Thème | Le nouveau thème se révèle depuis le bouton utilisé. |
+
+- Animer surtout `transform` et `opacity`. Jamais de courbe `ease-in` ni de `transition: all`.
+- Une animation ne bloque jamais une action.
+- `prefers-reduced-motion: reduce` : tous les déplacements sont supprimés, les changements deviennent immédiats.
+- Réalisé en CSS et avec les API du navigateur, **sans bibliothèque d'animation**. Un navigateur sans View Transitions change de section et de thème immédiatement.
 
 ## 6. Composants
 
@@ -196,3 +220,15 @@ Une seule bibliothèque : **Lucide** (retenue, T-024). Trait 1,5–2 px, tailles
 - Toute nouvelle couleur, taille ou espacement passe par un token documenté ici.
 - Valeurs « en dur » dans les composants interdites (règle de lint à mettre en place si possible).
 - Version de ce document incrémentée à chaque changement de token.
+
+## 10. Propositions de la maquette à valider
+
+La [maquette interactive](mockups/index.html) (T-021) s'écarte des sections précédentes sur ces points. Ils ne sont **pas approuvés** ; les sections concernées seront mises à jour après la réponse du Product Owner.
+
+| Sujet | Règle actuelle | Proposition de la maquette |
+|---|---|---|
+| Panneau du total | Carte `surface`, rayon 12 px (§6.3) | Panneau sombre dans les deux thèmes, rayon 18 à 20 px, avec la ligne de temps des 30 prochains jours |
+| Montant principal | `display` 2,25 rem (§2) | 3,5 rem sur grand écran, 2,625 rem sur mobile |
+| Formulaire et détail | Modale centrée sur grand écran (§6.5) | Panneau latéral droit |
+| Boutons | 40 px par défaut (§6.1) | 44 px |
+| Fonds de badges | Non définis (§1.1) | Couleur du badge à 9 % (7 % pour « En pause », 10 % pour « Annulé ») |

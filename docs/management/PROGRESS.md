@@ -8,10 +8,32 @@
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
 | 2 — Revue et décisions | ✅ **Terminée** le 2026-12-23 : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; filtre par suivi de la liste (suivis par défaut) approuvé et documenté le 2026-12-21 ; valeurs par défaut à la création (`active`, suivi) approuvées et documentées le 2026-12-21 ; calcul des totaux par devise (point 1 de D-08) approuvé et documenté le 2026-12-21 ; valeurs intermédiaires en fractions `BigInt` (point 2 de D-08) approuvées et documentées le 2026-12-21 ; table ISO 4217 embarquée (point 3 de D-08) approuvée et documentée le 2026-12-21 ; formatage des montants (point 4 de D-08) approuvé et documenté le 2026-12-21 ; REQUIREMENTS §3.3 harmonisé avec D-08 le 2026-12-23 ; taux de change manuels (point 5 de D-08) approuvés et documentés le 2026-12-23 ; valeurs non monétaires (point 6 de D-08) approuvées et documentées le 2026-12-23 ; contenu de la table ISO 4217 (point 7 de D-08) approuvé et documenté le 2026-12-23 ; mise à jour de cette table (point 8 de D-08) approuvée et documentée le 2026-12-23 ; D-07 entièrement arbitrée le 2026-12-23 (décision par délégation du PO) ; points 1 à 6 de D-05 arbitrés le 2026-12-23 (décision par délégation du PO) ; choix techniques de T-024 et budget NFR-01 arbitrés le 2026-12-23 (décision par délégation du PO) ; points restants de D-06 et D-11 à D-14 et points mineurs de l'audit arbitrés le 2026-12-23 (décision par délégation du PO) ; **clôture demandée par le PO le 2026-12-23** |
-| 3 — Conception | ⬜ Non commencée |
+| 3 — Conception | 🟦 En cours depuis le 2026-12-23 : parcours (T-020) et première maquette interactive (T-021) à valider par le PO |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-23 — Phase 3 : parcours et première maquette (T-020, T-021)
+
+**Demande du Product Owner**
+- Commencer la phase 3, avec un rendu « vraiment joli » et des animations « fluides », « jolies » et « modernes ».
+
+**Réalisé**
+- [USER_FLOWS.md](../design/USER_FLOWS.md) : cinq parcours détaillés, avec leurs cas d'erreur et d'abandon.
+- [Maquette interactive](../design/mockups/index.html) : tableau de bord, abonnements, détail, ajout et modification, calendrier, statistiques, paramètres ; clair et sombre, mobile et grand écran. Fichier HTML autonome, sans dépendance, avec des données fictives. **Ce n'est pas du code applicatif** : rien n'est enregistré.
+- [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) v0.4 : règles de mouvement révisées (§5) et écarts de la maquette à valider (§10). [UI_UX_GUIDELINES.md §9](../design/UI_UX_GUIDELINES.md#9-anti-patterns-interdits) : règle sur les compteurs de montants précisée en conséquence.
+
+**Vérifié dans un navigateur Chromium**
+- Aucun défilement horizontal de page à 320, 375, 768 et 1024 px ; captures relues à 320, 375, 768, 1280 et 1440 px.
+- Contrastes calculés sur les textes affichés, en clair et en sombre : un seul sous 4,5:1 (badge « En pause », 4,46), corrigé à 4,65.
+- Erreurs du formulaire, ajout, suppression annulée, changement de statut et de suivi, fermeture du panneau par glissement (événements simulés), règles de mouvement réduit (forcées dans la page). Aucune erreur dans la console.
+
+**Non vérifié**
+- Firefox, Safari, téléphone réel, lecteur d'écran, audit axe, parcours complet au clavier. La police Inter n'est pas intégrée (T-103) : la maquette l'utilise seulement si elle est installée, sinon la police du système.
+
+**Restent ouverts**
+- Validation des parcours et de la direction visuelle par le PO, puis écrans manquants de T-021.
+- T-013, T-022, T-023 et T-026. **Aucun développement applicatif commencé**.
 
 ### 2026-12-23 — Clôture de la phase 2 (T-010)
 

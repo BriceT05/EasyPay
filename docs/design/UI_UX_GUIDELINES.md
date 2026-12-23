@@ -28,6 +28,8 @@ Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tê
 
 ## 3. Parcours clés (à détailler en phase 3)
 
+Parcours détaillés (T-020), à valider : [USER_FLOWS.md](USER_FLOWS.md).
+
 1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → ajout du premier abonnement → tableau de bord.
 2. **Ajouter un abonnement** : formulaire → validation → toast « Netflix ajouté » → retour à la liste avec l'élément mis en évidence brièvement.
 3. **Vérifier les échéances de la semaine** : tableau de bord → section « Prochains renouvellements ».
@@ -80,4 +82,4 @@ Largeurs de test : 320, 375, 768, 1024, 1440 px. Orientation paysage mobile. Auc
 
 ## 9. Anti-patterns interdits
 
-Dégradés décoratifs, glassmorphism, animations d'entrée en cascade, compteurs animés de montants, grilles de cartes identiques sans raison, boutons surdimensionnés, icônes de styles mélangés, emojis comme icônes d'interface, modales en chaîne, popups au premier chargement, textes « marketing » à l'intérieur de l'application.
+Dégradés décoratifs, glassmorphism, animations d'entrée en cascade, compteurs de montants qui partent de zéro au chargement (les chiffres peuvent défiler quand l'utilisateur change la valeur, [DESIGN_SYSTEM.md §5](DESIGN_SYSTEM.md#5-mouvement)), grilles de cartes identiques sans raison, boutons surdimensionnés, icônes de styles mélangés, emojis comme icônes d'interface, modales en chaîne, popups au premier chargement, textes « marketing » à l'intérieur de l'application.
