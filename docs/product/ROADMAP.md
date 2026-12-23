@@ -1,6 +1,6 @@
 # Feuille de route — EasyPay
 
-> Statut : **Contenu arrêté le 2026-12-23 (décisions restantes prises par délégation du Product Owner) ; revue finale du chef de projet en attente (T-010)**
+> Statut : **Validé par le Product Owner le 2026-12-23 (clôture de la phase 2, T-010)**
 > Dernière mise à jour : 2026-12-23
 > Aucune date n'est fixée : le rythme dépend des validations. Chaque jalon se termine par une revue du Product Owner.
 

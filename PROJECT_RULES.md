@@ -1,6 +1,6 @@
 # Règles du projet — EasyPay
 
-> Dernière mise à jour : 2026-12-23 · Statut : **en vigueur** ; revue finale du chef de projet en attente (T-010)
+> Dernière mise à jour : 2026-12-23 · Statut : **en vigueur**, validé par le Product Owner le 2026-12-23 (T-010)
 
 ## 1. Rôles et responsabilités
 
