@@ -34,7 +34,7 @@
 | T-023 | Critères d'acceptation détaillés par exigence FR-xx du MVP — rédigés le 2026-12-23 ([ACCEPTANCE_CRITERIA.md](../product/ACCEPTANCE_CRITERIA.md)), avec sept règles précisées (V-1 à V-7), **validés par le PO** le même jour | P0 | ✅ |
 | T-024 | Finaliser les choix techniques nécessaires au socle — décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées), §10.5, §10.10 et §10.15) ; les décisions D-01 à D-15 sont inchangées | P0 | ✅ |
 | T-025 | Canal de retours utilisateurs — décidé le 2026-12-23 par délégation du PO : tickets du dépôt GitHub, sans formulaire tiers ni e-mail publié ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) | P1 | ✅ |
-| T-026 | Mention de confidentialité — contenu et emplacement décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) ; texte français validé avec la maquette (T-021) ; **reste à faire** : texte anglais | P1 | ⏸ |
+| T-026 | Mention de confidentialité — contenu et emplacement décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) ; texte français validé avec la maquette (T-021) ; texte anglais proposé le 2026-12-23 ([UI_UX_GUIDELINES.md §6](../design/UI_UX_GUIDELINES.md#6-rédaction-microcopie)), **à valider par le PO** | P1 | 🟦 |
 
 ## Phase 4 — Développement (après validation)
 

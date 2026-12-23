@@ -13,6 +13,15 @@
 
 ## Journal
 
+### 2026-12-23 — Phase 3 : texte anglais de confidentialité (T-026)
+
+**Réalisé**
+- Quatre textes proposés en anglais américain, face au français validé, dans [UI_UX_GUIDELINES.md §6](../design/UI_UX_GUIDELINES.md#6-rédaction-microcopie).
+
+**Vérifié** : le français cité est identique à celui de la maquette ; les quatre points exigés par D-14 sont présents dans les deux langues.
+
+**Non fait** : relecture par une personne de langue maternelle anglaise ; relecture juridique.
+
 ### 2026-12-23 — Phase 3 : couleurs des graphiques et des badges (T-022)
 
 **Réalisé**

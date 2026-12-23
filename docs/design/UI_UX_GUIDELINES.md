@@ -63,6 +63,19 @@ Parcours détaillés (T-020), validés le 2026-12-23 : [USER_FLOWS.md](USER_FLOW
 - Pas de texte de remplissage, pas de lorem ipsum dans les maquettes livrées.
 - Terminologie fixe : *abonnement*, *renouvellement*, *prochaine échéance*, *cycle de facturation*, *coût mensuel estimé*.
 
+### Textes de confidentialité (T-026)
+
+Contenu fixé par [ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée). Le français est validé avec la maquette ; l'anglais, proposé le 2026-12-23, est **à valider par le Product Owner**. Les deux versions sont relues avant le lancement public.
+
+| Emplacement | Français | Anglais |
+|---|---|---|
+| Première visite | Vos données restent sur cet appareil. Aucun compte n'est nécessaire. | Your data stays on this device. No account is needed. |
+| Paramètres, « Sauvegarde » | Vos abonnements sont enregistrés uniquement sur cet appareil. Si vous videz les données du navigateur, ils sont effacés : exportez régulièrement une sauvegarde. | Your subscriptions are stored on this device only. Clearing your browser data erases them, so please export a backup regularly. |
+| Paramètres, « Confidentialité » | Aucun compte, aucune mesure d'audience, aucun suivi. Vos abonnements ne sont pas envoyés à un serveur. Notre hébergeur, Cloudflare, traite les données techniques nécessaires à l'envoi des pages, comme votre adresse IP. | No account, no analytics, no tracking. Your subscriptions are not sent to a server. Our hosting provider, Cloudflare, processes the technical data needed to deliver the pages, such as your IP address. |
+| Paramètres, « Votre avis » | Les messages sont publics, sur GitHub, et demandent un compte GitHub. N'y indiquez aucune information personnelle ou financière. | Messages are public, posted on GitHub, and require a GitHub account. Please do not include any personal or financial information. |
+
+Titres anglais des sections : *Backup*, *Privacy*, *Your feedback*.
+
 ## 7. Accessibilité — check-list par écran
 
 - [ ] Navigation complète au clavier, ordre de tabulation logique, focus toujours visible.
