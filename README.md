@@ -44,7 +44,7 @@ Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
 - pnpm comme gestionnaire de paquets (D-15) ;
 - hébergement sur Cloudflare Pages (D-09).
 
-**Proposés, non approuvés** (à trancher avant le socle de développement, tâche T-024) : Tailwind CSS, shadcn/ui (Radix UI), Lucide, Zod, Recharts, date-fns, `vite-plugin-pwa` pour la PWA exigée par NFR-06, Vitest, Testing Library, Playwright, ESLint et Prettier (ou Biome), bibliothèque i18n. Analyse et alternatives : [ARCHITECTURE.md §3](docs/technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées).
+**Retenus le 2026-12-23** (tâche T-024, par délégation du Product Owner) : Tailwind CSS, Radix UI avec nos propres styles, Lucide, Zod, React Router, `vite-plugin-pwa` pour la PWA exigée par NFR-06, Vitest, Testing Library, Playwright et Biome. Graphiques, calendrier, dates et traductions sont réalisés sans bibliothèque. Analyse et alternatives : [ARCHITECTURE.md §3](docs/technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées).
 
 ## Équipe
 

@@ -13,7 +13,7 @@
 - Dépôt **public** : aucun secret, aucune donnée personnelle.
 - Équipe réduite : la simplicité et la quantité de dépendances comptent autant que la performance.
 
-## 2. Vue d'ensemble proposée
+## 2. Vue d'ensemble
 
 ```
 ┌──────────────────────── Navigateur (PWA) ────────────────────────┐
@@ -40,43 +40,47 @@ Point clé : le **domaine métier est isolé** (fonctions pures, testables sans 
 
 ## 3. Analyse des technologies proposées
 
-**Statut des choix** : ✅ **Retenu** = approuvé par une décision du registre (§10) ; 🟡 **Proposé** = proposition non approuvée, à trancher avant le socle de développement (T-024). Les avis de l'analyse initiale sont conservés dans la colonne « Justification ».
+**Statut des choix** : ✅ **Retenu** = approuvé par une décision du registre (§10), ou décidé le 2026-12-23 par délégation du Product Owner lorsque T-024 est cité ; ➖ **Non retenu** = écarté. Les avis de l'analyse initiale sont conservés dans la colonne « Justification ».
 
 | Techno proposée | Avis | Justification | Alternatives sérieuses |
 |---|---|---|---|
 | **React** | ✅ **Retenu** (D-01) | Écosystème le plus large (accessibilité, graphiques, tests), recrutement facile. | Svelte/SvelteKit (bundle plus léger, écosystème plus petit) ; Vue (équivalent, moins de primitives accessibles prêtes). |
 | **TypeScript** | ✅ **Retenu** (D-01) | Mode `strict` ; types du domaine partagés partout. | — |
 | **Vite** | ✅ **Retenu** (D-01) | SPA statique, build rapide, pas de serveur requis. | **Next.js** : SSR inutile sans backend ni SEO applicatif, ajoute de la complexité. À reconsidérer seulement si un site marketing + backend arrivent dans le même projet. |
-| **Tailwind CSS** | 🟡 **proposé** (non approuvé, T-024), avec conditions | Rapide, cohérent si branché sur **nos tokens** (variables CSS). Risque : classes arbitraires qui contournent le design system → règle de lint. | CSS Modules + variables CSS (zéro dépendance, plus verbeux). |
-| **shadcn/ui** | 🟡 **proposé** (non approuvé, T-024), avec conditions | Ce n'est pas une dépendance mais du code copié, basé sur **Radix UI** (accessibilité solide : focus, clavier, ARIA). **Risque majeur : l'aspect « shadcn par défaut » est exactement l'apparence générique que le PO veut éviter.** Les composants doivent être restylés avec nos tokens. | Radix seul + styles maison ; React Aria (Adobe, accessibilité excellente, plus verbeux) ; Mantine (complet mais style difficile à s'approprier). |
+| **Tailwind CSS** | ✅ **Retenu** (T-024), avec conditions | Rapide, cohérent si branché sur **nos tokens** (variables CSS). Risque : classes arbitraires qui contournent le design system → interdites, par une règle de lint si l'outil le permet, sinon en revue. Version 4, dont le thème est branché sur nos variables CSS. | CSS Modules + variables CSS (zéro dépendance, plus verbeux). |
+| **shadcn/ui** | ➖ **Non retenu** (T-024) | Ce n'est pas une dépendance mais du code copié, basé sur **Radix UI** (accessibilité solide : focus, clavier, ARIA). **Risque majeur : l'aspect « shadcn par défaut » est exactement l'apparence générique que le PO veut éviter.** **Retenu à la place : Radix UI directement**, sans style par défaut, avec nos propres styles et tokens. Un composant n'est ajouté que lorsqu'un écran en a besoin ; les éléments HTML natifs sont préférés quand ils suffisent (par exemple le champ de date). | Radix seul + styles maison (**retenu**) ; React Aria (Adobe, accessibilité excellente, plus verbeux) ; Mantine (complet mais style difficile à s'approprier). |
 | **Zustand** | ✅ **Retenu** (D-03), rôle réduit | Les données vivent dans IndexedDB ; les dupliquer dans un store global crée des incohérences. Recommandation : Zustand **uniquement pour l'état d'interface** (thème, filtres). Les données se lisent via les requêtes réactives de Dexie (`useLiveQuery`). *Analyse initiale : Zustand pouvait s'avérer superflu (React Context suffit pour 2–3 valeurs).* D-03 (§10.3) a depuis retenu Zustand pour l'état d'interface partagé. | React Context ; TanStack Query (pertinent surtout avec une API distante). |
 | **IndexedDB** | ✅ **Retenu** (D-02) | Stockage durable, asynchrone, volumineux. `localStorage` est synchrone, limité, sans schéma. | localStorage (trop limité) ; OPFS + SQLite WASM (puissant, surdimensionné ici). |
 | *(ajout)* **Dexie.js** | ✅ **Retenu** (D-02) | L'API IndexedDB brute est verbeuse et sujette aux erreurs. Dexie apporte versions de schéma, migrations, requêtes réactives. ~30 Ko gzip. | `idb` (plus léger, sans réactivité ni migrations structurées). |
-| *(ajout)* **Zod** | 🟡 **proposé** (non approuvé, T-024) | Validation à chaque frontière : formulaires, **import de fichiers**, données relues depuis IndexedDB. Les types TS sont inférés des schémas. | Valibot (plus léger, API proche). |
-| **Recharts** | 🟡 **proposé** (non approuvé, T-024) | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
-| **date-fns** | 🟡 **proposé** (non approuvé, T-024) | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. | Temporal API (pas encore disponible partout) ; Day.js. |
-| **PWA** | PWA exigée par NFR-06 ; outillage (`vite-plugin-pwa`) 🟡 **proposé** (non approuvé, T-024) | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
+| *(ajout)* **Zod** | ✅ **Retenu** (T-024) | Validation à chaque frontière : formulaires, **import de fichiers**, données relues depuis IndexedDB. Les types TS sont inférés des schémas. Bibliothèque pure, autorisée dans `domain/`. | Valibot (plus léger, API proche). |
+| **Recharts** | ➖ **Non retenu** (T-024) | API React simple. Poids notable (~100 Ko gzip avec d3) → **chargé uniquement sur la page Statistiques** (lazy loading). Accessibilité limitée → alternative textuelle obligatoire. **Retenu à la place : graphiques maison en HTML, CSS et SVG.** Le MVP n'a besoin que de barres horizontales, de classements et de comparaisons (FR-04, FR-50 à FR-52). À réexaminer pour le graphique d'évolution (FR-53, après le MVP). | Chart.js (canvas, léger) ; visx (bas niveau) ; graphiques SVG maison pour 2–3 graphiques simples (zéro dépendance). |
+| **date-fns** | ➖ **Non retenu** (T-024) | Fonctions pures, importables à l'unité. Attention : la logique « jour d'ancrage » (REQUIREMENTS §3.2) reste à écrire et tester nous-mêmes. **Retenu à la place : un petit module de dates civiles dans `domain/`**, testé en premier ; l'affichage passe par `Intl.DateTimeFormat`. | Temporal API (pas encore disponible partout) ; Day.js. |
+| **PWA** | PWA exigée par NFR-06 ; outillage `vite-plugin-pwa` ✅ **Retenu** (T-024) | Installable, hors ligne. Via `vite-plugin-pwa` (Workbox). | — |
+| *(ajout)* **React Router** | ✅ **Retenu** (T-024) | Navigation entre les cinq sections, adresses partageables et bouton retour. Utilisé comme simple bibliothèque côté client, sans son mode framework. | TanStack Router ; routage maison (accessibilité et historique à gérer soi-même). |
+| *(ajout)* **Calendrier** | ✅ **Composant maison** (T-024) | Vue mensuelle en lecture seule (FR-30) et liste (FR-31) : une grille accessible suffit, sans bibliothèque. | FullCalendar, react-day-picker (poids et style à reprendre). |
 | **Vercel** | ➖ Non retenu (D-09 : **Cloudflare Pages**, §10.9) | *Analyse initiale :* déploiement Git simple : chaque push sur `main` peut déclencher un déploiement automatique. Les déploiements de prévisualisation (par branche ou PR) existent mais ne font pas partie du workflow courant, qui se fait directement sur `main`. Pour un site 100 % statique, Netlify et Cloudflare Pages offrent l'équivalent. Choix sans conséquence technique forte (D-09). | Netlify, Cloudflare Pages, GitHub Pages. |
 
-### Outillage complémentaire proposé
+### Outillage complémentaire
 
-Tous les outils de ce tableau sont des **propositions non approuvées**, à trancher avant le socle de développement (T-024). Exception : la **CI GitHub Actions**, qui effectue ses vérifications après les push sur `main`, est confirmée par le Product Owner dans les modalités d'application de D-09 approuvées le 2026-12-21 (§10.9, point 1).
+Outils retenus le 2026-12-23 (T-024, par délégation du Product Owner). La **CI GitHub Actions**, qui effectue ses vérifications après les push sur `main`, était déjà confirmée par le Product Owner dans les modalités d'application de D-09 approuvées le 2026-12-21 (§10.9, point 1).
 
 | Outil | Rôle |
 |---|---|
 | **Vitest** | Tests unitaires (domaine) et de composants. |
 | **Testing Library** | Tests de composants orientés utilisateur. |
 | **Playwright** + **@axe-core/playwright** | Tests de bout en bout et audit d'accessibilité automatisé (clair et sombre, mobile et desktop). |
-| **ESLint + Prettier** (ou Biome) | Qualité et format. |
+| **Biome** | Qualité et format, avec un seul outil. Préféré à ESLint + Prettier : au 2026-12-23, le module d'accessibilité `eslint-plugin-jsx-a11y` (6.10.2) ne déclare pas la prise en charge d'ESLint 10, la version courante, alors que Biome intègre des règles d'accessibilité. |
 | **GitHub Actions** | CI : lint, typecheck, tests, build à chaque push sur `main`. La CI s'exécute après le push : les vérifications lancées localement avant chaque commit restent la première barrière, et un échec de CI se corrige par un nouveau commit. |
-| **Lucide** | Icônes. |
-| Bibliothèque i18n légère (ex. `i18next` ou fichiers de messages typés) | Externalisation des textes (NFR-12). À choisir via T-024 avant le démarrage de la phase 4.0. |
+| **Lucide** | Icônes, importées une par une. |
+| Fichiers de messages typés | Externalisation des textes (NFR-12), sans bibliothèque i18n (§10.5, points 1 et 2). |
+
+**Versions** : Node.js 26 (LTS) et pnpm 12 (§10.15). Les versions exactes des dépendances sont fixées lors de T-100. **Rien n'est installé à ce stade.**
 
 Chaque dépendance sera justifiée dans le message du commit qui l'ajoute et dans le compte rendu de la tâche (voir [PROJECT_RULES.md](../../PROJECT_RULES.md)).
 
 **Revue technique** : le travail courant est commité directement sur `main`. Le chef de projet relit chaque commit à partir de son compte rendu ; une correction se fait par un nouveau commit, sans réécriture de l'historique. Les choix architecturaux majeurs restent soumis à la validation préalable du Product Owner (§10).
 
-## 4. Structure du code proposée
+## 4. Structure du code
 
 ```
 src/
@@ -88,15 +92,16 @@ src/
 ├── data/           # Repository, Dexie, migrations, export/import
 ├── features/       # dashboard/, subscriptions/, calendar/, stats/, settings/
 ├── components/ui/  # Composants du design system (restylés)
+├── assets/fonts/   # Police Inter et sa licence (D-10)
 ├── styles/         # Tokens CSS (clair/sombre), base
-├── i18n/           # Messages
+├── i18n/           # Messages typés, un dossier par langue (fr/, en/)
 └── lib/            # Utilitaires génériques
-tests/e2e/          # Tests de bout en bout (outil proposé : Playwright)
+tests/e2e/          # Tests de bout en bout (Playwright)
 ```
 
 Règle de dépendance : `features → domain, data, components` ; `data → domain` ; `domain → rien`.
 
-`domain → rien` signifie que le domaine ne dépend d'aucune autre couche de l'application (`data/`, `features/`, `components/`, `app/`), ni de React, ni des API du navigateur (D-01). L'utilisation éventuelle de bibliothèques pures dans le domaine (par exemple de validation ou de dates) dépend du choix de ces bibliothèques, encore ouvert (T-024).
+`domain → rien` signifie que le domaine ne dépend d'aucune autre couche de l'application (`data/`, `features/`, `components/`, `app/`), ni de React, ni des API du navigateur (D-01). Une seule bibliothèque pure y est autorisée : Zod, pour les schémas de validation (T-024). Les dates civiles y sont traitées par un module maison.
 
 ## 5. Données
 
@@ -110,7 +115,7 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
   - la suppression d'un abonnement est annulable pendant **5 secondes** (FR-12), puis définitive ; la suppression définitive efface aussi **tout l'historique associé** à cet abonnement, sans donnée historique orpheline ;
   - la suppression totale (FR-62) efface réellement toutes les données locales conservées dans IndexedDB (abonnements, historiques, paramètres et autres données) ; aucun historique ne subsiste.
 - **Schéma versionné** (Dexie `version(n)`) ; chaque migration a un test.
-- **Export JSON** avec `schemaVersion` ; l'import valide les données (bibliothèque de validation proposée : Zod, T-024) et refuse sans rien modifier en cas d'erreur.
+- **Export JSON** avec `schemaVersion` ; l'import valide les données avec Zod et refuse sans rien modifier en cas d'erreur.
 
 ## 6. Sécurité (dans les limites d'une app côté client)
 
@@ -123,9 +128,9 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
 
 ## 7. Performance
 
-- Code splitting par route ; bibliothèques de graphiques (proposition : Recharts) et de calendrier (non choisie) chargées à la demande.
-- Police auto-hébergée, `font-display: swap`, sous-ensemble latin.
-- Budgets vérifiés en CI (taille du bundle) et Lighthouse avant chaque jalon.
+- Code splitting par route ; pages Calendrier et Statistiques chargées à la demande ; aucune bibliothèque de graphiques ni de calendrier (§3).
+- Police auto-hébergée, `font-display: swap`, sous-ensemble défini en §10.10.
+- Budgets vérifiés en CI (JavaScript initial ≤ 200 Ko gzip, NFR-01) et Lighthouse avant chaque jalon.
 
 ## 8. Limites d'une architecture sans backend
 
@@ -564,11 +569,11 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Le dépôt contiendra, lors de l'implémentation, les fichiers de police **et** le texte de leur licence (OFL 1.1), placés ensemble.
   - Les fichiers de police devront être mis en cache par la PWA pour rester disponibles hors ligne (NFR-06).
   - **Aucune police n'est téléchargée ni ajoutée au dépôt à ce stade.**
-- **Points d'implémentation restant à préciser (propositions, non approuvées)** :
-  1. **Format et variantes** : version variable d'Inter ou fichiers statiques par graisse (DESIGN_SYSTEM prévoit 3 graisses : 400, 500, 600).
-  2. **Sous-ensemble de caractères** : §7 propose un sous-ensemble latin ; à vérifier qu'il couvre le français, l'anglais et les symboles monétaires affichés.
-  3. **Stratégie de chargement** : `font-display: swap` (proposé en §7), préchargement éventuel, et pile de polices de repli à définir pour limiter le décalage visuel.
-  4. **Source des fichiers** : distribution officielle d'Inter, version à figer ; emplacement exact des fichiers et de la licence dans le projet.
+- **Points d'implémentation (arbitrés le 2026-12-23, par délégation du Product Owner)** :
+  1. **Format et variantes** : version **variable** d'Inter, en WOFF2, romaine seulement ; un seul fichier couvre les graisses 400, 500 et 600. Pas d'italique au MVP.
+  2. **Sous-ensemble de caractères** : latin, latin étendu et symboles monétaires présents dans Inter. Un symbole absent s'affiche avec la police de repli.
+  3. **Stratégie de chargement** : `font-display: swap`, préchargement du fichier et pile de repli `system-ui, sans-serif`, avec une police de repli ajustée pour limiter le décalage visuel.
+  4. **Source des fichiers** : publication officielle du projet Inter, version figée lors de T-103 ; fichiers et licence ensemble dans `src/assets/fonts/inter/`. Les conditions de la licence sur les fichiers modifiés (sous-ensemble) sont vérifiées dans T-103.
 - **Hors périmètre de cette décision** : l'échelle typographique et les graisses (déjà proposées dans DESIGN_SYSTEM §2), le ton éditorial (D-11) et les décisions D-11 à D-15 (approuvées depuis, §10.11 à §10.15).
 
 ### 10.11 D-11 — Ton rédactionnel : APPROUVÉE
@@ -727,9 +732,9 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - La CI GitHub Actions (§3) et les vérifications locales avant commit utiliseront pnpm.
   - Le contrôle des vulnérabilités des dépendances (§6) se fera avec l'outil d'audit de pnpm.
   - **Aucun `package.json`, aucun `pnpm-lock.yaml`, aucune installation ni configuration de Node.js ou de pnpm n'est faite à ce stade.**
-- **Points restant à décider (propositions, non approuvées)** :
-  1. **Versions de Node.js et de pnpm** et leur mode de fixation (par exemple le champ `packageManager` de `package.json`, un fichier de version de Node.js, le champ `engines`) : à proposer lors de T-100.
-  2. **Empêcher l'usage accidentel de npm ou Yarn** (vérification au moment de l'installation) : à proposer lors de T-100.
+- **Points techniques (arbitrés le 2026-12-23, par délégation du Product Owner)** :
+  1. **Versions** : **Node.js 26** (LTS depuis le 2026-10-28, maintenue jusqu'au 2029-04-30) et **pnpm 12**. La version exacte est fixée lors de T-100 dans le champ `packageManager` de `package.json` pour pnpm et dans un fichier `.node-version` pour Node.js. La prise en charge de ces versions par Cloudflare Pages est vérifiée dans T-102.
+  2. **Usage accidentel de npm ou Yarn** : contrôle déclaré dans `package.json` (`devEngines`), sans dépendance, et refus en CI des fichiers `package-lock.json` et `yarn.lock`. Le comportement réel est vérifié lors de T-100.
   3. **Mention `npm audit` du §6** : corrigée le 2026-12-20 lors de la mise en cohérence finale ; le §6 mentionne désormais `pnpm audit`.
 - **Hors périmètre de cette décision** : l'initialisation technique du projet (phase 4.0), le choix des versions et toute nouvelle dépendance.
 
@@ -740,9 +745,9 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 | Erreurs de calcul (flottants, fins de mois, fuseaux) | Élevé (perte de confiance) | Moyenne | Entiers, dates civiles, tests exhaustifs du domaine écrits en premier. |
 | Perte des données locales | Élevé | Moyenne | `storage.persist()`, rappel d'export, message clair, installation PWA encouragée. |
 | Attente d'utilisateurs de rappels « comme une vraie app » | Moyen | Élevée | Export .ics mis en avant, limites expliquées dans l'interface. |
-| Interface générique (look shadcn par défaut, si shadcn/ui est retenu) | Moyen | Élevée | Tokens propres, maquettes validées avant code, revue design. |
+| Interface générique (composants au style par défaut) | Moyen | Élevée | Tokens propres, maquettes validées avant code, revue design. |
 | Migrations de schéma cassantes | Élevé | Faible | Versionnement Dexie, tests de migration, export avant migration majeure. |
-| Poids du bundle (graphiques, calendrier) | Moyen | Moyenne | Lazy loading, budget en CI. |
+| Poids du bundle | Moyen | Moyenne | Lazy loading, budget en CI. |
 | Monétisation impossible en local-first | Élevé (business) | Certaine | Assumé : Premium lié au backend. |
 | Changement de nom tardif (« EasyPay » nom de travail, D-12) | Moyen (textes, manifeste PWA, domaine, identifiants) | Certaine avant le lancement public | Nouvelle identité recherchée avant le lancement public (T-012) ; textes d'interface centralisés (NFR-12), ce qui limite les remplacements. |
 | Coût de deux langues dès le MVP (D-05) | Moyen (conception, recette, longueur des textes) | Élevée | Traductions centralisées (NFR-12) ; contrôle des textes français et anglais dans la Definition of Done ; maquettes et recette dans les deux langues (§10.5). |

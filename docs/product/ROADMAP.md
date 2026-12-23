@@ -17,7 +17,7 @@
 | **Phase 4.3 — Tableau de bord** | Vue d'ensemble | FR-01 à FR-05 | Recette PO |
 | **Phase 4.4 — Calendrier & rappels** | Anticiper les échéances | FR-30 à FR-32, FR-40 | Recette PO |
 | **Phase 4.5 — Statistiques** | Comprendre ses dépenses | FR-50 à FR-52, séparément par devise (REQUIREMENTS §3.3) | Recette PO |
-| **Phase 4.6 — PWA & finitions** | Installable, hors ligne, audit qualité | NFR-01 à NFR-12 vérifiées (les critères encore ouverts, comme le budget de NFR-01, restent à confirmer), audit accessibilité | **MVP public (bêta)** |
+| **Phase 4.6 — PWA & finitions** | Installable, hors ligne, audit qualité | NFR-01 à NFR-12 vérifiées, audit accessibilité | **MVP public (bêta)** |
 | **Phase 5 — Apprentissage** | Retours utilisateurs | Feedback (canal à définir, T-025), analyse concurrentielle, priorisation | Décision sur le backend |
 | **Phase 6 — Backend (optionnel)** | Comptes, synchronisation, rappels fiables, Premium | Selon décision | — |
 | **Plus tard** | Assistant IA, i18n étendue, partage familial | — | — |

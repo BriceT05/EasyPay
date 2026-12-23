@@ -170,7 +170,7 @@ Règles issues de l'arbitrage C1 de l'audit T-010, approuvé par le PO le 2026-1
 
 | ID | Catégorie | Exigence |
 |---|---|---|
-| NFR-01 | Performance | LCP < 2,5 s et INP < 200 ms sur mobile milieu de gamme en 4G simulée (mesure Lighthouse). JS initial ≤ 200 Ko gzip (budget à confirmer). |
+| NFR-01 | Performance | LCP < 2,5 s et INP < 200 ms sur mobile milieu de gamme en 4G simulée (mesure Lighthouse). JS initial ≤ 200 Ko gzip, hors pages chargées à la demande (budget confirmé le 2026-12-23, vérifié en CI). |
 | NFR-02 | Performance | Fluide avec 500 abonnements (aucune liste ne bloque l'UI > 100 ms). |
 | NFR-03 | Responsive | Utilisable de 320 px à 1920 px de large ; aucun défilement horizontal de page. |
 | NFR-04 | Accessibilité | Conformité visée **WCAG 2.2 niveau AA** : contrastes, navigation clavier complète, focus visible, libellés, alternatives textuelles des graphiques, respect de `prefers-reduced-motion`. |

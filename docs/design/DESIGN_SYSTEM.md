@@ -53,7 +53,7 @@ Notes :
 
 | Élément | Proposition |
 |---|---|
-| Police | **Inter**, auto-hébergée — **approuvée** (D-10, 2026-12-20, [ARCHITECTURE.md §10.10](../technical/ARCHITECTURE.md#1010-d-10--police-de-caractères--approuvée)) ; licence SIL OFL 1.1 conservée avec les fichiers ; format (variable ou statique) à préciser à l'implémentation. Raisons : excellente lisibilité aux petites tailles, chiffres tabulaires (`font-variant-numeric: tabular-nums`), large couverture de langues. Alternative non retenue : pile système (zéro téléchargement). |
+| Police | **Inter**, auto-hébergée — **approuvée** (D-10, 2026-12-20, [ARCHITECTURE.md §10.10](../technical/ARCHITECTURE.md#1010-d-10--police-de-caractères--approuvée)) ; licence SIL OFL 1.1 conservée avec les fichiers ; version variable en WOFF2. Raisons : excellente lisibilité aux petites tailles, chiffres tabulaires (`font-variant-numeric: tabular-nums`), large couverture de langues. Alternative non retenue : pile système (zéro téléchargement). |
 | Chiffres | Toujours `tabular-nums` pour les montants et les dates. |
 
 Échelle (rem, base 16 px) :
@@ -100,7 +100,7 @@ En sombre, l'élévation est exprimée par une **surface plus claire** (`surface
 
 ## 6. Composants
 
-Les composants s'appuient sur des primitives accessibles **restylées avec nos tokens** : l'apparence par défaut de la bibliothèque n'est pas conservée telle quelle. **Proposition** (non approuvée, à trancher avant le socle de développement, T-024) : Radix UI via shadcn/ui — voir [ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées).
+Les composants s'appuient sur des primitives accessibles **restylées avec nos tokens** : l'apparence par défaut de la bibliothèque n'est pas conservée telle quelle. **Choix** (T-024, 2026-12-23) : Radix UI directement, sans shadcn/ui, et éléments HTML natifs quand ils suffisent — voir [ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées).
 
 ### 6.1 Bouton
 
@@ -120,7 +120,7 @@ Bouton icône seul : `aria-label` obligatoire + infobulle.
 - Libellé visible **au-dessus** du champ (pas de placeholder comme libellé).
 - Texte d'aide sous le champ ; erreur sous le champ en `danger` + icône, reliée par `aria-describedby`, `aria-invalid="true"`.
 - Montant : champ texte avec `inputmode="decimal"`, saisie tolérante (« 5 000 », « 5000 », « 12,99 », « 12.99 »), devise sélectionnable à côté.
-- Date : sélecteur accessible + saisie clavier.
+- Date : champ de date natif du navigateur (sélecteur accessible + saisie clavier).
 - **Règle de validation** (approuvée par le Product Owner le 2026-12-21 ; même règle dans [UI_UX_GUIDELINES.md §4](UI_UX_GUIDELINES.md#4-formulaires)) :
 
    1. La validation intervient à la soumission du formulaire.
@@ -178,16 +178,17 @@ Ex. : « Le montant doit être supérieur à 0. » / « Ce fichier n'est pas une
 - Toujours un titre, une légende lisible, et une **alternative textuelle** (tableau de données accessible ou résumé).
 - Pas de graphique 3D, pas de camembert au-delà de 5 parts (préférer barres horizontales).
 - Montants formatés avec la devise.
+- Réalisés en HTML, CSS et SVG, sans bibliothèque ; barres horizontales par défaut (T-024).
 
 ## 7. Iconographie
 
-Une seule bibliothèque : **Lucide** (proposition non approuvée, à trancher avant le socle, T-024 ; cohérente avec shadcn/ui). Trait 1,5–2 px, tailles 16/20/24 px. Pas de logos de marques tiers dans le MVP (droits d'usage) — utiliser l'initiale du service sur pastille neutre.
+Une seule bibliothèque : **Lucide** (retenue, T-024). Trait 1,5–2 px, tailles 16/20/24 px. Pas de logos de marques tiers dans le MVP (droits d'usage) — utiliser l'initiale du service sur pastille neutre.
 
 ## 8. Thème
 
 - Trois choix : Clair, Sombre, Système (défaut).
 - Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash. Le script lit une copie technique du choix dans `localStorage` ; IndexedDB reste la source de vérité ([ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée), point 5).
-- Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`. Si Tailwind CSS est retenu (proposition, T-024), il est configuré pour lire ces variables.
+- Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`. Tailwind CSS (retenu, T-024) est configuré pour lire ces variables.
 
 ## 9. Gouvernance
 
