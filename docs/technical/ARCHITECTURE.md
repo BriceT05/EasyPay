@@ -485,7 +485,7 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   3. **Procédure** : la table est modifiée dans un **commit dédié**, qui indique la date de la liste consultée, puis diffusée avec une nouvelle version de l'application.
   4. **Monnaie retirée de la norme** : elle n'est **jamais supprimée** de la table, mais **marquée comme retirée**. Elle n'est plus proposée pour un nouvel abonnement ; les abonnements existants restent lisibles, comptés dans les totaux et importables.
   5. **Changement du nombre de décimales d'une monnaie** : il n'est **jamais appliqué sans traitement prévu pour les montants déjà enregistrés**, dont la valeur serait sinon mal interprétée. Ce cas est soumis au Product Owner avant toute modification.
-- **Points techniques restant à décider (propositions, non approuvées)** :
+- **Points techniques (tous arbitrés)** :
   1. **Ce qu'est « le résultat final » pour un total** : **arbitré le 2026-12-21**, voir le calcul des totaux par devise ci-dessus (somme des valeurs exactes, arrondi Half Even une seule fois ; écart possible et accepté avec la somme des montants affichés).
   2. **Représentation des valeurs intermédiaires** : **arbitré le 2026-12-21**, voir la représentation des valeurs intermédiaires ci-dessus (fractions exactes en `BigInt`, sans bibliothèque supplémentaire).
   3. **Source du nombre de décimales par devise** : **arbitré le 2026-12-21**, voir la source du nombre de décimales par devise ci-dessus (table ISO 4217 embarquée).
