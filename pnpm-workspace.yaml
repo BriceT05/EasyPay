@@ -1,0 +1,2 @@
+# Versions exactes dans package.json ; pnpm-lock.yaml verrouille aussi les dépendances indirectes.
+savePrefix: ""

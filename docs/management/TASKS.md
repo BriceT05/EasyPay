@@ -40,7 +40,7 @@
 
 | ID | Tâche | Exigences | Prio | Statut |
 |---|---|---|---|---|
-| T-100 | Socle : Vite + TS strict (D-01), lint, format, tests unitaires et de bout en bout, CI — avec pnpm (D-15) ; CI GitHub Actions (modalités de D-09, §10.9 point 1) ; infrastructure de traduction français/anglais (D-05, modalité approuvée le 2026-12-21 ; fichiers de messages typés, sans bibliothèque) ; autres outils retenus dans T-024 (Vitest, Testing Library, Playwright, Biome) ; Node.js 26 et pnpm 12, versions exactes à fixer dans cette tâche | NFR-10 | P0 | ⏸ |
+| T-100 | Socle : Vite + TS strict (D-01), lint, format, tests unitaires et de bout en bout, CI — avec pnpm (D-15) ; CI GitHub Actions (modalités de D-09, §10.9 point 1) ; infrastructure de traduction français/anglais (D-05, modalité approuvée le 2026-12-21 ; fichiers de messages typés, sans bibliothèque) ; autres outils retenus dans T-024 (Vitest, Testing Library, Playwright, Biome) ; Node.js 26 et pnpm 12, versions exactes fixées : 26.15.1 et 12.30.1 (2026-12-23) | NFR-10 | P0 | ✅ |
 | T-101 | Tokens CSS clair/sombre + bascule de thème sans flash | NFR-05, FR-63 | P0 | ⏸ |
 | T-102 | Déploiement sur Cloudflare Pages depuis `main` (D-09) : intégration Git native, `main` en production, sans prévisualisation ; en-têtes de sécurité (CSP), routage SPA, cache PWA et limites de l'offre gratuite à préciser lors de la configuration réelle | NFR-07 | P0 | ⏸ |
 | T-103 | Intégration de la police Inter auto-hébergée (D-10), fichiers accompagnés de la licence SIL OFL 1.1 | — | P1 | ⏸ |

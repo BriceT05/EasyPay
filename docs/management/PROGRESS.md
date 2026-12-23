@@ -9,9 +9,25 @@
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
 | 2 — Revue et décisions | ✅ **Terminée** le 2026-12-23 : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; filtre par suivi de la liste (suivis par défaut) approuvé et documenté le 2026-12-21 ; valeurs par défaut à la création (`active`, suivi) approuvées et documentées le 2026-12-21 ; calcul des totaux par devise (point 1 de D-08) approuvé et documenté le 2026-12-21 ; valeurs intermédiaires en fractions `BigInt` (point 2 de D-08) approuvées et documentées le 2026-12-21 ; table ISO 4217 embarquée (point 3 de D-08) approuvée et documentée le 2026-12-21 ; formatage des montants (point 4 de D-08) approuvé et documenté le 2026-12-21 ; REQUIREMENTS §3.3 harmonisé avec D-08 le 2026-12-23 ; taux de change manuels (point 5 de D-08) approuvés et documentés le 2026-12-23 ; valeurs non monétaires (point 6 de D-08) approuvées et documentées le 2026-12-23 ; contenu de la table ISO 4217 (point 7 de D-08) approuvé et documenté le 2026-12-23 ; mise à jour de cette table (point 8 de D-08) approuvée et documentée le 2026-12-23 ; D-07 entièrement arbitrée le 2026-12-23 (décision par délégation du PO) ; points 1 à 6 de D-05 arbitrés le 2026-12-23 (décision par délégation du PO) ; choix techniques de T-024 et budget NFR-01 arbitrés le 2026-12-23 (décision par délégation du PO) ; points restants de D-06 et D-11 à D-14 et points mineurs de l'audit arbitrés le 2026-12-23 (décision par délégation du PO) ; **clôture demandée par le PO le 2026-12-23** |
 | 3 — Conception | ✅ **Terminée** le 2026-12-23 : parcours, maquette, critères d'acceptation, couleurs, textes de confidentialité et analyse concurrentielle validés par le PO ; entretiens (T-014) reportés pendant la phase 4 |
-| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0, socle (T-100) |
+| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) en place le même jour |
 
 ## Journal
+
+### 2026-12-23 — Phase 4.0 : socle technique (T-100)
+
+**Réalisé**
+- Projet React, TypeScript strict et Vite, avec pnpm. Une seule page provisoire, sans fonctionnalité ni style.
+- Traductions français/anglais : fichiers typés, langue et format régional choisis selon le navigateur, pluriels. Une clé absente ou en trop bloque la compilation.
+- Contrôles : Biome, Vitest, Testing Library, Playwright avec axe, budget de JavaScript (NFR-01).
+- CI GitHub Actions à chaque push sur `main` : lecture seule, actions figées par empreinte, `pnpm audit`, refus des fichiers de npm et Yarn.
+- npm et une autre version de Node.js sont refusés, comportement vérifié localement (D-15).
+- Icône d'onglet provisoire (carré bleu uni), en attendant l'identité définitive (D-12, T-012).
+
+**Mesuré** : JavaScript initial de 68 Ko gzip, pour une limite de 200 Ko.
+
+**Restent ouverts**
+- Choix de la langue dans les paramètres et sa conservation (T-201) ; thèmes et tokens (T-101) ; mise en ligne (T-102) ; police (T-103).
+- Dependabot, cité dans ARCHITECTURE §6, n'est pas configuré : ses mises à jour passent par des branches et des Pull Requests, absentes du workflow actuel. À trancher par le PO. `pnpm audit` s'exécute déjà en CI.
 
 ### 2026-12-23 — Clôture de la phase 3, début de la phase 4
 

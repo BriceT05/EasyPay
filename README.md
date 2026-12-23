@@ -1,6 +1,6 @@
 # EasyPay
 
-> **Statut : phase 3 (conception) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15, les parcours, la maquette et les critères d'acceptation sont validés. La phase 4 (développement) commence par le socle technique (T-100), sans fonctionnalité visible.
+> **Statut : phase 3 (conception) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15, les parcours, la maquette et les critères d'acceptation sont validés. La phase 4 (développement) est en cours : le socle technique (T-100) est en place, sans fonctionnalité visible.
 
 EasyPay (**nom de travail provisoire** : il ne sera pas retenu comme nom public définitif, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
 
@@ -36,6 +36,19 @@ Détail : [docs/product/REQUIREMENTS.md](docs/product/REQUIREMENTS.md).
 | [docs/technical/ARCHITECTURE.md](docs/technical/ARCHITECTURE.md) | Architecture, limites sans backend, registre des décisions techniques (D-01 à D-15 approuvées) |
 | [docs/management/TASKS.md](docs/management/TASKS.md) | Tâches par priorité |
 | [docs/management/PROGRESS.md](docs/management/PROGRESS.md) | Journal d'avancement |
+
+## Développement
+
+Prérequis : **Node.js 26.15.1** (fichier `.node-version`) et **pnpm 12.30.1** (champ `packageManager`). npm et Yarn sont refusés (D-15).
+
+| Commande | Rôle |
+|---|---|
+| `pnpm install` | Installe les dépendances |
+| `pnpm dev` | Lance l'application en local |
+| `pnpm format` | Corrige la mise en forme du code |
+| `pnpm check` | Lance tous les contrôles exigés avant un commit : lint, types, tests, build, taille du JavaScript, tests dans le navigateur |
+
+Avant le premier `pnpm check`, installer le navigateur de test : `pnpm exec playwright install --only-shell chromium`. À défaut, la variable d'environnement `PLAYWRIGHT_CHANNEL=chrome` utilise le Chrome déjà installé.
 
 ## Choix techniques
 

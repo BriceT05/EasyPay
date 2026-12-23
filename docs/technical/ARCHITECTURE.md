@@ -74,7 +74,7 @@ Outils retenus le 2026-12-23 (T-024, par délégation du Product Owner). La **CI
 | **Lucide** | Icônes, importées une par une. |
 | Fichiers de messages typés | Externalisation des textes (NFR-12), sans bibliothèque i18n (§10.5, points 1 et 2). |
 
-**Versions** : Node.js 26 (LTS) et pnpm 12 (§10.15). Les versions exactes des dépendances sont fixées lors de T-100. **Rien n'est installé à ce stade.**
+**Versions** : Node.js 26 (LTS) et pnpm 12 (§10.15). Versions exactes fixées par T-100 le 2026-12-23 : Node.js 26.15.1 (`.node-version`), pnpm 12.30.1 et chaque dépendance (`package.json`, `pnpm-lock.yaml`). Seules les dépendances utiles au socle sont installées ; les autres outils retenus (Tailwind CSS, Radix UI, Lucide, Zod, React Router, Dexie, Zustand, `vite-plugin-pwa`) le seront avec la première tâche qui en a besoin.
 
 Chaque dépendance sera justifiée dans le message du commit qui l'ajoute et dans le compte rendu de la tâche (voir [PROJECT_RULES.md](../../PROJECT_RULES.md)).
 
