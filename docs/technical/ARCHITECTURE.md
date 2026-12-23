@@ -292,15 +292,18 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
 - **Modalité d'application approuvée** (approuvée par le Product Owner le 2026-12-21, option A ; elle fixe le calendrier de mise en place sans modifier les principes ci-dessus) :
   - L'**infrastructure de traduction français/anglais est mise en place dès la phase 4.0** (socle, T-100).
   - Elle est **disponible avant le développement des fonctionnalités applicatives** ; chaque fonctionnalité livre ensuite ses textes en français et en anglais.
-  - Le **choix de la bibliothèque** et les **détails techniques** (points 1 à 6 ci-dessous) restent soumis à T-024 et ne sont pas tranchés par cette modalité.
+  - Le **choix de la bibliothèque** et les **détails techniques** (points 1 à 6 ci-dessous) n'étaient pas tranchés par cette modalité ; ils l'ont été le 2026-12-23.
   - La mise en œuvre fonctionnelle de FR-64 et NFR-12 (choix de la langue dans les paramètres, conservation du choix, formats régionaux) reste couverte par T-201.
-- **Points restant à décider (propositions, non approuvées)** :
-  1. **Bibliothèque i18n** : `i18next` (avec son intégration React) ou de simples fichiers de messages typés sans dépendance (§3, « Outillage complémentaire proposé »). Choix à valider avant la phase 4.0.
-  2. **Organisation des fichiers de traduction** : par exemple un fichier par langue dans `i18n/` (§4), éventuellement découpé par fonctionnalité. À valider.
-  3. **Langue au premier lancement** : par exemple la langue du navigateur si elle est le français ou l'anglais, sinon une langue par défaut à désigner par le PO.
-  4. **Format régional** : suivre la langue choisie, ou permettre de le choisir séparément (FR-64 mentionne « format régional » ; exemple : français avec conventions du Sénégal ou de la France). À valider.
-  5. **Mécanisme de conservation du choix** : lecture du paramètre au démarrage sans afficher brièvement la mauvaise langue (le stockage IndexedDB étant asynchrone). À traiter en conception technique.
-  6. **Repli en cas de traduction manquante** : langue de repli à désigner.
+- **Points techniques (arbitrés le 2026-12-23, par délégation du Product Owner)** ; ils précisent l'application de D-05 sans la modifier :
+  1. **Bibliothèque i18n : aucune.** Des fichiers de messages typés en TypeScript suffisent pour deux langues. Le français sert de référence des clés : une clé absente en anglais provoque une erreur de compilation, donc avant le commit. Les pluriels utilisent `Intl.PluralRules`. `i18next` sera réexaminé si le nombre de langues ou la complexité des messages augmente nettement.
+  2. **Organisation des fichiers** : un dossier par langue dans `i18n/` (`fr/`, `en/`), avec un fichier par fonctionnalité et un fichier commun. Les deux langues sont incluses dans l'application, donc disponibles hors ligne.
+  3. **Langue au premier lancement** : la première langue des préférences du navigateur qui est le français ou l'anglais, toutes variantes régionales comprises ; sinon l'**anglais**. Le choix fait ensuite dans les paramètres prime toujours.
+  4. **Format régional** : il suit la langue choisie, sans réglage séparé au MVP. Si le navigateur déclare une variante régionale de cette langue (par exemple `fr-SN`), elle est utilisée ; sinon `fr-FR` ou `en-US`. Le format ne change jamais le montant, la devise ni le nombre de décimales (D-04, D-08).
+  5. **Conservation du choix, sans affichage de la mauvaise langue** : IndexedDB reste la **source de vérité** (D-02). Une **copie technique** de la langue et du thème, et d'eux seuls, est gardée dans `localStorage` pour être lue avant le premier rendu.
+     - En cas d'écart, la valeur d'IndexedDB l'emporte et la copie est corrigée.
+     - Aucune donnée d'abonnement n'y est placée. La suppression totale (FR-62) efface aussi cette copie.
+     - Le script de thème exécuté avant le rendu est autorisé par un hash dans la Content Security Policy (§6).
+  6. **Repli** : au MVP, une traduction manquante est bloquée à la compilation (point 1). Si une autre langue est ajoutée, le repli est l'**anglais**. Une clé technique n'est jamais affichée à l'utilisateur.
 - **Hors périmètre de cette décision** : les langues autres que le français et l'anglais, la traduction des données saisies par l'utilisateur (noms d'abonnements, notes) et les décisions D-06 à D-15 (approuvées depuis, §10.6 à §10.15).
 
 ### 10.6 D-06 — Modèle économique Premium : APPROUVÉE

@@ -11,7 +11,7 @@
 | **Phase 1 — Cadrage** | Audit, documentation de référence | Documents de ce dépôt | Validation PO + PM |
 | **Phase 2 — Revue** | Arbitrer les décisions en attente | Décisions D-01…D-15 tranchées dans [ARCHITECTURE.md](../technical/ARCHITECTURE.md) | Toutes les décisions bloquantes tranchées |
 | **Phase 3 — Conception** | Parcours, maquettes, critères d'acceptation | Parcours utilisateurs, maquettes clair/sombre (mobile + desktop), architecture finalisée | Maquettes validées |
-| **Phase 4.0 — Socle** | Projet initialisé, outillé, sans fonctionnalité | Squelette Vite/TS, lint, tests, CI, tokens de design, thème clair/sombre (FR-63), infrastructure de traduction français/anglais (D-05, bibliothèque selon T-024), déploiement de production sur Cloudflare Pages depuis `main` (D-09, sans prévisualisation) | CI verte, page vide déployée |
+| **Phase 4.0 — Socle** | Projet initialisé, outillé, sans fonctionnalité | Squelette Vite/TS, lint, tests, CI, tokens de design, thème clair/sombre (FR-63), infrastructure de traduction français/anglais (D-05, fichiers typés sans bibliothèque), déploiement de production sur Cloudflare Pages depuis `main` (D-09, sans prévisualisation) | CI verte, page vide déployée |
 | **Phase 4.1 — Cœur métier** | Calculs fiables | Module `domain` (normalisation, échéances, devises) testé à 100 % des règles | Tous les cas de REQUIREMENTS §3 passent |
 | **Phase 4.2 — Gestion** | CRUD abonnements + stockage | FR-10 à FR-15, persistance IndexedDB (dont l'historique des prix et statuts, REQUIREMENTS §1.1), export/import (FR-60/61), suppression totale (FR-62), rappel de sauvegarde (FR-65) | Recette PO |
 | **Phase 4.3 — Tableau de bord** | Vue d'ensemble | FR-01 à FR-05 | Recette PO |
@@ -22,7 +22,7 @@
 | **Phase 6 — Backend (optionnel)** | Comptes, synchronisation, rappels fiables, Premium | Selon décision | — |
 | **Plus tard** | Assistant IA, i18n étendue, partage familial | — | — |
 
-**Transversal — FR-64 et NFR-12 (français et anglais, D-05)** : chaque phase 4.x livre ses textes d'interface dans les deux langues. L'infrastructure de traduction est mise en place dès la phase 4.0, avant le développement des fonctionnalités (décision du PO du 2026-12-21, [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée)) ; la bibliothèque reste à choisir (T-024). La mise en œuvre fonctionnelle du choix de la langue (FR-64) relève de T-201.
+**Transversal — FR-64 et NFR-12 (français et anglais, D-05)** : chaque phase 4.x livre ses textes d'interface dans les deux langues. L'infrastructure de traduction est mise en place dès la phase 4.0, avant le développement des fonctionnalités (décision du PO du 2026-12-21, [ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée)) ; elle repose sur des fichiers de messages typés, sans bibliothèque (décision du 2026-12-23). La mise en œuvre fonctionnelle du choix de la langue (FR-64) relève de T-201.
 
 ## Principes
 

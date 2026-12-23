@@ -186,7 +186,7 @@ Une seule bibliothèque : **Lucide** (proposition non approuvée, à trancher av
 ## 8. Thème
 
 - Trois choix : Clair, Sombre, Système (défaut).
-- Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash.
+- Le choix est appliqué avant le premier rendu (script inline minimal dans `index.html`) pour éviter le flash. Le script lit une copie technique du choix dans `localStorage` ; IndexedDB reste la source de vérité ([ARCHITECTURE.md §10.5](../technical/ARCHITECTURE.md#105-d-05--langues-de-lapplication--approuvée), point 5).
 - Implémentation : variables CSS sur `:root` et `[data-theme="dark"]`. Si Tailwind CSS est retenu (proposition, T-024), il est configuré pour lire ces variables.
 
 ## 9. Gouvernance
