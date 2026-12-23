@@ -29,12 +29,12 @@
 | ID | Tâche | Prio | Statut |
 |---|---|---|---|
 | T-020 | Détailler les parcours utilisateurs (5 parcours de UI_UX §3) — rédigés le 2026-12-23 ([USER_FLOWS.md](../design/USER_FLOWS.md)), **à valider par le PO** | P0 | 🟦 |
-| T-021 | Maquettes mobile + desktop, clair + sombre : tableau de bord, liste, formulaire, calendrier, stats, paramètres — première [maquette interactive](../design/mockups/index.html) le 2026-12-23, **direction visuelle validée par le PO** le même jour ; **reste à faire** : première visite, import et suppression des données, export `.ics`, choix de la langue, cycle personnalisé, statut et notes dans le formulaire, filtre par catégorie | P0 | 🟦 |
+| T-021 | Maquettes mobile + desktop, clair + sombre : tableau de bord, liste, formulaire, calendrier, stats, paramètres — première [maquette interactive](../design/mockups/index.html) le 2026-12-23, **direction visuelle validée par le PO** le même jour ; écrans complétés le même jour (première visite, import, suppression des données, export `.ics`, langue, cycle personnalisé, statut et notes, filtre par catégorie), **à valider par le PO** | P0 | 🟦 |
 | T-022 | Valider palette graphique et variantes « soft » (contrastes) | P1 | ⏸ |
 | T-023 | Critères d'acceptation détaillés par exigence FR-xx du MVP | P0 | ⏸ |
 | T-024 | Finaliser les choix techniques nécessaires au socle — décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §3](../technical/ARCHITECTURE.md#3-analyse-des-technologies-proposées), §10.5, §10.10 et §10.15) ; les décisions D-01 à D-15 sont inchangées | P0 | ✅ |
 | T-025 | Canal de retours utilisateurs — décidé le 2026-12-23 par délégation du PO : tickets du dépôt GitHub, sans formulaire tiers ni e-mail publié ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) | P1 | ✅ |
-| T-026 | Mention de confidentialité — contenu et emplacement décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) ; **reste à faire** : textes français et anglais, avec les maquettes (T-021) | P1 | ⏸ |
+| T-026 | Mention de confidentialité — contenu et emplacement décidés le 2026-12-23 par délégation du PO ([ARCHITECTURE.md §10.14](../technical/ARCHITECTURE.md#1014-d-14--analytics--approuvée)) ; texte français proposé dans la maquette (T-021), à valider ; **reste à faire** : texte anglais | P1 | ⏸ |
 
 ## Phase 4 — Développement (après validation)
 
