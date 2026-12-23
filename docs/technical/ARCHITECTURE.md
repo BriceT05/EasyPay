@@ -364,11 +364,15 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - Ils restent **conservés dans IndexedDB avec leur historique** ; l'exclusion concerne uniquement leur participation à ces indicateurs.
   - Si leur **suivi est réactivé**, ils peuvent réapparaître dans ces indicateurs, sous réserve des autres règles applicables.
   - Cette règle ne modifie pas la règle d'inclusion ci-dessus (FR-03, FR-30 à FR-32, FR-40).
+- **Abonnements en pause ou annulés dans les indicateurs** (décidé par délégation du Product Owner le 2026-12-23, option A ; complète la règle précédente) :
+  - La répartition par catégorie (FR-04) et les statistiques (FR-50 à FR-52) ne retiennent que les abonnements remplissant **simultanément** `status = active` **et** `tracked = true`, comme les dépenses estimées (FR-02).
+  - Les abonnements en pause ou annulés en sont donc exclus, même s'ils sont suivis. Leurs données et leur historique sont conservés ; ils réapparaissent dans ces indicateurs s'ils redeviennent actifs et suivis.
+  - Ainsi, le total de la répartition correspond à la dépense mensuelle affichée, sous réserve de l'arrondi (D-08).
 - **Compteurs du tableau de bord (FR-01)** (approuvé par le Product Owner le 2026-12-21, option A ; arbitre le point ouvert 3) :
   - **Tous les abonnements enregistrés sont comptabilisés**, indépendamment de `tracked`.
   - Le **nombre total** inclut tous les abonnements ; le compteur des **actifs** inclut tous les abonnements `status = active`, celui des abonnements **en pause** tous les `status = paused`, celui des **annulés** tous les `status = cancelled` — suivis ou non.
   - Les compteurs décrivent l'ensemble des abonnements enregistrés et leur statut réel, et non uniquement ceux que l'utilisateur souhaite suivre.
-  - Cette règle est **distincte** des règles d'inclusion ci-dessus : les échéances, le calendrier, l'export `.ics` et les rappels (FR-03, FR-30 à FR-32, FR-40) ne retiennent que les abonnements actifs et suivis ; la répartition par catégorie et les statistiques (FR-04, FR-50 à FR-52) excluent les abonnements non suivis. Ces règles sont inchangées.
+  - Cette règle est **distincte** des règles d'inclusion ci-dessus : les échéances, le calendrier, l'export `.ics` et les rappels (FR-03, FR-30 à FR-32, FR-40) ne retiennent que les abonnements actifs et suivis ; la répartition par catégorie et les statistiques (FR-04, FR-50 à FR-52) ne retiennent également que les abonnements actifs et suivis (décision du 2026-12-23).
 - **Avancement automatique de la date (FR-22)** (approuvé par le Product Owner le 2026-12-21, option B ; arbitre le point ouvert 4) :
   - L'avancement automatique de `nextRenewalDate` dépend **exclusivement du statut réel** (`status`), et non de `tracked`.
   - `status = active` : `nextRenewalDate` avance automatiquement lorsque la date est dépassée, conformément au mécanisme prévu par FR-22.
@@ -392,13 +396,13 @@ L'interface `SubscriptionRepository` permet d'ajouter une implémentation distan
   - **D-04** : les totaux par devise s'appliquent aux seuls abonnements retenus par les règles ci-dessus.
   - **D-05** : les libellés de statut et de suivi sont traduits en français et en anglais.
   - **D-06** : aucun effet ; le suivi n'est pas lié à une offre payante.
-- **Points restant à décider (propositions, non approuvées)** :
+- **Points (tous arbitrés)** :
   1. **Abonnements en pause ou résiliés mais suivis** dans les prochains renouvellements (FR-03), le calendrier (FR-30, FR-31), l'export `.ics` (FR-32) et les rappels (FR-40) : **arbitré le 2026-12-21**, voir la règle d'inclusion approuvée ci-dessus.
-  2. **Abonnements non suivis** dans la répartition par catégorie (FR-04) et les statistiques (FR-50 à FR-52) : **arbitré le 2026-12-21**, voir l'exclusion des abonnements non suivis des indicateurs ci-dessus. (Leur exclusion du calendrier et de l'export `.ics` est également **arbitrée le 2026-12-21**, voir la règle d'inclusion approuvée ci-dessus.)
+  2. **Abonnements non suivis** dans la répartition par catégorie (FR-04) et les statistiques (FR-50 à FR-52) : **arbitré le 2026-12-21**, voir l'exclusion des abonnements non suivis des indicateurs ci-dessus. (Leur exclusion du calendrier et de l'export `.ics` est également **arbitrée le 2026-12-21**, voir la règle d'inclusion approuvée ci-dessus.) Les abonnements en pause ou annulés mais suivis sont **arbitrés le 2026-12-23** : exclus eux aussi.
   3. **Compteurs du tableau de bord (FR-01)** : **arbitré le 2026-12-21**, voir les compteurs du tableau de bord ci-dessus (tous les abonnements comptabilisés, suivis ou non).
   4. **Avancement automatique de la date (FR-22)** pour un abonnement en pause ou résilié : **arbitré le 2026-12-21**, voir l'avancement automatique de la date ci-dessus (seuls les abonnements `status = active` avancent, suivis ou non).
   5. **Filtre par suivi** dans la liste et affichage par défaut des abonnements suivis (`tracked = true`) : **arbitré le 2026-12-21**, voir le filtre par suivi dans la liste ci-dessus (suivis affichés par défaut ; filtres Suivis, Non suivis, Tous).
-  6. **Historique** : principe 4 évoque la conservation de l'historique ; l'historique détaillé des modifications relève de FR-53 (priorité S) et du §5. Aucune règle supplémentaire n'est fixée ici.
+  6. **Historique** : **couvert par l'arbitrage C2** (2026-12-20) : les changements de prix et de statut sont conservés dès le MVP, tant que l'abonnement existe ([REQUIREMENTS.md §1.1](../product/REQUIREMENTS.md#11-historique-et-suppression-des-données)). Le graphique d'évolution (FR-53) est reporté après le MVP.
   7. **Valeurs par défaut à la création** : **arbitré le 2026-12-21**, voir les valeurs par défaut à la création ci-dessus (`status = active`, `tracked = true`).
 - **Hors périmètre de cette décision** : tout champ `archived`, la suppression (FR-12, inchangée) et les décisions D-08 à D-15 (approuvées depuis, §10.8 à §10.15).
 
