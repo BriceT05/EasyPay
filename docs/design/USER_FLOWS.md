@@ -1,6 +1,6 @@
 # Parcours utilisateurs — EasyPay
 
-> Statut : **Proposition — à valider par le Product Owner avec la maquette** (T-020)
+> Statut : **Validé par le Product Owner le 2026-12-23** avec la maquette (T-020)
 > Dernière mise à jour : 2026-12-23
 > Documents liés : [UI_UX_GUIDELINES.md](UI_UX_GUIDELINES.md) · [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · [REQUIREMENTS.md](../product/REQUIREMENTS.md) · [maquette interactive](mockups/index.html)
 

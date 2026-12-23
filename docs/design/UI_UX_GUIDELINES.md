@@ -28,7 +28,7 @@ Action « Ajouter » accessible depuis toutes les sections (bouton dans l'en-tê
 
 ## 3. Parcours clés (à détailler en phase 3)
 
-Parcours détaillés (T-020), à valider : [USER_FLOWS.md](USER_FLOWS.md).
+Parcours détaillés (T-020), validés le 2026-12-23 : [USER_FLOWS.md](USER_FLOWS.md).
 
 1. **Première visite** : écran d'accueil court (1 phrase de valeur + mention « vos données restent sur cet appareil ») → ajout du premier abonnement → tableau de bord.
 2. **Ajouter un abonnement** : formulaire → validation → toast « Netflix ajouté » → retour à la liste avec l'élément mis en évidence brièvement.

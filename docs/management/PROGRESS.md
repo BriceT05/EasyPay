@@ -8,10 +8,19 @@
 |---|---|
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
 | 2 — Revue et décisions | ✅ **Terminée** le 2026-12-23 : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; filtre par suivi de la liste (suivis par défaut) approuvé et documenté le 2026-12-21 ; valeurs par défaut à la création (`active`, suivi) approuvées et documentées le 2026-12-21 ; calcul des totaux par devise (point 1 de D-08) approuvé et documenté le 2026-12-21 ; valeurs intermédiaires en fractions `BigInt` (point 2 de D-08) approuvées et documentées le 2026-12-21 ; table ISO 4217 embarquée (point 3 de D-08) approuvée et documentée le 2026-12-21 ; formatage des montants (point 4 de D-08) approuvé et documenté le 2026-12-21 ; REQUIREMENTS §3.3 harmonisé avec D-08 le 2026-12-23 ; taux de change manuels (point 5 de D-08) approuvés et documentés le 2026-12-23 ; valeurs non monétaires (point 6 de D-08) approuvées et documentées le 2026-12-23 ; contenu de la table ISO 4217 (point 7 de D-08) approuvé et documenté le 2026-12-23 ; mise à jour de cette table (point 8 de D-08) approuvée et documentée le 2026-12-23 ; D-07 entièrement arbitrée le 2026-12-23 (décision par délégation du PO) ; points 1 à 6 de D-05 arbitrés le 2026-12-23 (décision par délégation du PO) ; choix techniques de T-024 et budget NFR-01 arbitrés le 2026-12-23 (décision par délégation du PO) ; points restants de D-06 et D-11 à D-14 et points mineurs de l'audit arbitrés le 2026-12-23 (décision par délégation du PO) ; **clôture demandée par le PO le 2026-12-23** |
-| 3 — Conception | 🟦 En cours depuis le 2026-12-23 : parcours (T-020) et maquette interactive (T-021) en cours ; direction visuelle validée par le PO le 2026-12-23, écrans complétés à valider |
+| 3 — Conception | 🟦 En cours depuis le 2026-12-23 : parcours (T-020) et maquette interactive (T-021) validés par le PO le 2026-12-23 |
 | 4 — Développement | ⬜ Non commencé (aucun code applicatif) |
 
 ## Journal
+
+### 2026-12-23 — Phase 3 : écrans et parcours validés (T-020, T-021)
+
+**Décision du Product Owner**
+- Les écrans ajoutés à la [maquette interactive](../design/mockups/index.html) et les cinq [parcours utilisateurs](../design/USER_FLOWS.md) sont validés. T-020 et T-021 sont terminées.
+- Le texte français de confidentialité, présent dans la maquette, est validé avec elle (T-026) ; le texte anglais reste à rédiger.
+
+**Non couvert par cette validation**
+- Règles de fusion à l'import et fréquence du rappel de sauvegarde (T-023) ; palette des graphiques et fonds de badges (T-022) ; T-013.
 
 ### 2026-12-23 — Phase 3 : écrans de la maquette complétés (T-021, T-026)
 
