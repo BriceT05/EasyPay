@@ -11,17 +11,20 @@ test.use({ locale: 'fr-FR', colorScheme: 'light', serviceWorkers: 'allow' });
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
 
 /**
- * Attend que l'application soit enregistrée sur l'appareil. Une page rechargée pendant l'activation
- * n'est prise en charge qu'au chargement suivant : « controller » ne serait pas un signal fiable.
+ * Attend un service worker actif : tous les fichiers sont alors enregistrés sur l'appareil. Deux
+ * signaux trompent : « controller » manque si la page est rechargée pendant l'activation, et l'état
+ * lu dans WebKit peut rester « activating ».
  */
 const readyForOffline = (page: Page) =>
   expect
     .poll(
       () =>
-        page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state),
+        page.evaluate(async () =>
+          Boolean((await navigator.serviceWorker.getRegistration())?.active),
+        ),
       { timeout: 15_000 },
     )
-    .toBe('activated');
+    .toBe(true);
 
 test('après la première visite, tout fonctionne sans réseau (NFR-06)', async ({
   page,

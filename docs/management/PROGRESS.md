@@ -21,7 +21,7 @@
 - Routage : Cloudflare Pages renvoie `index.html` pour une adresse inconnue. `public/assets/404.html` fait exception pour les fichiers absents, afin que le mode hors ligne n'enregistre pas une page à la place d'un script.
 - Cache : règle par défaut de Cloudflare conservée (vérification à chaque visite), adaptée à `sw.js`. Le service worker évite déjà les téléchargements répétés.
 
-**Test du mode hors ligne corrigé** : il échouait parfois, avec ou sans les en-têtes. Une page rechargée pile pendant l'activation du service worker n'est prise en charge qu'au chargement suivant ; l'application s'ouvre pourtant bien hors ligne. Le test attend maintenant l'activation. Même symptôme que l'échec isolé vu dans WebKit pendant T-171.
+**Test du mode hors ligne corrigé** : il échouait parfois, avec ou sans les en-têtes. Une page rechargée pile pendant l'activation du service worker n'est prise en charge qu'au chargement suivant ; l'application s'ouvre pourtant bien hors ligne. Dans WebKit, l'état lu par la page peut aussi rester « activating ». Le test attend maintenant un service worker actif, puis coupe le réseau.
 
 **Limites de l'offre gratuite** (documentation Cloudflare lue le 2026-12-24) : 500 builds par mois, un à la fois, 20 minutes chacun ; 20 000 fichiers par site, 25 Mio par fichier.
 
