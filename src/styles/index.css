@@ -16,6 +16,11 @@
     color: var(--color-text);
     /* Sans cela, Linux arrondit chaque chiffre au pixel et décale les colonnes de montants. */
     text-rendering: geometricPrecision;
+
+    /* La barre du bas ne doit pas cacher l'élément choisi au clavier. */
+    @media (width < 1024px) {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
   }
 
   :focus-visible {

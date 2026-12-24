@@ -44,11 +44,14 @@ function Sections() {
   useFocusAfterRemoval(state);
   usePersistentStorage(state);
 
-  // Sans attendre la visite, mais après le premier affichage. En cas d'échec, chaque page réessaiera.
+  // Sans attendre la visite, mais après le premier affichage des données, pour ne pas le ralentir.
+  // En cas d'échec, chaque page réessaiera.
+  const isLoading = state.status === 'loading';
   useEffect(() => {
+    if (isLoading) return;
     CalendarPage.preload().catch(() => {});
     StatisticsPage.preload().catch(() => {});
-  }, []);
+  }, [isLoading]);
 
   const subscriptions = state.status === 'ready' ? state.subscriptions : [];
   const unreadable = state.status === 'ready' ? state.unreadable.length : 0;
@@ -185,6 +188,9 @@ function useSectionChange() {
 
   useLayoutEffect(() => {
     document.title = `${pageTitle} – ${messages.common.appName}`;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', messages.common.description);
   }, [pageTitle, messages]);
 
   useLayoutEffect(() => {

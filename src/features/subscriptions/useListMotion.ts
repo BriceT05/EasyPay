@@ -15,9 +15,15 @@ export function useListMotion(listRef: RefObject<HTMLUListElement | null>, query
     previous.current = { tops, query };
     if (!before || before.query !== query || prefersReducedMotion()) return;
 
+    // Hors de l'écran, une animation ne se voit pas mais ralentit une longue liste (NFR-02).
+    const listTop = listRef.current?.getBoundingClientRect().top ?? 0;
+    const isOnScreen = (top: number) => listTop + top > -100 && listTop + top < innerHeight;
+
     for (const item of items) {
       const id = item.dataset.id ?? '';
+      const top = tops.get(id) ?? 0;
       const oldTop = before.tops.get(id);
+      if (!isOnScreen(top) && (oldTop === undefined || !isOnScreen(oldTop))) continue;
       if (oldTop === undefined) {
         item.animate(
           [
@@ -26,11 +32,11 @@ export function useListMotion(listRef: RefObject<HTMLUListElement | null>, query
           ],
           { duration: 260, easing: easing('out') },
         );
-      } else if (oldTop !== item.offsetTop) {
-        item.animate(
-          [{ transform: `translateY(${oldTop - item.offsetTop}px)` }, { transform: 'none' }],
-          { duration: 320, easing: easing('out') },
-        );
+      } else if (oldTop !== top) {
+        item.animate([{ transform: `translateY(${oldTop - top}px)` }, { transform: 'none' }], {
+          duration: 320,
+          easing: easing('out'),
+        });
       }
     }
   });

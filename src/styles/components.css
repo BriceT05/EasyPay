@@ -64,6 +64,12 @@
     }
   }
 
+  /* Hors de l'écran, une ligne n'est pas dessinée : la liste reste fluide (NFR-02). */
+  .list-row {
+    content-visibility: auto;
+    contain-intrinsic-height: auto 4.5rem;
+  }
+
   .collapse-area {
     display: grid;
     grid-template-rows: 0fr;

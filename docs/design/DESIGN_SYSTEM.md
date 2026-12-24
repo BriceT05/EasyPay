@@ -243,7 +243,7 @@ Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-
 
 | Fichier | Usage |
 |---|---|
-| `src/assets/logo.webp` (384 × 321 px, fond transparent) | Interface, en clair comme en sombre |
+| `src/assets/logo.webp` (136 × 114 px, quatre fois la taille affichée, fond transparent) | Interface, en clair comme en sombre |
 | `public/favicon.png` (96 × 96 px) | Icône d'onglet |
 | `public/icon-192.png`, `public/icon-512.png` (fond transparent) | Application installée |
 | `public/icon-maskable-512.png` (fond blanc, marges de sécurité) | Application installée sur Android, découpée selon la forme du téléphone |

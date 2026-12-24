@@ -68,7 +68,7 @@ test('le logo et l’icône d’onglet se chargent', async ({ page, request }) =
   await expect(logo).toBeVisible();
   // Décoratif : le nom de l'application est écrit juste à côté.
   await expect(logo).toHaveAttribute('alt', '');
-  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(384);
+  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(136);
 
   const icon = await request.get((await page.locator('link[rel=icon]').getAttribute('href')) ?? '');
   expect(icon.headers()['content-type']).toBe('image/png');

@@ -6,7 +6,6 @@ export const dashboard: Messages['dashboard'] = {
   shortTitle: 'Home',
   welcome: {
     title: (appName) => `Welcome to ${appName}`,
-    lead: 'Your subscriptions, their due dates and their cost, in one place.',
     privacy: 'Your data stays on this device. No account is needed.',
   },
   spending: 'Estimated spending',

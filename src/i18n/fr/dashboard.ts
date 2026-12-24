@@ -6,7 +6,6 @@ export const dashboard = {
   shortTitle: 'Accueil',
   welcome: {
     title: (appName: string) => `Bienvenue dans ${appName}`,
-    lead: 'Vos abonnements, leurs échéances et leur coût, au même endroit.',
     privacy: "Vos données restent sur cet appareil. Aucun compte n'est nécessaire.",
   },
   spending: 'Dépense estimée',

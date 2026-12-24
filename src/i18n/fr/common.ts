@@ -1,5 +1,7 @@
 export const common = {
   appName: 'EasyPay',
+  /** Accueil, application installée et moteurs de recherche. */
+  description: 'Vos abonnements, leurs échéances et leur coût, au même endroit.',
   close: 'Fermer',
   undo: 'Annuler',
   navigation: 'Navigation principale',

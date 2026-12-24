@@ -17,7 +17,7 @@ export default defineConfig({
         // Nom de travail (D-12) : une seule entrée, celle des textes de l'interface.
         name: common.appName,
         short_name: common.appName,
-        description: 'Vos abonnements, leurs échéances et leur coût, au même endroit.',
+        description: common.description,
         lang: 'fr',
         start_url: '/',
         scope: '/',

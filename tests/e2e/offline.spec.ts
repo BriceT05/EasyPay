@@ -21,7 +21,11 @@ test('après la première visite, tout fonctionne sans réseau (NFR-06)', async 
   context,
 }) => {
   const failures: string[] = [];
-  page.on('requestfailed', (request) => failures.push(request.url()));
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText;
+    // Changer de page interrompt un préchargement en cours : ce n'est pas un échec du réseau.
+    if (reason !== 'net::ERR_ABORTED') failures.push(`${reason} ${request.url()}`);
+  });
   await open(page, [stored(NETFLIX, 'Netflix')]);
   await readyForOffline(page);
   await context.setOffline(true);
@@ -38,6 +42,8 @@ test('après la première visite, tout fonctionne sans réseau (NFR-06)', async 
     await page.goto(path);
     await expect(title(page)).toHaveText(name);
   }
+  await page.goto('/calendar');
+  await expect(page.getByRole('button', { name: 'Exporter vers un agenda' })).toBeVisible();
   await page.goto('/statistics');
   await expect(page.getByRole('list', { name: 'Les plus coûteux' })).toContainText('Netflix');
 

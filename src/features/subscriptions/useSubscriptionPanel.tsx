@@ -33,12 +33,15 @@ export function useSubscriptionPanel(
   const [isOpen, setIsOpen] = useState(false);
   const close = useCallback(() => setIsOpen(false), []);
 
-  function show(next: View) {
+  const show = useCallback((next: View) => {
     setView(next);
     setIsOpen(true);
-  }
-  const openDetail = (subscription: Subscription) =>
-    show({ kind: 'detail', key: newKey(), subscription });
+  }, []);
+  // Stable : les lignes d'une longue liste ne sont pas redessinées à chaque ouverture (NFR-02).
+  const openDetail = useCallback(
+    (subscription: Subscription) => show({ kind: 'detail', key: newKey(), subscription }),
+    [show],
+  );
   const openForm = (subscription?: Subscription) =>
     show({ kind: 'form', key: newKey(), ...(subscription && { subscription }) });
 
