@@ -22,7 +22,7 @@
 | T-013 | Analyse concurrentielle courte (5 produits) — à faire en phase 3, avant la validation des maquettes ; ne bloque pas la clôture de la phase 2 (2026-12-23). Rédigée le 2026-12-23, après la validation des maquettes ([COMPETITIVE_ANALYSIS.md](../product/COMPETITIVE_ANALYSIS.md)), **validée par le PO** le même jour | P1 | PM / Dev | ✅ |
 | T-014 | Valider les personas par 3–5 entretiens utilisateurs — à faire en phase 3, avant la validation des maquettes ; ne bloque pas la clôture de la phase 2 (2026-12-23). **Reportés par le PO le 2026-12-23** : à mener pendant la phase 4, idéalement avant la phase 4.2 | P1 | PO | ⬜ |
 | T-015 | Choisir la licence du dépôt — D-13 : tranchée le 2026-12-20, **aucune licence pour le moment** (tous droits réservés) ; une licence pourra être envisagée plus tard sur décision du PO | P2 | PO | ✅ |
-| T-016 | Protéger `main` sans gêner le commit direct — choix arrêté le 2026-12-23 par délégation du PO : bloquer le `push --force` et la suppression de `main`, **sans exiger de Pull Request ni de revue avant fusion**. **Reste à faire par le PO** : activer ces deux réglages dans GitHub ; aucun paramètre n'est activé à ce stade. | P1 | PO | ⬜ |
+| T-016 | Protéger `main` sans gêner le commit direct — choix arrêté le 2026-12-23 par délégation du PO : bloquer le `push --force` et la suppression de `main`, **sans exiger de Pull Request ni de revue avant fusion**. Activé par le PO le 2026-12-24 (règle « Protection de main »). | P1 | PO | ✅ |
 
 ## Phase 3 — Conception
 

@@ -13,6 +13,12 @@
 
 ## Journal
 
+### 2026-12-24 — Branche `main` protégée (T-016)
+
+Règle « Protection de main » créée par le PO dans GitHub : suppression de `main` et push forcés interdits. Aucune Pull Request ni revue exigée : le commit direct reste possible.
+
+**Vérifié** : les deux règles, et elles seules, sont actives sur `main` (lecture de l'API de GitHub). Ni suppression ni push forcé n'ont été tentés.
+
 ### 2026-12-24 — Essai sur un vrai iPhone (T-171)
 
 Essai fait par le PO dans Safari, sur https://ritmelia.pages.dev : « tout marche ». Parcours proposé : ajout d'un abonnement, installation sur l'écran d'accueil, réouverture en mode avion.
