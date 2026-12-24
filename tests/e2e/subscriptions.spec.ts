@@ -360,3 +360,19 @@ test('aucun défilement horizontal à 320 px, dans la page comme dans le panneau
   await panel(page).getByRole('button', { name: 'Autre fréquence' }).click();
   expect(await overflow('dialog[open]')).toBe(0);
 });
+
+test('la question de suppression ne défile pas sous le pointeur en se dépliant', async ({
+  page,
+}) => {
+  await open(page);
+  await row(page, 'Netflix').click();
+  const remove = panel(page).getByRole('button', { name: 'Supprimer', exact: true });
+  const scrolled = await remove.evaluate((button) => {
+    const area = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    const content = area?.firstElementChild;
+    if (!content) throw new Error('Zone de confirmation introuvable.');
+    content.scrollTop = 40;
+    return content.scrollTop;
+  });
+  expect(scrolled).toBe(0);
+});

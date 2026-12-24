@@ -72,9 +72,11 @@
     /* La marge laisse visible le contour de focus, sinon coupé par « overflow ». */
     & > div {
       min-width: 0;
+      min-height: 0;
       margin-inline: -4px;
       padding-inline: 4px;
-      overflow: hidden;
+      /* Avec « hidden », la zone pourrait défiler et déplacer un bouton pendant un clic. */
+      overflow: clip;
       visibility: hidden;
       transition: visibility var(--transition-duration-base);
     }
