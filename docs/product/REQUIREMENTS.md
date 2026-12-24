@@ -1,4 +1,4 @@
-# Exigences — EasyPay
+# Exigences — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23 (clôture de la phase 2, T-010)**.
 > Dernière mise à jour : 2026-12-23
@@ -19,7 +19,7 @@ Chaque exigence a un identifiant stable (`FR-xx`, `NFR-xx`) réutilisé dans [TA
 | `anchorDay` | entier 1–31 | oui | Jour du mois d'origine, dérivé de la première date saisie ; sert au calcul des échéances en fin de mois (§3.2). Non saisi par l'utilisateur. |
 | `category` | identifiant | oui | Liste par défaut (Streaming, Musique, Logiciels, Cloud, Productivité, Jeux, Actualités, Éducation, Santé/Sport, Autre). Catégories personnalisées : **S**. |
 | `status` | énuméré | oui | `active`, `paused`, `cancelled`. **État réel** de l'abonnement chez le fournisseur. Indépendant de `tracked` (D-07). `cancelled` désigne un abonnement **résilié** ; il est affiché avec le badge « Annulé » ([DESIGN_SYSTEM.md §6.7](../design/DESIGN_SYSTEM.md#67-badges-de-statut)) ; le libellé définitif relève du glossaire bilingue (D-11). Valeur par défaut à la création : `active` (D-07, décision du PO du 2026-12-21). |
-| `tracked` | booléen | oui | Choix de l'utilisateur de **continuer à suivre** l'abonnement dans EasyPay, indépendant de `status` (D-07). Si `false`, l'abonnement est exclu des totaux et rappels sans être supprimé. Valeur par défaut à la création : `true` (D-07, décision du PO du 2026-12-21). |
+| `tracked` | booléen | oui | Choix de l'utilisateur de **continuer à suivre** l'abonnement dans Ritmelia, indépendant de `status` (D-07). Si `false`, l'abonnement est exclu des totaux et rappels sans être supprimé. Valeur par défaut à la création : `true` (D-07, décision du PO du 2026-12-21). |
 | `notes` | texte | non | ≤ 500 caractères. |
 | `createdAt` / `updatedAt` | horodatage ISO | oui | Gestion technique. |
 

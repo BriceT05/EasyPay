@@ -1,4 +1,4 @@
-# Analyse concurrentielle courte — EasyPay
+# Analyse concurrentielle courte — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23** (T-013)
 > Pages consultées le 2026-12-23
@@ -23,20 +23,20 @@
 
 Sources : [Rocket Money](https://www.rocketmoney.com/), [gestion des abonnements](https://www.rocketmoney.com/feature/manage-subscriptions) et [App Store](https://apps.apple.com/us/app/rocket-money-bills-budgets/id1130616675) ; [Bobby, App Store](https://apps.apple.com/us/app/bobby-track-subscriptions/id1059152023) ; [TrackMySubs](https://trackmysubs.com/) et [tarifs](https://trackmysubs.com/pricing) ; [Wallos, README](https://raw.githubusercontent.com/ellite/Wallos/main/README.md) ; [ReSubs](https://resubs.app/fr).
 
-## 2. Ce que cela change pour EasyPay
+## 2. Ce que cela change pour Ritmelia
 
 | Différence envisagée ([PRODUCT_VISION.md §4](PRODUCT_VISION.md#4-positionnement)) | Constat |
 |---|---|
-| Confidentialité par défaut | **Point fort plausible, pas une exclusivité.** Wallos garde aussi les données chez l'utilisateur, mais demande d'héberger un serveur ou d'utiliser Android. EasyPay s'ouvre dans un navigateur, sans compte ni installation. |
-| Plusieurs devises | **Ce n'est pas une différence en soi.** Trois produits sur cinq l'annoncent, avec conversion ; EasyPay ne convertit pas au MVP. Des totaux exacts et séparés, avec les devises sans décimales, restent à mettre en avant, mais leur traitement chez les concurrents n'a pas été testé. |
+| Confidentialité par défaut | **Point fort plausible, pas une exclusivité.** Wallos garde aussi les données chez l'utilisateur, mais demande d'héberger un serveur ou d'utiliser Android. Ritmelia s'ouvre dans un navigateur, sans compte ni installation. |
+| Plusieurs devises | **Ce n'est pas une différence en soi.** Trois produits sur cinq l'annoncent, avec conversion ; Ritmelia ne convertit pas au MVP. Des totaux exacts et séparés, avec les devises sans décimales, restent à mettre en avant, mais leur traitement chez les concurrents n'a pas été testé. |
 | Qualité d'exécution | **Non évaluée** : il faudrait essayer les produits. |
 
 **Autres constats**
 
-- **Gratuité sans limite** : deux produits limitent le nombre d'abonnements gratuits. Le MVP d'EasyPay n'en a aucune (D-06).
+- **Gratuité sans limite** : deux produits limitent le nombre d'abonnements gratuits. Le MVP de Ritmelia n'en a aucune (D-06).
 - **Export vers l'agenda** : aucune des pages lues ne le mentionne. Il mérite d'être visible, car il compense la faiblesse suivante.
-- **Faiblesse d'EasyPay** : quatre produits annoncent des rappels de paiement. EasyPay ne peut pas prévenir quand il est fermé. Il faut le dire clairement, comme prévu (FR-40.4).
-- **Fin d'essai gratuit** : ReSubs la signale. EasyPay n'a pas cette fonction ; c'est une piste pour après le MVP, sans décision.
+- **Faiblesse de Ritmelia** : quatre produits annoncent des rappels de paiement. Ritmelia ne peut pas prévenir quand il est fermé. Il faut le dire clairement, comme prévu (FR-40.4).
+- **Fin d'essai gratuit** : ReSubs la signale. Ritmelia n'a pas cette fonction ; c'est une piste pour après le MVP, sans décision.
 
 **Conclusion validée** : aucun changement du périmètre du MVP. Le positionnement le plus défendable est l'ensemble « gratuit, sans compte, dans le navigateur, données sur l'appareil », plutôt que les devises seules.
 

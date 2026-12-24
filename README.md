@@ -1,10 +1,10 @@
-# EasyPay
+# Ritmelia
 
 > **Statut : phase 3 (conception) terminée le 2026-12-23.** Les décisions techniques D-01 à D-15, les parcours, la maquette et les critères d'acceptation sont validés. La phase 4 (développement) est en cours : le socle technique (T-100) est en place, sans fonctionnalité visible.
 
-EasyPay (**nom de travail provisoire** : il ne sera pas retenu comme nom public définitif, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
+Ritmelia (nom choisi le 2026-12-24 ; « EasyPay » était le nom de travail, voir la décision D-12 dans [ARCHITECTURE.md §10.12](docs/technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)) est une application web qui aide chacun à **gérer ses abonnements et ses dépenses récurrentes** : combien ils coûtent par mois et par an, quand ils se renouvellent, et où part l'argent.
 
-L'utilisateur saisit ses abonnements ; l'application calcule et suit. EasyPay **n'accède pas** aux comptes bancaires et **ne détecte pas** automatiquement les paiements.
+L'utilisateur saisit ses abonnements ; l'application calcule et suit. Ritmelia **n'accède pas** aux comptes bancaires et **ne détecte pas** automatiquement les paiements.
 
 ## Fonctionnalités prévues (MVP)
 

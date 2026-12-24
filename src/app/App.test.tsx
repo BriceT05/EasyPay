@@ -15,10 +15,10 @@ test.each([
   [
     ['fr-SN'],
     'fr',
-    'Bienvenue dans EasyPay',
+    'Bienvenue dans Ritmelia',
     "Vos données restent sur cet appareil. Aucun compte n'est nécessaire.",
   ],
-  [['en-GB'], 'en', 'Welcome to EasyPay', 'Your data stays on this device. No account is needed.'],
+  [['en-GB'], 'en', 'Welcome to Ritmelia', 'Your data stays on this device. No account is needed.'],
 ])('avec les préférences %j, la page est en « %s »', async (preferences, lang, title, text) => {
   render(
     <I18nProvider preferences={preferences}>
@@ -31,5 +31,5 @@ test.each([
   expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   expect(screen.getByText(text)).toBeInTheDocument();
   expect(document.documentElement).toHaveAttribute('lang', lang);
-  expect(document.title).toMatch(/^(Tableau de bord|Dashboard) – EasyPay$/);
+  expect(document.title).toMatch(/^(Tableau de bord|Dashboard) – Ritmelia$/);
 });

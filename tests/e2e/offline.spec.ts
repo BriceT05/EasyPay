@@ -73,8 +73,8 @@ test('le manifeste rend l’application installable', async ({ page, request }) 
   const manifest = await (await request.get(href ?? '')).json();
   expect(manifest).toMatchObject({
     id: '/',
-    name: 'EasyPay',
-    short_name: 'EasyPay',
+    name: 'Ritmelia',
+    short_name: 'Ritmelia',
     lang: 'fr',
     start_url: '/',
     scope: '/',

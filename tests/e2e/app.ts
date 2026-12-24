@@ -75,7 +75,7 @@ export async function openDashboard(page: Page, subscriptions: object[]) {
   await open(page, subscriptions);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    subscriptions.length > 0 ? 'Tableau de bord' : 'Bienvenue dans EasyPay',
+    subscriptions.length > 0 ? 'Tableau de bord' : 'Bienvenue dans Ritmelia',
   );
 }
 

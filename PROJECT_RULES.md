@@ -1,4 +1,4 @@
-# Règles du projet — EasyPay
+# Règles du projet — Ritmelia
 
 > Dernière mise à jour : 2026-12-23 · Statut : **en vigueur**, validé par le Product Owner le 2026-12-23 (T-010)
 

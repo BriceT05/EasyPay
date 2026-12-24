@@ -1,4 +1,4 @@
-# Critères d'acceptation du MVP — EasyPay
+# Critères d'acceptation du MVP — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23**, règles V-1 à V-7 comprises (T-023)
 > Dernière mise à jour : 2026-12-23
@@ -21,7 +21,7 @@ Ce document dit comment vérifier que chaque exigence **M** (MVP) est remplie. I
 | **V-3** | Rappel de sauvegarde | Un bandeau apparaît sur le tableau de bord s'il existe des changements non sauvegardés **et** si le dernier export date d'au moins **30 jours** (ou, sans export, le premier abonnement). « Plus tard » le masque **7 jours**. | Rappel régulier, sans fenêtre bloquante, et jamais inutile. |
 | **V-4** | Contenu du fichier `.ics` | Toutes les échéances des **12 prochains mois**, et au moins la prochaine de chaque abonnement. Une alarme par échéance, à **9 h**, selon le délai choisi dans les Paramètres (1, 3 ou 7 jours avant). | Des dates écrites une par une restent justes en fin de mois ; une règle de répétition « le 31 » sauterait les mois courts. |
 | **V-5** | Application fermée pendant les 5 secondes d'annulation | La suppression, déjà confirmée, est **terminée à la prochaine ouverture**. | L'utilisateur a confirmé et n'a pas annulé. |
-| **V-6** | Limites d'un fichier importé | **5 Mo** au maximum. Un fichier créé par une version plus récente d'EasyPay est refusé, avec un message qui invite à mettre l'application à jour. | Un fichier importé n'est pas fiable par nature ; 5 Mo dépassent largement 500 abonnements. |
+| **V-6** | Limites d'un fichier importé | **5 Mo** au maximum. Un fichier créé par une version plus récente de Ritmelia est refusé, avec un message qui invite à mettre l'application à jour. | Un fichier importé n'est pas fiable par nature ; 5 Mo dépassent largement 500 abonnements. |
 | **V-7** | Contenu de l'historique | Une entrée par changement de **prix** (montant ou devise) ou de **statut** : ancienne valeur, nouvelle valeur, date et heure. Au MVP, l'historique est conservé et exporté, mais **aucun écran** ne l'affiche. | La maquette validée ne prévoit pas cet écran, et le graphique d'évolution est reporté (FR-53). |
 
 ## 2. Tableau de bord
@@ -187,7 +187,7 @@ Les valeurs suivantes doivent être obtenues exactement :
 ### FR-32 — Export `.ics`
 
 - **FR-32.1** Le fichier contient les échéances des abonnements actifs et suivis, sur la période définie par V-4, et aucune autre.
-- **FR-32.2** Chaque échéance est un événement d'une journée, avec le nom et le montant, à la même date que dans le calendrier d'EasyPay.
+- **FR-32.2** Chaque échéance est un événement d'une journée, avec le nom et le montant, à la même date que dans le calendrier de Ritmelia.
 - **FR-32.3** Chaque événement porte une alarme à 9 h, le nombre de jours choisi avant l'échéance (V-4). Pour 1, 3 et 7 jours, le déclencheur vaut `-PT15H`, `-P2DT15H` et `-P6DT15H`.
 - **FR-32.4** Le fichier est importé sans erreur dans Google Agenda, Calendrier d'Apple et Outlook. Un agenda peut appliquer ses propres rappels à la place des alarmes du fichier : le comportement réel de chacun est noté dans le compte rendu de T-141.
 - **FR-32.5** Un nom contenant une virgule, un point-virgule, un accent ou un emoji est restitué correctement.
@@ -200,7 +200,7 @@ Les valeurs suivantes doivent être obtenues exactement :
 - **FR-40.1** Le délai se choisit parmi 1, 3 et 7 jours ; il vaut 3 jours par défaut et reste conservé après rechargement.
 - **FR-40.2** Avec un délai de 3 jours, une échéance dans 0, 1, 2 ou 3 jours est signalée ; une échéance dans 4 jours ne l'est pas.
 - **FR-40.3** Seuls les abonnements actifs et suivis sont signalés, par la couleur **et** par le texte du délai.
-- **FR-40.4** Les Paramètres expliquent qu'EasyPay ne peut pas prévenir quand il est fermé.
+- **FR-40.4** Les Paramètres expliquent que Ritmelia ne peut pas prévenir quand il est fermé.
 
 ## 7. Statistiques
 

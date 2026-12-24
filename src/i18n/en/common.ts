@@ -1,7 +1,7 @@
 import type { Messages } from '../fr';
 
 export const common: Messages['common'] = {
-  appName: 'EasyPay',
+  appName: 'Ritmelia',
   description: 'Your subscriptions, their due dates and their cost, in one place.',
   close: 'Close',
   undo: 'Undo',

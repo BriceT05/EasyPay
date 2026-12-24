@@ -1,5 +1,5 @@
 export const common = {
-  appName: 'EasyPay',
+  appName: 'Ritmelia',
   /** Accueil, application installée et moteurs de recherche. */
   description: 'Vos abonnements, leurs échéances et leur coût, au même endroit.',
   close: 'Fermer',

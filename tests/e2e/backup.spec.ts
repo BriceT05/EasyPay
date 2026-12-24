@@ -83,7 +83,7 @@ test('exporter, tout supprimer puis restaurer rend les mêmes données (FR-60, F
   await inPanel(page, 'Tout supprimer').click();
 
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Bienvenue dans EasyPay' }),
+    page.getByRole('heading', { level: 1, name: 'Bienvenue dans Ritmelia' }),
   ).toBeVisible();
   await expect(page.getByText('Toutes les données ont été supprimées')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
@@ -94,7 +94,7 @@ test('exporter, tout supprimer puis restaurer rend les mêmes données (FR-60, F
 
   await page.reload();
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Bienvenue dans EasyPay' }),
+    page.getByRole('heading', { level: 1, name: 'Bienvenue dans Ritmelia' }),
   ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
@@ -149,8 +149,8 @@ test('un « Annuler » encore affiché ne ramène rien après une suppression to
 });
 
 for (const [reason, value, message] of [
-  ['du texte', 'bonjour', "n'est pas une sauvegarde EasyPay valide"],
-  ['un champ manquant', file({ history: undefined }), "n'est pas une sauvegarde EasyPay valide"],
+  ['du texte', 'bonjour', "n'est pas une sauvegarde Ritmelia valide"],
+  ['un champ manquant', file({ history: undefined }), "n'est pas une sauvegarde Ritmelia valide"],
   ['une version plus récente', file({ schemaVersion: 2 }), "d'une version plus récente"],
   ['trop de données', ' '.repeat(5 * 1024 * 1024 + 1), 'dépasse 5 Mo'],
   [
@@ -213,7 +213,7 @@ test('« Fusionner » ajoute sans rien effacer et signale les homonymes (FR-61.5
   await expect(row(page, 'Netflix')).toHaveCount(2);
   // Un nom contenant du HTML reste du texte (FR-61.9).
   await expect(rows(page).getByText(name)).toBeVisible();
-  await expect(page).toHaveTitle('Abonnements – EasyPay');
+  await expect(page).toHaveTitle('Abonnements – Ritmelia');
 });
 
 test('le rappel de sauvegarde suit V-3 (FR-65)', async ({ page }) => {

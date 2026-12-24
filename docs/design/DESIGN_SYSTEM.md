@@ -1,4 +1,4 @@
-# Design system — EasyPay
+# Design system — Ritmelia
 
 > Statut : **v0.6 — direction visuelle validée par le Product Owner le 2026-12-23** sur la [maquette interactive](mockups/index.html), règles de mouvement comprises (§5). La police est approuvée (D-10). Palette des graphiques et fonds de badges validés le 2026-12-23 (§1.1 et §1.2, T-022)
 > Dernière mise à jour : 2026-12-23
@@ -224,7 +224,7 @@ Ex. : « Vous n'avez encore aucun abonnement. Ajoutez votre premier abonnement p
 ### 6.10 Messages d'erreur
 
 Format : **ce qui s'est passé + comment corriger**, sans jargon technique ni faute à l'utilisateur.
-Ex. : « Le montant doit être supérieur à 0. » / « Ce fichier n'est pas une sauvegarde EasyPay valide. Aucune donnée n'a été modifiée. »
+Ex. : « Le montant doit être supérieur à 0. » / « Ce fichier n'est pas une sauvegarde Ritmelia valide. Aucune donnée n'a été modifiée. »
 
 ### 6.11 Graphiques
 
@@ -251,7 +251,7 @@ Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-
 
 - Le logo est la seule image de l'interface à comporter un dégradé ; le principe du §0 (pas de dégradé de fond) ne change pas.
 - Ne pas le recolorer, le déformer ni l'animer. Placé à côté du nom, il est décoratif (`alt=""`).
-- Le nom définitif n'est pas choisi (D-12) : si son initiale n'est pas un « e », le logo sera à revoir avec T-012.
+- Le nom choisi le 2026-12-24, Ritmelia, ne commence pas par un « e » : le logo est à revoir par le PO (T-012). Il reste en place en attendant.
 
 ## 8. Thème
 

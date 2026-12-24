@@ -1,4 +1,4 @@
-# Feuille de route — EasyPay
+# Feuille de route — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23 (clôture de la phase 2, T-010)**
 > Dernière mise à jour : 2026-12-23

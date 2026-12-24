@@ -23,7 +23,7 @@ export default defineConfig({
       registerType: 'prompt',
       manifest: {
         id: '/',
-        // Nom de travail (D-12) : une seule entrée, celle des textes de l'interface.
+        // Nom du produit (D-12) : une seule entrée, celle des textes de l'interface.
         name: common.appName,
         short_name: common.appName,
         description: common.description,

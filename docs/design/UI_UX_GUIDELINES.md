@@ -1,4 +1,4 @@
-# Règles UI/UX — EasyPay
+# Règles UI/UX — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23 (clôture de la phase 2, T-010)** ; détails visuels validés avec les maquettes (phase 3)
 > Dernière mise à jour : 2026-12-23

@@ -1,4 +1,4 @@
-# Parcours utilisateurs — EasyPay
+# Parcours utilisateurs — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23** avec la maquette (T-020)
 > Dernière mise à jour : 2026-12-23
@@ -12,7 +12,7 @@ Ce document détaille les cinq parcours de [UI_UX_GUIDELINES.md §3](UI_UX_GUIDE
 
 | Étape | L'utilisateur | L'application |
 |---|---|---|
-| 1 | Ouvre EasyPay pour la première fois | Affiche une phrase de présentation, la mention « Vos données restent sur cet appareil » et une seule action : « Ajouter un premier abonnement ». La langue suit celle du navigateur (français ou anglais, sinon anglais). |
+| 1 | Ouvre Ritmelia pour la première fois | Affiche une phrase de présentation, la mention « Vos données restent sur cet appareil » et une seule action : « Ajouter un premier abonnement ». La langue suit celle du navigateur (français ou anglais, sinon anglais). |
 | 2 | Active l'action | Ouvre le formulaire d'ajout (parcours 2). |
 | 3 | Enregistre l'abonnement | Affiche le tableau de bord avec les premiers totaux. |
 
@@ -63,7 +63,7 @@ Ce document détaille les cinq parcours de [UI_UX_GUIDELINES.md §3](UI_UX_GUIDE
 - **Retour en arrière** : rechoisir « Actif » rétablit l'abonnement dans les totaux.
 - **Ne plus suivre** : l'abonnement garde son statut mais sort des totaux et des échéances ; il reste accessible avec les filtres « Non suivis » et « Tous ».
 - **Supprimer** : la confirmation nomme l'abonnement et rappelle que son historique sera effacé. La suppression peut être annulée pendant 5 secondes, puis elle est définitive.
-- EasyPay ne résilie rien auprès du fournisseur : « Annulé » note une résiliation faite ailleurs.
+- Ritmelia ne résilie rien auprès du fournisseur : « Annulé » note une résiliation faite ailleurs.
 
 ## 5. Sauvegarder et restaurer
 
@@ -75,7 +75,7 @@ Ce document détaille les cinq parcours de [UI_UX_GUIDELINES.md §3](UI_UX_GUIDE
 | 2 | Paramètres, « Importer », puis choisit un fichier | Vérifie le fichier et affiche un aperçu, par exemple « 12 abonnements trouvés ». Rien n'est encore modifié. |
 | 3 | Choisit « Remplacer » ou « Fusionner » | Explique la conséquence du choix, applique, puis annonce le résultat. |
 
-- **Fichier invalide** : « Ce fichier n'est pas une sauvegarde EasyPay valide. Aucune donnée n'a été modifiée. »
+- **Fichier invalide** : « Ce fichier n'est pas une sauvegarde Ritmelia valide. Aucune donnée n'a été modifiée. »
 - **Abandon à l'aperçu** : aucune donnée n'est modifiée.
 
 ## 6. Points précisés dans T-023

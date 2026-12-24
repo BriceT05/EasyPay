@@ -41,7 +41,7 @@ const timeline = (page: Page) =>
 
 test('les totaux de référence, par mois et par an (FR-01, FR-02.1, FR-02.4)', async ({ page }) => {
   await openDashboard(page, [...reference, stored(ICLOUD, 'Arrêté', { status: 'cancelled' })]);
-  await expect(page).toHaveTitle('Tableau de bord – EasyPay');
+  await expect(page).toHaveTitle('Tableau de bord – Ritmelia');
   await expect(page.getByText('4 abonnements : 3 actifs, 0 en pause, 1 annulé')).toBeVisible();
   await expect(page.getByText('Dépense estimée')).toBeVisible();
   await expect(page.getByText(/52 semaines et 365 jours/)).toBeVisible();
@@ -164,13 +164,13 @@ test('la ligne de temps suit le pointeur', async ({ page }) => {
 
 test('première visite : présentation, abandon, puis premiers totaux (FR-05)', async ({ page }) => {
   await openDashboard(page, []);
-  await expect(title(page)).toHaveText('Bienvenue dans EasyPay');
+  await expect(title(page)).toHaveText('Bienvenue dans Ritmelia');
   await expect(page.getByText('Vos données restent sur cet appareil.')).toBeVisible();
   await expect(page.getByRole('main').getByRole('button')).toHaveCount(1);
 
   await button(page, 'Ajouter un premier abonnement').click();
   await page.keyboard.press('Escape');
-  await expect(title(page)).toHaveText('Bienvenue dans EasyPay');
+  await expect(title(page)).toHaveText('Bienvenue dans Ritmelia');
   expect(await database(page, 'subscriptions', { all: true })).toEqual([]);
 
   await button(page, 'Ajouter un premier abonnement').click();

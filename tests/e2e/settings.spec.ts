@@ -28,12 +28,12 @@ async function countTransitions(page: Page) {
 test('les sections ont une adresse, un titre et suivent le bouton Retour', async ({ page }) => {
   await open(page);
   await expect(page).toHaveURL('/subscriptions');
-  await expect(page).toHaveTitle('Abonnements – EasyPay');
+  await expect(page).toHaveTitle('Abonnements – Ritmelia');
   await expect(link(page, 'Abonnements')).toHaveAttribute('aria-current', 'page');
 
   await link(page, 'Paramètres').click();
   await expect(page).toHaveURL('/settings');
-  await expect(page).toHaveTitle('Paramètres – EasyPay');
+  await expect(page).toHaveTitle('Paramètres – Ritmelia');
   await expect(title(page)).toHaveText('Paramètres');
   await expect(title(page)).toBeFocused();
   await expect(link(page, 'Paramètres')).toHaveAttribute('aria-current', 'page');
@@ -48,7 +48,7 @@ test('les sections ont une adresse, un titre et suivent le bouton Retour', async
 test('une adresse inconnue mène au tableau de bord', async ({ page }) => {
   await page.goto('/nulle-part');
   await expect(page).toHaveURL('/');
-  await expect(title(page)).toHaveText('Bienvenue dans EasyPay');
+  await expect(title(page)).toHaveText('Bienvenue dans Ritmelia');
 });
 
 test('le changement de section est animé à la souris, immédiat au clavier', async ({ page }) => {
@@ -81,7 +81,7 @@ test('changer de langue traduit tout, sans toucher aux données (FR-64)', async 
 
   await choice(page, 'Langue', 'English').click();
   await expect(title(page)).toHaveText('Settings');
-  await expect(page).toHaveTitle('Settings – EasyPay');
+  await expect(page).toHaveTitle('Settings – Ritmelia');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(choice(page, 'Language', 'English')).toHaveAttribute('aria-pressed', 'true');
   await expect
@@ -118,7 +118,7 @@ test('tout supprimer rend aussi la langue du navigateur (FR-62)', async ({ page 
   await panel(page).getByRole('button', { name: 'Continue without exporting' }).click();
   await panel(page).getByRole('button', { name: 'Delete everything' }).click();
 
-  await expect(title(page)).toHaveText('Bienvenue dans EasyPay');
+  await expect(title(page)).toHaveText('Bienvenue dans Ritmelia');
   await expect(title(page)).toBeFocused();
   await expect(page.getByText('Toutes les données ont été supprimées')).toBeVisible();
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
@@ -130,7 +130,7 @@ test('le délai des échéances vaut 3 jours et le choix est conservé (FR-40.1,
 }) => {
   await page.goto('/settings');
   await expect(
-    page.getByText('EasyPay ne peut pas vous prévenir quand il est fermé.'),
+    page.getByText('Ritmelia ne peut pas vous prévenir quand il est fermé.'),
   ).toBeVisible();
   await expect(choice(page, 'Délai', '3 jours')).toHaveAttribute('aria-pressed', 'true');
 

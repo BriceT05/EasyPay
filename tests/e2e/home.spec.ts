@@ -5,13 +5,13 @@ for (const { locale, lang, title, text } of [
   {
     locale: 'fr-SN',
     lang: 'fr',
-    title: 'Bienvenue dans EasyPay',
+    title: 'Bienvenue dans Ritmelia',
     text: "Vos données restent sur cet appareil. Aucun compte n'est nécessaire.",
   },
   {
     locale: 'en-GB',
     lang: 'en',
-    title: 'Welcome to EasyPay',
+    title: 'Welcome to Ritmelia',
     text: 'Your data stays on this device. No account is needed.',
   },
 ]) {

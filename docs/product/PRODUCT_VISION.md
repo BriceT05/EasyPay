@@ -1,4 +1,4 @@
-# Vision produit — EasyPay
+# Vision produit — Ritmelia
 
 > Statut : **Validé par le Product Owner le 2026-12-23 (clôture de la phase 2, T-010)**
 > Dernière mise à jour : 2026-12-23
@@ -18,7 +18,7 @@ Permettre à chacun de **reprendre le contrôle de ses dépenses récurrentes** 
 
 ## 3. Proposition de valeur
 
-| Pour l'utilisateur | Ce qu'EasyPay apporte |
+| Pour l'utilisateur | Ce que Ritmelia apporte |
 |---|---|
 | « Combien je dépense vraiment ? » | Totaux mensuels et annuels normalisés, quelle que soit la fréquence de facturation. |
 | « Qu'est-ce qui arrive bientôt ? » | Liste et calendrier des prochains renouvellements. |
@@ -27,11 +27,11 @@ Permettre à chacun de **reprendre le contrôle de ses dépenses récurrentes** 
 
 ## 4. Positionnement
 
-> **Nom du produit** : « EasyPay » est un **nom de travail provisoire**. Il ne sera pas retenu comme identité publique définitive (décision D-12, [ARCHITECTURE.md §10.12](../technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)). Le nouveau nom sera choisi ultérieurement par le Product Owner, après vérification des marques et des domaines.
+> **Nom du produit** : **Ritmelia**, choisi par le Product Owner le 2026-12-24. Il remplace le nom de travail « EasyPay », écarté par la décision D-12 ([ARCHITECTURE.md §10.12](../technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)). Domaine, logo et avis d'un professionnel sur la marque : T-012.
 
-EasyPay est un **outil de suivi semi-automatique** : l'utilisateur saisit ses abonnements, l'application calcule et suit.
+Ritmelia est un **outil de suivi semi-automatique** : l'utilisateur saisit ses abonnements, l'application calcule et suit.
 
-EasyPay **n'est pas** :
+Ritmelia **n'est pas** :
 
 - une application bancaire ou d'agrégation de comptes ;
 - un service de paiement ou de résiliation d'abonnements ;

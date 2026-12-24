@@ -44,7 +44,7 @@ const currency = (page: Page) => main(page).getByRole('group', { name: 'Devise' 
 test('comparaison, classement et répartition de référence (FR-50 à FR-52)', async ({ page }) => {
   await openStatistics(page, [spotify, canva, netflix, ...excluded]);
   await expect(page).toHaveURL('/statistics');
-  await expect(page).toHaveTitle('Statistiques – EasyPay');
+  await expect(page).toHaveTitle('Statistiques – Ritmelia');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(totals(page)).toHaveText([/9\s500\sF\sCFA/, /114\s000\sF\sCFA/]);
   await expect(ranking(page)).toHaveText([

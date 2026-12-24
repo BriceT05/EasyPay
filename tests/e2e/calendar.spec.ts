@@ -50,7 +50,7 @@ test.describe('sur grand écran', () => {
   }) => {
     await openCalendar(page, [netflix, icloud, weekly, ...excluded]);
     await expect(page).toHaveURL('/calendar');
-    await expect(page).toHaveTitle('Calendrier – EasyPay');
+    await expect(page).toHaveTitle('Calendrier – Ritmelia');
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
     await expect(month(page)).toHaveText(/^décembre 2026$/i);
     await expect(grid(page).getByRole('button')).toHaveCount(3);
