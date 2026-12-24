@@ -1,10 +1,19 @@
+import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 import { common } from './src/i18n/fr/common.ts';
 
+// Les tests passent ainsi avec les en-têtes de l'hébergeur.
+const headers = Object.fromEntries(
+  [...readFileSync('public/_headers', 'utf8').matchAll(/^ {2}([\w-]+): (.+)$/gm)].map(
+    ([, name, value]) => [name, value],
+  ),
+);
+
 export default defineConfig({
+  preview: { headers },
   plugins: [
     react(),
     tailwindcss(),
@@ -40,6 +49,8 @@ export default defineConfig({
       includeManifestIcons: false,
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,webp}', 'favicon.png'],
+        // Page d'erreur de l'hébergeur pour un fichier absent : inutile hors ligne.
+        globIgnores: ['assets/404.html'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: true,

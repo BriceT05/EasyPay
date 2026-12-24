@@ -122,6 +122,7 @@ Règle de dépendance : `features → domain, data, components` ; `data → doma
 
 - Aucune clé, token ou secret dans le dépôt ou le bundle. Tout ce qui est dans le bundle est public.
 - **Content Security Policy** stricte via en-têtes d'hébergement (`default-src 'self'`, pas de `unsafe-eval`). Le script anti-flash de thème doit être compatible (hash CSP).
+  - Règles dans `public/_headers`, lues par Cloudflare Pages et par `pnpm preview` : les tests dans le navigateur passent donc avec elles. Aucun `unsafe-inline` ni `unsafe-eval`. Si le script de `index.html` change, son empreinte doit être mise à jour.
 - Aucune injection HTML (`dangerouslySetInnerHTML` interdit sauf justification revue).
 - Fichiers importés traités comme non fiables : taille maximale, validation stricte.
 - Dépendances : versions verrouillées (lockfile), Dependabot, `pnpm audit` en CI (D-15).

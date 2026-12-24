@@ -52,6 +52,20 @@ Avant le premier `pnpm check`, installer le navigateur de test : `pnpm exec play
 
 `pnpm test:compat` lance les mêmes tests dans Firefox, le moteur de Safari, Edge et Chrome (environ 10 minutes, après `pnpm build`). Installer d'abord les deux premiers : `pnpm exec playwright install firefox webkit`. Edge et Chrome doivent être installés sur l'ordinateur.
 
+## Mise en ligne
+
+Hébergement prévu sur Cloudflare Pages (D-09), relié au dépôt : chaque push sur `main` déclenche un build et une mise en ligne.
+
+| Réglage | Valeur |
+|---|---|
+| Branche de production | `main` |
+| Prévisualisations | Désactivées |
+| Commande de build | `pnpm build` |
+| Dossier publié | `dist` |
+| Variables | `NODE_VERSION` = `26.15.1`, `PNPM_VERSION` = `12.30.1` |
+
+En-têtes de sécurité : `public/_headers`.
+
 ## Choix techniques
 
 **Approuvés** (registre des décisions, [ARCHITECTURE.md §10](docs/technical/ARCHITECTURE.md#10-registre-des-décisions-techniques)) :

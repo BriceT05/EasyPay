@@ -1,0 +1,9 @@
+# En-têtes envoyés par Cloudflare Pages (D-09, NFR-07) et par « pnpm preview ».
+# sha256 : empreinte du script de index.html. Si ce script change, le navigateur affiche la nouvelle.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-TKqAYG8Sc/RJeuP3okSWOmxni2OyJH4tltzIH0jpqTE='; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin

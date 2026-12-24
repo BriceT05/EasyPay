@@ -10,13 +10,18 @@ test.use({ locale: 'fr-FR', colorScheme: 'light', serviceWorkers: 'allow' });
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
 
-/** Attend que l'application soit enregistrée sur l'appareil et contrôlée par le service worker. */
+/**
+ * Attend que l'application soit enregistrée sur l'appareil. Une page rechargée pendant l'activation
+ * n'est prise en charge qu'au chargement suivant : « controller » ne serait pas un signal fiable.
+ */
 const readyForOffline = (page: Page) =>
   expect
-    .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), {
-      timeout: 15_000,
-    })
-    .toBe(true);
+    .poll(
+      () =>
+        page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state),
+      { timeout: 15_000 },
+    )
+    .toBe('activated');
 
 test('après la première visite, tout fonctionne sans réseau (NFR-06)', async ({
   page,
