@@ -229,10 +229,11 @@ test.describe('supprimer', () => {
     await expect(undo).toBeEnabled();
     await page.clock.runFor(200);
     await expect(undo).toBeDisabled();
-    // Animation de sortie.
-    await page.clock.runFor(300);
-
-    await expect(undo).toHaveCount(0);
+    // Animation de sortie. Safari peut la programmer un peu après avoir désactivé le bouton.
+    await expect(async () => {
+      await page.clock.runFor(300);
+      await expect(undo).toHaveCount(0, { timeout: 200 });
+    }).toPass({ timeout: 5000 });
     await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
     expect(await database(page, 'subscriptions', { all: true })).toEqual([]);
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();

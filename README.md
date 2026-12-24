@@ -50,6 +50,8 @@ Prérequis : **Node.js 26.15.1** (fichier `.node-version`) et **pnpm 12.30.1** (
 
 Avant le premier `pnpm check`, installer le navigateur de test : `pnpm exec playwright install --only-shell chromium`. À défaut, la variable d'environnement `PLAYWRIGHT_CHANNEL=chrome` utilise le Chrome déjà installé.
 
+`pnpm test:compat` lance les mêmes tests dans Firefox, le moteur de Safari, Edge et Chrome (environ 10 minutes, après `pnpm build`). Installer d'abord les deux premiers : `pnpm exec playwright install firefox webkit`. Edge et Chrome doivent être installés sur l'ordinateur.
+
 ## Choix techniques
 
 **Approuvés** (registre des décisions, [ARCHITECTURE.md §10](docs/technical/ARCHITECTURE.md#10-registre-des-décisions-techniques)) :

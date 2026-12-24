@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 export function database(
   page: Page,
   store: string,
-  action: { put: object } | { get: string } | { all: true },
+  action: { put: object | object[] } | { get: string } | { all: true },
 ) {
   return page.evaluate(
     ([storeName, request]) =>
@@ -17,13 +17,16 @@ export function database(
           const table = transaction.objectStore(storeName);
           const operation =
             'put' in request
-              ? table.put(request.put)
+              ? [request.put]
+                  .flat()
+                  .map((item) => table.put(item))
+                  .at(-1)
               : 'get' in request
                 ? table.get(request.get)
                 : table.getAll();
           transaction.oncomplete = () => {
             db.close();
-            resolve(operation.result);
+            resolve(operation?.result);
           };
           transaction.onerror = () => reject(transaction.error);
         };

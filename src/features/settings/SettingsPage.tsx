@@ -121,7 +121,11 @@ export function SettingsPage({ subscriptions, unreadable, onErased }: SettingsPa
           </ExternalLink>
         </Section>
         <Section title={texts.erase.title} help={texts.erase.help}>
-          <Button variant="secondary" className="text-danger" onClick={() => open('erase')}>
+          <Button
+            variant="secondary"
+            className="text-danger can-hover:hover:bg-danger-soft!"
+            onClick={() => open('erase')}
+          >
             {texts.erase.open}
           </Button>
         </Section>

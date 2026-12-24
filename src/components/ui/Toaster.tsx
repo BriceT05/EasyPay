@@ -71,16 +71,21 @@ function Toast({ toast, onRemove }: { toast: ToastItem; onRemove: (id: number) =
   const [leaving, setLeaving] = useState(false);
   const undoRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    // En 5 secondes, un utilisateur au clavier n'aurait pas le temps d'atteindre le bouton.
-    undoRef.current?.focus({ preventScroll: true });
-    const timer = setTimeout(() => setLeaving(true), VISIBLE_MS);
-    return () => clearTimeout(timer);
+  const leave = useCallback(() => {
+    // Avant de désactiver le bouton : Safari lui retire aussitôt le focus.
+    if (document.activeElement === undoRef.current) focusPageTitle();
+    setLeaving(true);
   }, []);
 
   useEffect(() => {
+    // En 5 secondes, un utilisateur au clavier n'aurait pas le temps d'atteindre le bouton.
+    undoRef.current?.focus({ preventScroll: true });
+    const timer = setTimeout(leave, VISIBLE_MS);
+    return () => clearTimeout(timer);
+  }, [leave]);
+
+  useEffect(() => {
     if (!leaving) return;
-    if (document.activeElement === undoRef.current) focusPageTitle();
     const timer = setTimeout(() => onRemove(id), EXIT_MS);
     return () => clearTimeout(timer);
   }, [leaving, id, onRemove]);
@@ -106,7 +111,7 @@ function Toast({ toast, onRemove }: { toast: ToastItem; onRemove: (id: number) =
             type="button"
             disabled={leaving}
             onClick={() => {
-              setLeaving(true);
+              leave();
               onUndo();
             }}
             className="h-11 rounded-md px-3 font-semibold text-primary transition-transform duration-press ease-out active:scale-97"

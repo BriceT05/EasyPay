@@ -43,15 +43,20 @@ test('au clavier, la barre du bas ne cache jamais l’élément choisi (NFR-04)'
 /** Parcourt la page avec Tab et rend les éléments que la barre du bas recouvre. */
 async function hiddenStops(page: Page) {
   const hidden: string[] = [];
-  for (let stop = 0; stop < 40; stop++) {
-    await page.keyboard.press('Tab');
-    const covered = await page.evaluate(() => {
+  const coveredFocus = () =>
+    page.evaluate(() => {
       const focused = document.activeElement;
       const bar = document.querySelector('.section-bar');
       if (!focused || !bar || focused === document.body || bar.contains(focused)) return null;
       const isCovered = focused.getBoundingClientRect().bottom > bar.getBoundingClientRect().top;
       return isCovered ? (focused.textContent ?? '') : null;
     });
+  for (let stop = 0; stop < 40; stop++) {
+    await page.keyboard.press('Tab');
+    if ((await coveredFocus()) === null) continue;
+    // Firefox et Safari font défiler la page juste après avoir déplacé le focus.
+    await page.waitForTimeout(200);
+    const covered = await coveredFocus();
     if (covered !== null) hidden.push(covered);
   }
   return hidden;

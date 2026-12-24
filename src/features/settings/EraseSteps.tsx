@@ -37,7 +37,11 @@ export function EraseWarning({ count, onContinue }: { count: number; onContinue:
         <p role="status" className="text-center text-body-sm text-success empty:hidden">
           {exported}
         </p>
-        <Button variant="ghost" className="text-danger!" onClick={onContinue}>
+        <Button
+          variant="ghost"
+          className="text-danger! can-hover:hover:bg-danger-soft!"
+          onClick={onContinue}
+        >
           {exported ? erase.continue : erase.continueWithout}
         </Button>
       </div>

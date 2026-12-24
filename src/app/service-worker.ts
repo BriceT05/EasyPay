@@ -8,8 +8,17 @@ export async function startServiceWorker() {
 
   const waiting = (await serviceWorker.getRegistration())?.waiting;
   if (waiting) {
-    // La page vient de s'ouvrir avec l'ancienne version : rien n'est encore saisi.
-    serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+    // La page vient de s'ouvrir avec l'ancienne version : rien n'est encore saisi. Mais Chrome peut
+    // attendre 30 s avant d'activer la nouvelle : dès la première action, on ne recharge plus.
+    const used = new AbortController();
+    const { signal } = used;
+    serviceWorker.addEventListener('controllerchange', () => location.reload(), {
+      once: true,
+      signal,
+    });
+    for (const type of ['click', 'keydown', 'input']) {
+      addEventListener(type, () => used.abort(), { capture: true, signal });
+    }
     waiting.postMessage({ type: 'SKIP_WAITING' });
     return;
   }

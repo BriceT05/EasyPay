@@ -53,10 +53,8 @@ export async function open(page: Page, subscriptions: object[] = samples) {
   await page.clock.setSystemTime(new Date(2026, 11, 23, 12));
   await page.goto('/subscriptions');
   await expect(page.getByText("Vous n'avez encore aucun abonnement.")).toBeVisible();
-  for (const subscription of subscriptions) {
-    await database(page, 'subscriptions', { put: subscription });
-  }
   if (subscriptions.length > 0) {
+    await database(page, 'subscriptions', { put: subscriptions });
     await page.reload();
     await expect(rows(page).first()).toBeVisible();
   }

@@ -12,6 +12,9 @@
 
 @layer base {
   html {
+    /* Barre toujours présente : la page ne saute pas d'une section à l'autre, et WebKit
+       (Windows) plante si elle apparaît pendant une transition de vue. */
+    overflow-y: scroll;
     background-color: var(--color-bg);
     color: var(--color-text);
     /* Sans cela, Linux arrondit chaque chiffre au pixel et décale les colonnes de montants. */

@@ -267,7 +267,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await inPanel(page, 'Remplacer').click();
     await check();
     await page.keyboard.press('Escape');
+    await button(page, 'Tout supprimer').hover();
+    await check();
     await button(page, 'Tout supprimer').click();
+    await inPanel(page, 'Continuer sans exporter').hover();
     await check();
     await inPanel(page, 'Continuer sans exporter').click();
     await check();

@@ -59,7 +59,7 @@
 | T-150 | Statistiques (graphiques, classements et comparaisons séparés par devise) — terminé le 2026-12-24 | FR-50…52 | P1 | ✅ |
 | T-160 | PWA (installable, hors ligne, `storage.persist`) — terminé le 2026-12-24 ; nom et logo du manifeste à revoir avec T-012 | NFR-06 | P1 | ✅ |
 | T-170 | Audit final : Lighthouse, axe, lecteur d'écran, responsive — mesures et corrections faites le 2026-12-24 ; reste l'essai avec un vrai lecteur d'écran | NFR-01…04 | P1 | 🟦 |
-| T-171 | Vérification de la compatibilité des navigateurs | NFR-11 | P1 | ⏸ |
+| T-171 | Vérification de la compatibilité des navigateurs — faite le 2026-12-24 sur ordinateur (Chrome, Edge, Firefox, moteur de Safari) ; restent un vrai Safari (Mac, iPhone) et Samsung Internet | NFR-11 | P1 | 🟦 |
 | T-200 | Conversion manuelle de devises, avec taux saisis et datés — exclue du MVP, reportée en P2 (arbitrage C1) ; aucune conversion automatique par API. À définir dans cette tâche (point 5 de D-08) : précision maximale d'un taux saisi, sens de saisie, structure des données de taux | FR-24 | P2 | ⬜ |
 | T-201 | Français et anglais dès le MVP : choix de la langue conservé, traductions centralisées, formats régionaux (D-05) — terminé le 2026-12-23 avec T-123 | FR-64, NFR-12 | P1 | ✅ |
 | T-202 | Graphique d'évolution (après le MVP ; l'historique est conservé dès le MVP, T-120) | FR-53 | P2 | ⏸ |

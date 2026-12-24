@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('Inter est servie avec l’application et chargée une seule fois', async ({ page }) => {
+test('Inter est servie avec l’application et chargée une seule fois', async ({
+  page,
+  browserName,
+}) => {
   const fonts: string[] = [];
   page.on('request', (request) => {
     if (request.resourceType() === 'font') fonts.push(request.url());
@@ -12,7 +15,8 @@ test('Inter est servie avec l’application et chargée une seule fois', async (
   });
 
   expect(loaded).toContain('Inter');
-  expect(fonts).toHaveLength(1);
+  // WebKit annonce deux fois le préchargement, pour un seul téléchargement.
+  expect(browserName === 'webkit' ? [...new Set(fonts)] : fonts).toHaveLength(1);
   expect(new URL(fonts[0] ?? '').origin).toBe(new URL(page.url()).origin);
   await expect(page.locator('body')).toHaveCSS('font-family', /^"?Inter"?,/);
 });

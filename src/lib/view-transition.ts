@@ -10,7 +10,9 @@ export function slideToSection(event: MouseEvent, back: boolean, navigate: () =>
   const { button, detail, metaKey, ctrlKey, shiftKey, altKey } = event;
   // Un clic modifié ouvre un onglet : le navigateur s'en charge.
   if (button !== 0 || metaKey || ctrlKey || shiftKey || altKey) return false;
-  if (detail === 0 || prefersReducedMotion() || !document.startViewTransition) return false;
+  // Firefox compte Entrée sur un lien comme un clic (detail = 1), mais sans type de pointeur.
+  const isKeyboard = detail === 0 || (event.nativeEvent as PointerEvent).pointerType === '';
+  if (isKeyboard || prefersReducedMotion() || !document.startViewTransition) return false;
 
   const root = document.documentElement;
   root.dataset.sliding = back ? 'back' : 'forward';

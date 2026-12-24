@@ -142,6 +142,8 @@ function DragHandle({ dialogRef, onClose }: DragHandleProps) {
     <div
       aria-hidden="true"
       className="-mx-5 sticky top-0 z-10 flex h-7 touch-none cursor-grab items-center justify-center bg-surface md:hidden"
+      // Sinon, Safari sélectionne le texte voisin puis le déplace à la place de la feuille.
+      onMouseDown={(event) => event.preventDefault()}
       onPointerDown={start}
       onPointerMove={move}
       onPointerUp={end}
