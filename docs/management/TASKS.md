@@ -55,7 +55,7 @@
 | T-130 | Tableau de bord (totaux et répartition séparés par devise) — terminé le 2026-12-23 ; c'est l'accueil de l'application, avec l'écran de première visite et le rappel de sauvegarde | FR-01…05 | P1 | ✅ |
 | T-140 | Calendrier (mois + agenda) — terminé le 2026-12-23 ; le bouton d'export vers un agenda viendra avec T-141 | FR-30, FR-31 | P1 | ✅ |
 | T-141 | Export .ics — développé le 2026-12-24 ; reste l'essai d'import dans Google Agenda, Calendrier d'Apple et Outlook (FR-32.4) | FR-32 | P1 | 🟦 |
-| T-142 | Rappels in-app | FR-40 | P1 | ⏸ |
+| T-142 | Rappels in-app — terminé le 2026-12-24 : affichage livré avec T-123, T-130 et T-140, tests complétés ici | FR-40 | P1 | ✅ |
 | T-150 | Statistiques (graphiques, classements et comparaisons séparés par devise) | FR-50…52 | P1 | ⏸ |
 | T-160 | PWA (installable, hors ligne, `storage.persist`) | NFR-06 | P1 | ⏸ |
 | T-170 | Audit final : Lighthouse, axe, lecteur d'écran, responsive | NFR-01…04 | P1 | ⏸ |

@@ -9,9 +9,24 @@
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
 | 2 — Revue et décisions | ✅ **Terminée** le 2026-12-23 : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; filtre par suivi de la liste (suivis par défaut) approuvé et documenté le 2026-12-21 ; valeurs par défaut à la création (`active`, suivi) approuvées et documentées le 2026-12-21 ; calcul des totaux par devise (point 1 de D-08) approuvé et documenté le 2026-12-21 ; valeurs intermédiaires en fractions `BigInt` (point 2 de D-08) approuvées et documentées le 2026-12-21 ; table ISO 4217 embarquée (point 3 de D-08) approuvée et documentée le 2026-12-21 ; formatage des montants (point 4 de D-08) approuvé et documenté le 2026-12-21 ; REQUIREMENTS §3.3 harmonisé avec D-08 le 2026-12-23 ; taux de change manuels (point 5 de D-08) approuvés et documentés le 2026-12-23 ; valeurs non monétaires (point 6 de D-08) approuvées et documentées le 2026-12-23 ; contenu de la table ISO 4217 (point 7 de D-08) approuvé et documenté le 2026-12-23 ; mise à jour de cette table (point 8 de D-08) approuvée et documentée le 2026-12-23 ; D-07 entièrement arbitrée le 2026-12-23 (décision par délégation du PO) ; points 1 à 6 de D-05 arbitrés le 2026-12-23 (décision par délégation du PO) ; choix techniques de T-024 et budget NFR-01 arbitrés le 2026-12-23 (décision par délégation du PO) ; points restants de D-06 et D-11 à D-14 et points mineurs de l'audit arbitrés le 2026-12-23 (décision par délégation du PO) ; **clôture demandée par le PO le 2026-12-23** |
 | 3 — Conception | ✅ **Terminée** le 2026-12-23 : parcours, maquette, critères d'acceptation, couleurs, textes de confidentialité et analyse concurrentielle validés par le PO ; entretiens (T-014) reportés pendant la phase 4 |
-| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) thèmes (T-101) et police (T-103) en place le même jour ; calculs et règles de la phase 4.1 terminés (T-110 à T-113) ; phase 4.2 commencée avec le stockage local (T-120), les écrans des abonnements (T-121), la sauvegarde (T-122), l'écran Paramètres (T-123), le choix de la langue (T-201) et le tableau de bord (T-130) ; phase 4.4 commencée avec le calendrier (T-140) et l'export vers un agenda (T-141, essais d'import à faire) |
+| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) thèmes (T-101) et police (T-103) en place le même jour ; calculs et règles de la phase 4.1 terminés (T-110 à T-113) ; phase 4.2 commencée avec le stockage local (T-120), les écrans des abonnements (T-121), la sauvegarde (T-122), l'écran Paramètres (T-123), le choix de la langue (T-201) et le tableau de bord (T-130) ; phase 4.4 commencée avec le calendrier (T-140) et l'export vers un agenda (T-141, essais d'import à faire) ; rappels dans l'application vérifiés (T-142) |
 
 ## Journal
+
+### 2026-12-24 — Phase 4.4 : rappels dans l'application (T-142)
+
+**Constat** : les quatre critères de FR-40 étaient déjà remplis par le code livré avec les Paramètres (T-123), le tableau de bord (T-130) et le calendrier (T-140). La maquette validée ne prévoit pas d'autre affichage : aucun n'a été ajouté, et l'application n'a pas changé.
+
+**Réalisé**
+- Tests ajoutés : couleur réellement différente d'une échéance proche, exclusion d'une échéance proche en pause, annulée ou non suivie, délais de 1, 3 et 7 jours dans l'agenda du calendrier, limites des délais de 1 et 7 jours.
+- Les trois tests navigateur ont été vus en échec sur une version volontairement cassée, restaurée ensuite.
+
+**Vérifié** : FR-40.1 à FR-40.4.
+
+**À savoir**
+- Le tableau de bord montre cinq renouvellements au plus (FR-03.1) : avec un délai de 7 jours, une sixième échéance proche n'est signalée que dans le calendrier.
+- La grille du mois ne distingue pas les échéances proches, comme dans la maquette ; l'agenda les signale.
+- Non testé : Firefox, Safari, vrai téléphone, lecteur d'écran.
 
 ### 2026-12-24 — Phase 4.4 : export vers un agenda (T-141)
 

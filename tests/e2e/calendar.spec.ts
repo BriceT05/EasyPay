@@ -196,6 +196,23 @@ test.describe('sur téléphone', () => {
   });
 });
 
+test('l’agenda signale les échéances selon le délai choisi (FR-40.2)', async ({ page }) => {
+  await openCalendar(page, [icloud, netflix, weekly]);
+  const soon = agenda(page).locator('[data-soon]');
+  for (const [delay, expected] of [
+    ['1 jour', []],
+    ['3 jours', ['dans 3 jours']],
+    ['7 jours', ['dans 3 jours', 'dans 5 jours', 'dans 7 jours']],
+  ] as const) {
+    await openSettings(page);
+    await button(page, delay).click();
+    await page.getByRole('link', { name: 'Calendrier', exact: true }).click();
+    await choose(page, 'Agenda');
+    await expect(agenda(page)).toHaveCount(3);
+    await expect(soon).toHaveText([...expected]);
+  }
+});
+
 /** Télécharge le fichier .ics et le relit : lignes dépliées, texte sans échappement. */
 async function exportIcs(page: Page) {
   await button(page, 'Exporter vers un agenda').click();

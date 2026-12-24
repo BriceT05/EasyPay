@@ -109,6 +109,31 @@ test('les prochains renouvellements suivent le délai choisi (FR-03, FR-40.2, FR
   await expect(next(page).locator('[data-soon]')).toHaveCount(4);
 });
 
+test('une échéance proche se distingue par sa couleur, en plus du texte (FR-40.3)', async ({
+  page,
+}) => {
+  await openDashboard(page, [netflix, icloud]);
+  const colorOf = (delay: string) =>
+    next(page)
+      .getByText(delay, { exact: true })
+      .evaluate((text) => getComputedStyle(text).color);
+  expect(await colorOf('dans 3 jours')).not.toBe(await colorOf('dans 5 jours'));
+});
+
+test('une échéance proche en pause, annulée ou non suivie n’est pas signalée (FR-40.3)', async ({
+  page,
+}) => {
+  const near = { nextRenewalDate: '2026-12-24', anchorDay: 24 };
+  await openDashboard(page, [
+    icloud,
+    stored(NETFLIX, 'En pause', { ...near, status: 'paused' }),
+    stored(SPOTIFY, 'Annulé', { ...near, status: 'cancelled' }),
+    stored(CANVA, 'Non suivi', { ...near, tracked: false }),
+  ]);
+  await expect(next(page)).toHaveText([/iCloud\+/]);
+  await expect(page.locator('[data-soon]')).toHaveCount(1);
+});
+
 test('la ligne de temps se parcourt au clavier et réunit les échéances d’un même jour', async ({
   page,
 }) => {
