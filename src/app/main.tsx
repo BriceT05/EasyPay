@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { I18nProvider } from '../i18n/I18nProvider';
 import { App } from './App';
+import { startServiceWorker } from './service-worker';
 import { startApplication } from './startup';
 
 const root = document.getElementById('root');
@@ -20,3 +21,9 @@ createRoot(root).render(
     </I18nProvider>
   </StrictMode>,
 );
+
+if (import.meta.env.PROD) {
+  startServiceWorker().catch((error: unknown) => {
+    console.warn('Mode hors ligne indisponible.', error);
+  });
+}

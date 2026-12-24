@@ -57,7 +57,7 @@
 | T-141 | Export .ics — développé le 2026-12-24 ; reste l'essai d'import dans Google Agenda, Calendrier d'Apple et Outlook (FR-32.4) | FR-32 | P1 | 🟦 |
 | T-142 | Rappels in-app — terminé le 2026-12-24 : affichage livré avec T-123, T-130 et T-140, tests complétés ici | FR-40 | P1 | ✅ |
 | T-150 | Statistiques (graphiques, classements et comparaisons séparés par devise) — terminé le 2026-12-24 | FR-50…52 | P1 | ✅ |
-| T-160 | PWA (installable, hors ligne, `storage.persist`) | NFR-06 | P1 | ⏸ |
+| T-160 | PWA (installable, hors ligne, `storage.persist`) — terminé le 2026-12-24 ; nom et logo du manifeste à revoir avec T-012 | NFR-06 | P1 | ✅ |
 | T-170 | Audit final : Lighthouse, axe, lecteur d'écran, responsive | NFR-01…04 | P1 | ⏸ |
 | T-171 | Vérification de la compatibilité des navigateurs | NFR-11 | P1 | ⏸ |
 | T-200 | Conversion manuelle de devises, avec taux saisis et datés — exclue du MVP, reportée en P2 (arbitrage C1) ; aucune conversion automatique par API. À définir dans cette tâche (point 5 de D-08) : précision maximale d'un taux saisi, sens de saisie, structure des données de taux | FR-24 | P2 | ⬜ |

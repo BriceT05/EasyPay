@@ -24,6 +24,10 @@ function applyTheme(origin?: Origin) {
 
   const update = () => {
     root.dataset.theme = theme;
+    // Barre du système autour de l'application, surtout une fois installée.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--color-bg').trim());
   };
   if (!origin || prefersReducedMotion() || !document.startViewTransition) {
     update();

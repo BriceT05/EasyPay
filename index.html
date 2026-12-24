@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f7f8fa" />
     <script>
       // Applique le thème avant le premier rendu. Même clé que src/lib/local-copy.ts.
       (() => {
@@ -15,6 +17,8 @@
           stored === 'dark' ||
           (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        // Même couleur que --color-bg du thème sombre (src/styles/tokens.css).
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#0b1220';
       })();
     </script>
     <link

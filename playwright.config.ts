@@ -9,7 +9,12 @@ export default defineConfig({
   testDir: './tests/e2e',
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL, trace: 'retain-on-failure', ...(channel && { channel }) },
+  use: {
+    baseURL,
+    trace: 'retain-on-failure',
+    serviceWorkers: 'block',
+    ...(channel && { channel }),
+  },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },

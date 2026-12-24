@@ -245,6 +245,9 @@ Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-
 |---|---|
 | `src/assets/logo.webp` (384 × 321 px, fond transparent) | Interface, en clair comme en sombre |
 | `public/favicon.png` (96 × 96 px) | Icône d'onglet |
+| `public/icon-192.png`, `public/icon-512.png` (fond transparent) | Application installée |
+| `public/icon-maskable-512.png` (fond blanc, marges de sécurité) | Application installée sur Android, découpée selon la forme du téléphone |
+| `public/apple-touch-icon.png` (180 × 180 px, fond blanc) | Écran d'accueil des iPhone et iPad |
 
 - Le logo est la seule image de l'interface à comporter un dégradé ; le principe du §0 (pas de dégradé de fond) ne change pas.
 - Ne pas le recolorer, le déformer ni l'animer. Placé à côté du nom, il est décoratif (`alt=""`).

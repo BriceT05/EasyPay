@@ -13,6 +13,7 @@ import {
 } from '../features/subscriptions/useSubscriptions';
 import { useI18n } from '../i18n/I18nProvider';
 import { focusPageTitle, PAGE_TITLE_ID } from '../lib/focus';
+import { requestPersistentStorage } from '../lib/persistent-storage';
 import { loadable } from './loadable';
 import { Navigation } from './Navigation';
 import { sectionAt, sections } from './sections';
@@ -41,6 +42,7 @@ function Sections() {
   const clearHighlight = useCallback(() => setHighlightedId(null), []);
   useSectionChange();
   useFocusAfterRemoval(state);
+  usePersistentStorage(state);
 
   // Sans attendre la visite, mais après le premier affichage. En cas d'échec, chaque page réessaiera.
   useEffect(() => {
@@ -154,6 +156,23 @@ function useFocusAfterRemoval(state: SubscriptionsState) {
     previous.current = state;
     if (wasReady && document.activeElement === document.body) focusPageTitle();
   }, [state]);
+}
+
+/**
+ * Dès qu'il y a quelque chose à protéger, pas avant : certains navigateurs posent la question à
+ * l'utilisateur. Une fois l'application installée, la demande est refaite à chaque ouverture.
+ */
+function usePersistentStorage(state: SubscriptionsState) {
+  const count = state.status === 'ready' ? state.subscriptions.length : undefined;
+  const previous = useRef(count);
+  useEffect(() => {
+    const isFirstAdded = previous.current === 0;
+    previous.current = count;
+    if (!count) return;
+    if (isFirstAdded || matchMedia('(display-mode: standalone)').matches) {
+      requestPersistentStorage();
+    }
+  }, [count]);
 }
 
 /** Titre de l'onglet ; puis, après une navigation, haut de page et focus sur le titre. */

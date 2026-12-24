@@ -11,6 +11,12 @@ const choice = (page: Page, name: string) =>
 
 async function expectBackground(page: Page, color: string) {
   await expect(page.locator('html')).toHaveCSS('background-color', color);
+  // Couleur de la barre du système autour de l'application, surtout une fois installée.
+  const hex = `#${color
+    .match(/\d+/g)
+    ?.map((part) => Number(part).toString(16).padStart(2, '0'))
+    .join('')}`;
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', hex);
 }
 
 test('sans choix, le thème suit l’appareil sans recharger la page', async ({ page }) => {
