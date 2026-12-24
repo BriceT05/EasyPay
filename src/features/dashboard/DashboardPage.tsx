@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { Breakdown } from '../../components/ui/Breakdown';
 import { Button } from '../../components/ui/Button';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { totalsByCurrency } from '../../domain/billing/cost';
@@ -16,7 +17,6 @@ import type { Subscription } from '../../domain/subscription/schema';
 import { useI18n } from '../../i18n/I18nProvider';
 import { PAGE_TITLE_ID } from '../../lib/focus';
 import { useToday } from '../../lib/useToday';
-import { Breakdown } from './Breakdown';
 import { Timeline } from './Timeline';
 import { type Period, Totals } from './Totals';
 import { LAST_DAY } from './timeline-layout';
@@ -129,9 +129,23 @@ function Overview({ subscriptions, onOpen }: OverviewProps) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
         <UpcomingRenewals renewals={upcomingRenewals(counted, today, locale)} onOpen={onOpen} />
         {currency && (
-          <Breakdown shares={breakdownByCategory(counted, currency)} currency={currency} />
+          <Breakdown
+            title={texts.breakdown(currencyName(currency, locale))}
+            shares={breakdownByCategory(counted, currency)}
+            currency={currency}
+          />
         )}
       </div>
     </>
   );
+}
+
+/** Nom au pluriel dans la langue de l'interface, par exemple « euros ». */
+function currencyName(currency: string, locale: string): string {
+  const parts = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    currencyDisplay: 'name',
+  }).formatToParts(2);
+  return parts.find(({ type }) => type === 'currency')?.value ?? currency;
 }

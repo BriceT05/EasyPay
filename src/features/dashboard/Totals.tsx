@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
+import { RollingAmount } from '../../components/ui/RollingAmount';
 import type { CurrencyTotal } from '../../domain/billing/cost';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useMoney } from '../../i18n/useMoney';
 import { easing, prefersReducedMotion } from '../../lib/motion';
-import { RollingAmount } from './RollingAmount';
 
 export type Period = 'month' | 'year';
 

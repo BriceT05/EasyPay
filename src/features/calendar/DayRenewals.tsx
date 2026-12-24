@@ -1,4 +1,4 @@
-import { RenewalRow } from '../../components/ui/RenewalRow';
+import { AmountRow } from '../../components/ui/AmountRow';
 import { isDueSoon } from '../../domain/settings/notice';
 import type { RenewalDay } from '../../domain/subscription/overview';
 import type { Subscription } from '../../domain/subscription/schema';
@@ -28,11 +28,11 @@ export function DayRenewals({ days, onOpen }: DayRenewalsProps) {
           <ul className="-mx-3">
             {subscriptions.map((subscription) => (
               <li key={subscription.id}>
-                <RenewalRow
+                <AmountRow
                   name={subscription.name}
                   detail={messages.subscriptions.categories[subscription.category]}
                   amount={money(subscription.amountMinor, subscription.currency)}
-                  delay={messages.dashboard.inDays(daysLeft)}
+                  note={messages.dashboard.inDays(daysLeft)}
                   isSoon={isDueSoon(daysLeft, noticeDays)}
                   onOpen={() => onOpen(subscription)}
                 />

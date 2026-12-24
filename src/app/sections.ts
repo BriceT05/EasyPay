@@ -3,6 +3,7 @@ export const sections = {
   dashboard: { path: '/', order: 0 },
   subscriptions: { path: '/subscriptions', order: 1 },
   calendar: { path: '/calendar', order: 2 },
+  statistics: { path: '/statistics', order: 3 },
   settings: { path: '/settings', order: 4 },
 } as const;
 

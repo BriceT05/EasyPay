@@ -5,6 +5,7 @@ import {
   countByStatus,
   countedSubscriptions,
   currenciesByUse,
+  rankByCost,
   renewalsByDay,
   upcomingRenewals,
 } from './overview';
@@ -187,5 +188,46 @@ describe('répartition par catégorie (FR-04)', () => {
       'XOF',
     );
     expect(shares.map(({ percent }) => percent)).toEqual([99, 'below1']);
+  });
+});
+
+describe('classement par coût mensuel (FR-51)', () => {
+  const rank = (subscriptions: Subscription[], currency = 'XOF') =>
+    rankByCost(subscriptions, currency, 'fr').map(({ subscription, monthly }) => [
+      subscription.name,
+      monthly,
+    ]);
+
+  test('du plus cher au moins cher, ramené au mois, une devise à la fois (FR-51.1)', () => {
+    const subscriptions = [
+      make('Spotify', { amountMinor: 2_000 }),
+      make('Canva', { amountMinor: 30_000, billingCycle: { unit: 'year', interval: 1 } }),
+      make('Cloud', { amountMinor: 299, currency: 'EUR' }),
+      make('Netflix'),
+    ];
+    expect(rank(subscriptions)).toEqual([
+      ['Netflix', 5_000n],
+      ['Canva', 2_500n],
+      ['Spotify', 2_000n],
+    ]);
+    expect(rank(subscriptions, 'EUR')).toEqual([['Cloud', 299n]]);
+  });
+
+  test('les valeurs exactes départagent deux montants arrondis identiques (FR-51.2)', () => {
+    const yearly = { unit: 'year', interval: 1 } as const;
+    expect(
+      rank([
+        make('A', { amountMinor: 1_200, billingCycle: yearly }),
+        make('B', { amountMinor: 1_201, billingCycle: yearly }),
+      ]),
+    ).toEqual([
+      ['B', 100n],
+      ['A', 100n],
+    ]);
+  });
+
+  test('à égalité exacte, l’ordre est alphabétique (FR-51.2)', () => {
+    const names = ['Zoom', 'Écran', 'abc'].map((name) => make(name));
+    expect(rank(names).map(([name]) => name)).toEqual(['abc', 'Écran', 'Zoom']);
   });
 });

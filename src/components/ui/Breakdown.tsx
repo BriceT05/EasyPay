@@ -2,17 +2,16 @@ import type { CategoryShare } from '../../domain/subscription/overview';
 import { useI18n } from '../../i18n/I18nProvider';
 import { useMoney } from '../../i18n/useMoney';
 
-/** Répartition des coûts mensuels par catégorie, dans une seule devise (FR-04). */
-export function Breakdown({
-  shares,
-  currency,
-}: {
+type BreakdownProps = {
+  title: string;
   shares: readonly CategoryShare[];
   currency: string;
-}) {
+};
+
+/** Répartition des coûts mensuels par catégorie, dans une seule devise (FR-04, FR-50). */
+export function Breakdown({ title, shares, currency }: BreakdownProps) {
   const { locale, messages } = useI18n();
   const money = useMoney();
-  const title = messages.dashboard.breakdown(currencyName(currency, locale));
 
   const formatPercent = (percent: number) =>
     new Intl.NumberFormat(locale, { style: 'percent' }).format(percent / 100);
@@ -46,14 +45,4 @@ export function Breakdown({
       </ul>
     </section>
   );
-}
-
-/** Nom au pluriel dans la langue de l'interface, par exemple « euros ». */
-function currencyName(currency: string, locale: string): string {
-  const parts = new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency,
-    currencyDisplay: 'name',
-  }).formatToParts(2);
-  return parts.find(({ type }) => type === 'currency')?.value ?? currency;
 }

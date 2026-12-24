@@ -9,9 +9,28 @@
 | 1 — Cadrage | ✅ **Terminée** : [PR #1](https://github.com/BriceT05/EasyPay/pull/1) fusionnée dans `main` le 2026-12-17 à 15:48 UTC (commit de fusion `2f062d9`) |
 | 2 — Revue et décisions | ✅ **Terminée** le 2026-12-23 : D-01 approuvée le 2026-12-17 (commit `b60788a`) ; D-02 à D-15 approuvées le 2026-12-20 ; **toutes les décisions D-01 à D-15 sont approuvées** ; audit documentaire T-010 réalisé, arbitrages C1 et C2 et leurs compléments approuvés et documentés le 2026-12-20 ; lot 1 de corrections documentaires appliqué le 2026-12-21 ; règle de validation des formulaires approuvée et documentée le 2026-12-21 ; absence de devise principale au MVP approuvée et documentée le 2026-12-21 ; modalités de déploiement de D-09 approuvées et documentées le 2026-12-21 ; infrastructure i18n en phase 4.0 approuvée et documentée le 2026-12-21 ; règle d'inclusion D-07 (échéances, calendrier, `.ics`, rappels) approuvée et documentée le 2026-12-21 ; exclusion des abonnements non suivis de FR-04 et FR-50 à FR-52 approuvée et documentée le 2026-12-21 ; compteurs FR-01 (tous les abonnements, suivis ou non) approuvés et documentés le 2026-12-21 ; avancement de la date FR-22 (actifs uniquement) approuvé et documenté le 2026-12-21 ; filtre par suivi de la liste (suivis par défaut) approuvé et documenté le 2026-12-21 ; valeurs par défaut à la création (`active`, suivi) approuvées et documentées le 2026-12-21 ; calcul des totaux par devise (point 1 de D-08) approuvé et documenté le 2026-12-21 ; valeurs intermédiaires en fractions `BigInt` (point 2 de D-08) approuvées et documentées le 2026-12-21 ; table ISO 4217 embarquée (point 3 de D-08) approuvée et documentée le 2026-12-21 ; formatage des montants (point 4 de D-08) approuvé et documenté le 2026-12-21 ; REQUIREMENTS §3.3 harmonisé avec D-08 le 2026-12-23 ; taux de change manuels (point 5 de D-08) approuvés et documentés le 2026-12-23 ; valeurs non monétaires (point 6 de D-08) approuvées et documentées le 2026-12-23 ; contenu de la table ISO 4217 (point 7 de D-08) approuvé et documenté le 2026-12-23 ; mise à jour de cette table (point 8 de D-08) approuvée et documentée le 2026-12-23 ; D-07 entièrement arbitrée le 2026-12-23 (décision par délégation du PO) ; points 1 à 6 de D-05 arbitrés le 2026-12-23 (décision par délégation du PO) ; choix techniques de T-024 et budget NFR-01 arbitrés le 2026-12-23 (décision par délégation du PO) ; points restants de D-06 et D-11 à D-14 et points mineurs de l'audit arbitrés le 2026-12-23 (décision par délégation du PO) ; **clôture demandée par le PO le 2026-12-23** |
 | 3 — Conception | ✅ **Terminée** le 2026-12-23 : parcours, maquette, critères d'acceptation, couleurs, textes de confidentialité et analyse concurrentielle validés par le PO ; entretiens (T-014) reportés pendant la phase 4 |
-| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) thèmes (T-101) et police (T-103) en place le même jour ; calculs et règles de la phase 4.1 terminés (T-110 à T-113) ; phase 4.2 commencée avec le stockage local (T-120), les écrans des abonnements (T-121), la sauvegarde (T-122), l'écran Paramètres (T-123), le choix de la langue (T-201) et le tableau de bord (T-130) ; phase 4.4 commencée avec le calendrier (T-140) et l'export vers un agenda (T-141, essais d'import à faire) ; rappels dans l'application vérifiés (T-142) |
+| 4 — Développement | 🟦 En cours depuis le 2026-12-23 : phase 4.0 ; socle technique (T-100) thèmes (T-101) et police (T-103) en place le même jour ; calculs et règles de la phase 4.1 terminés (T-110 à T-113) ; phase 4.2 commencée avec le stockage local (T-120), les écrans des abonnements (T-121), la sauvegarde (T-122), l'écran Paramètres (T-123), le choix de la langue (T-201) et le tableau de bord (T-130) ; phase 4.4 commencée avec le calendrier (T-140) et l'export vers un agenda (T-141, essais d'import à faire) ; rappels dans l'application vérifiés (T-142) ; écran Statistiques en place (T-150) |
 
 ## Journal
+
+### 2026-12-24 — Statistiques (T-150)
+
+**Réalisé**
+- Quatrième section, « Statistiques » : totaux par mois et par an, classement des abonnements les plus coûteux, répartition par catégorie. Une seule devise à la fois ; le choix n'apparaît qu'à partir de deux devises.
+- Classement sur les coûts mensuels exacts, avant arrondi, puis par ordre alphabétique (`rankByCost`). Les totaux et la répartition viennent des mêmes calculs que le tableau de bord.
+- Un appui sur une ligne du classement ouvre le détail de l'abonnement.
+- Page chargée à la demande, comme le calendrier. Graphiques en HTML et CSS, sans bibliothèque (T-024).
+- Composants partagés avec le tableau de bord et le calendrier : `Breakdown`, `RollingAmount` et `AmountRow` (auparavant `RenewalRow`).
+
+**Vérifié** : FR-50.1, FR-50.2, FR-51.1, FR-51.2, FR-52.1, FR-52.2 et l'écran sans abonnement actif et suivi.
+
+**Précisions par rapport à la maquette, à confirmer par le PO**
+- Le titre « Par catégorie » devient « Par catégorie, par mois », car l'écran montre aussi des montants annuels.
+- Au-delà de quatre devises, une liste déroulante remplace les boutons.
+
+**Restent ouverts**
+- Le classement montre tous les abonnements comptés, comme la maquette : sur téléphone, une longue liste repousse la répartition vers le bas.
+- Non testé : Firefox, Safari, vrai téléphone, lecteur d'écran.
 
 ### 2026-12-24 — Phase 4.4 : rappels dans l'application (T-142)
 

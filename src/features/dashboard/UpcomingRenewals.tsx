@@ -1,4 +1,4 @@
-import { RenewalRow } from '../../components/ui/RenewalRow';
+import { AmountRow } from '../../components/ui/AmountRow';
 import { isDueSoon } from '../../domain/settings/notice';
 import type { Renewal } from '../../domain/subscription/overview';
 import type { Subscription } from '../../domain/subscription/schema';
@@ -26,11 +26,11 @@ export function UpcomingRenewals({ renewals, onOpen }: UpcomingRenewalsProps) {
       <ul aria-label={texts.upcoming} className="-mx-3">
         {renewals.map(({ subscription, date, daysLeft }) => (
           <li key={subscription.id}>
-            <RenewalRow
+            <AmountRow
               name={subscription.name}
               detail={formatCivilDate(date, locale, { day: 'numeric', month: 'long' })}
               amount={money(subscription.amountMinor, subscription.currency)}
-              delay={texts.inDays(daysLeft)}
+              note={texts.inDays(daysLeft)}
               isSoon={isDueSoon(daysLeft, noticeDays)}
               onOpen={() => onOpen(subscription)}
             />

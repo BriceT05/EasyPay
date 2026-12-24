@@ -1,4 +1,11 @@
-import { CalendarDays, LayoutDashboard, List, type LucideIcon, Settings2 } from 'lucide-react';
+import {
+  CalendarDays,
+  ChartBarDecreasing,
+  LayoutDashboard,
+  List,
+  type LucideIcon,
+  Settings2,
+} from 'lucide-react';
 import type { CSSProperties, MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import logo from '../assets/logo.webp';
@@ -10,10 +17,16 @@ const icons: Record<SectionId, LucideIcon> = {
   dashboard: LayoutDashboard,
   subscriptions: List,
   calendar: CalendarDays,
+  statistics: ChartBarDecreasing,
   settings: Settings2,
 };
 /** Onglets de la barre du bas. Les Paramètres sont à part, dans l'en-tête sur mobile. */
-const tabs = ['dashboard', 'subscriptions', 'calendar'] as const satisfies readonly SectionId[];
+const tabs = [
+  'dashboard',
+  'subscriptions',
+  'calendar',
+  'statistics',
+] as const satisfies readonly SectionId[];
 
 /** Barre latérale sur grand écran ; en-tête et barre du bas sur mobile et tablette. */
 export function Navigation() {

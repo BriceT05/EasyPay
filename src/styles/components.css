@@ -219,6 +219,19 @@
     --rolling-size: var(--text-display);
   }
 
+  .rolling-medium {
+    --rolling-size: 1.5rem;
+
+    @media (width >= 768px) {
+      --rolling-size: 2rem;
+    }
+  }
+
+  /* Le classement d'une autre devise arrive ligne par ligne. */
+  .ranking[data-animated] > li {
+    animation: ranking-in 280ms var(--ease-out) calc(var(--order) * 35ms) backwards;
+  }
+
   .rolling-digit {
     height: 1.1em;
     overflow: clip;
@@ -498,6 +511,13 @@
   from {
     opacity: 0;
     transform: none;
+  }
+}
+
+@keyframes ranking-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 

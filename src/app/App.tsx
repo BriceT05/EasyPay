@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { ToastProvider } from '../components/ui/Toaster';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
@@ -20,6 +20,9 @@ import { sectionAt, sections } from './sections';
 const CalendarPage = loadable(() =>
   import('../features/calendar/CalendarPage').then((module) => module.CalendarPage),
 );
+const StatisticsPage = loadable(() =>
+  import('../features/statistics/StatisticsPage').then((module) => module.StatisticsPage),
+);
 
 export function App() {
   return (
@@ -30,7 +33,7 @@ export function App() {
 }
 
 function Sections() {
-  const { calendar } = useI18n().messages;
+  const { calendar, statistics } = useI18n().messages;
   const state = useSubscriptions();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -39,9 +42,10 @@ function Sections() {
   useSectionChange();
   useFocusAfterRemoval(state);
 
-  // Sans attendre la visite, mais après le premier affichage. En cas d'échec, la page réessaiera.
+  // Sans attendre la visite, mais après le premier affichage. En cas d'échec, chaque page réessaiera.
   useEffect(() => {
     CalendarPage.preload().catch(() => {});
+    StatisticsPage.preload().catch(() => {});
   }, []);
 
   const subscriptions = state.status === 'ready' ? state.subscriptions : [];
@@ -91,20 +95,17 @@ function Sections() {
             <Route
               path={sections.calendar.path}
               element={
-                <>
-                  {/* Présent avant la page, chargée à la demande, pour recevoir le focus. */}
-                  <h1
-                    id={PAGE_TITLE_ID}
-                    tabIndex={-1}
-                    className="mb-1 flex min-h-11 items-center text-h1 outline-none"
-                  >
-                    {calendar.title}
-                  </h1>
-                  <ReadProblems state={state} />
-                  {state.status === 'ready' && (
-                    <CalendarPage subscriptions={subscriptions} onOpen={openDetail} />
-                  )}
-                </>
+                <LoadedSection title={calendar.title} state={state}>
+                  <CalendarPage subscriptions={subscriptions} onOpen={openDetail} />
+                </LoadedSection>
+              }
+            />
+            <Route
+              path={sections.statistics.path}
+              element={
+                <LoadedSection title={statistics.title} state={state}>
+                  <StatisticsPage subscriptions={subscriptions} onOpen={openDetail} />
+                </LoadedSection>
               }
             />
             <Route
@@ -122,6 +123,25 @@ function Sections() {
         </main>
       </div>
       {panel}
+    </>
+  );
+}
+
+type LoadedSectionProps = { title: string; state: SubscriptionsState; children: ReactNode };
+
+/** Section chargée à la demande. Son titre la précède, pour recevoir le focus. */
+function LoadedSection({ title, state, children }: LoadedSectionProps) {
+  return (
+    <>
+      <h1
+        id={PAGE_TITLE_ID}
+        tabIndex={-1}
+        className="mb-1 flex min-h-11 items-center text-h1 outline-none"
+      >
+        {title}
+      </h1>
+      <ReadProblems state={state} />
+      {state.status === 'ready' && children}
     </>
   );
 }

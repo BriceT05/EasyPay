@@ -87,3 +87,10 @@ export async function openCalendar(page: Page, subscriptions: object[]) {
   await page.getByRole('link', { name: 'Calendrier', exact: true }).click();
   await expect(page.getByRole('group', { name: 'Affichage' })).toBeVisible();
 }
+
+/** Ouvre les statistiques le 23 décembre 2026 avec ces abonnements déjà enregistrés. */
+export async function openStatistics(page: Page, subscriptions: object[]) {
+  await open(page, subscriptions);
+  await page.getByRole('link', { name: 'Statistiques', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Statistiques' })).toBeVisible();
+}

@@ -137,3 +137,15 @@ export function breakdownByCategory(
     };
   });
 }
+
+/** Abonnements d'une devise, du plus cher au moins cher par mois, puis par nom (FR-51). */
+export function rankByCost(counted: readonly Subscription[], currency: string, locale: string) {
+  const { compare: compareNames } = new Intl.Collator(locale);
+  return counted
+    .filter((subscription) => subscription.currency === currency)
+    .map((subscription) => ({ subscription, exact: monthlyCost(subscription) }))
+    .sort(
+      (a, b) => compare(b.exact, a.exact) || compareNames(a.subscription.name, b.subscription.name),
+    )
+    .map(({ subscription, exact }) => ({ subscription, monthly: roundHalfEven(exact) }));
+}

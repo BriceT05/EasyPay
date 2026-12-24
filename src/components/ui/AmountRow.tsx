@@ -1,18 +1,19 @@
 import { Avatar } from './Avatar';
 
-type RenewalRowProps = {
+type AmountRowProps = {
   name: string;
   /** Date ou catégorie, selon l'écran. */
   detail: string;
   amount: string;
-  delay: string;
+  /** Sous le montant : délai ou période, selon l'écran. */
+  note: string;
   /** Échéance à signaler, par la couleur en plus du texte du délai (FR-40). */
-  isSoon: boolean;
+  isSoon?: boolean;
   onOpen: () => void;
 };
 
-/** Échéance d'un abonnement ; un appui ouvre son détail. */
-export function RenewalRow({ name, detail, amount, delay, isSoon, onOpen }: RenewalRowProps) {
+/** Abonnement avec un montant ; un appui ouvre son détail. */
+export function AmountRow({ name, detail, amount, note, isSoon, onOpen }: AmountRowProps) {
   return (
     <button
       type="button"
@@ -30,7 +31,7 @@ export function RenewalRow({ name, detail, amount, delay, isSoon, onOpen }: Rene
           data-soon={isSoon ? '' : undefined}
           className="block text-body-sm text-text-muted data-soon:font-medium data-soon:text-warning"
         >
-          {delay}
+          {note}
         </span>
       </span>
     </button>
