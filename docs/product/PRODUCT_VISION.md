@@ -27,7 +27,7 @@ Permettre à chacun de **reprendre le contrôle de ses dépenses récurrentes** 
 
 ## 4. Positionnement
 
-> **Nom du produit** : **Ritmelia**, choisi par le Product Owner le 2026-12-24. Il remplace le nom de travail « EasyPay », écarté par la décision D-12 ([ARCHITECTURE.md §10.12](../technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)). Domaine, logo et avis d'un professionnel sur la marque : T-012.
+> **Nom du produit** : **Ritmelia**, choisi par le Product Owner le 2026-12-24. Il remplace le nom de travail « EasyPay », écarté par la décision D-12 ([ARCHITECTURE.md §10.12](../technical/ARCHITECTURE.md#1012-d-12--nom-du-produit--approuvée)). Domaine et avis d'un professionnel sur la marque : T-012.
 
 Ritmelia est un **outil de suivi semi-automatique** : l'utilisateur saisit ses abonnements, l'application calcule et suit.
 

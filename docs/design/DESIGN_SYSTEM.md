@@ -239,10 +239,11 @@ Une seule bibliothèque : **Lucide** (retenue, T-024). Trait 1,5–2 px, tailles
 
 ### Logo
 
-Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-23.
+Portefeuille bleu fourni par le Product Owner le 2026-12-23. À sa demande, le « e » blanc est devenu un « r » le 2026-12-24, pour Ritmelia ; le reste du dessin est inchangé.
 
 | Fichier | Usage |
 |---|---|
+| [`logo.png`](logo.png) (921 × 771 px, fond transparent) | Original, d'où viennent les autres fichiers |
 | `src/assets/logo.webp` (136 × 114 px, quatre fois la taille affichée, fond transparent) | Interface, en clair comme en sombre |
 | `public/favicon.png` (96 × 96 px) | Icône d'onglet |
 | `public/icon-192.png`, `public/icon-512.png` (fond transparent) | Application installée |
@@ -251,7 +252,6 @@ Portefeuille bleu avec un « e » blanc, fourni par le Product Owner le 2026-12-
 
 - Le logo est la seule image de l'interface à comporter un dégradé ; le principe du §0 (pas de dégradé de fond) ne change pas.
 - Ne pas le recolorer, le déformer ni l'animer. Placé à côté du nom, il est décoratif (`alt=""`).
-- Le nom choisi le 2026-12-24, Ritmelia, ne commence pas par un « e » : le logo est à revoir par le PO (T-012). Il reste en place en attendant.
 
 ## 8. Thème
 
