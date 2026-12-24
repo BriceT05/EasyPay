@@ -54,7 +54,7 @@ Avant le premier `pnpm check`, installer le navigateur de test : `pnpm exec play
 
 ## Mise en ligne
 
-Hébergement prévu sur Cloudflare Pages (D-09), relié au dépôt : chaque push sur `main` déclenche un build et une mise en ligne.
+Site : <https://easypay-app.pages.dev> (adresse provisoire). Hébergement sur Cloudflare Pages (D-09), relié au dépôt : chaque push sur `main` déclenche un build et une mise en ligne.
 
 | Réglage | Valeur |
 |---|---|
