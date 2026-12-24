@@ -1,6 +1,7 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
-import { CANVA, ICLOUD, NETFLIX, openCalendar, panel, stored } from './app';
+import { CANVA, ICLOUD, NETFLIX, openCalendar, openSettings, panel, stored } from './app';
 
 test.use({ locale: 'fr-FR', colorScheme: 'light' });
 
@@ -195,6 +196,68 @@ test.describe('sur téléphone', () => {
   });
 });
 
+/** Télécharge le fichier .ics et le relit : lignes dépliées, texte sans échappement. */
+async function exportIcs(page: Page) {
+  await button(page, 'Exporter vers un agenda').click();
+  const downloading = page.waitForEvent('download');
+  await panel(page).getByRole('button', { name: 'Télécharger le fichier' }).click();
+  const download = await downloading;
+  const text = await readFile(await download.path(), 'utf8');
+  const lines = text.replaceAll('\r\n ', '').split('\r\n');
+  const valuesOf = (property: string) =>
+    lines
+      .filter((line) => line.startsWith(`${property}:`))
+      .map((line) => line.slice(property.length + 1).replaceAll(/\\(.)/g, '$1'));
+  return { fileName: download.suggestedFilename(), valuesOf };
+}
+
+test('le fichier .ics reprend les échéances et les montants du calendrier (FR-32.1, FR-32.2)', async ({
+  page,
+}) => {
+  await openCalendar(page, [netflix, icloud, weekly, ...excluded]);
+  const { fileName, valuesOf } = await exportIcs(page);
+  expect(fileName).toBe('subscription-tracker-2026-12-23.ics');
+  await expect(page.getByText('Fichier téléchargé. Importez-le dans votre agenda.')).toBeVisible();
+  await expect(panel(page)).toHaveCount(0);
+  await expect(button(page, 'Exporter vers un agenda')).toBeFocused();
+
+  const names = new Set(valuesOf('SUMMARY').map((text) => text.replaceAll(/\s/g, ' ')));
+  expect(names).toEqual(
+    new Set(['Netflix, 5 000 F CFA', 'iCloud+, 2,99 €', 'Le Monde, 1 000 F CFA']),
+  );
+
+  await choose(page, 'Agenda');
+  const dates = valuesOf('DTSTART;VALUE=DATE');
+  await expect(agenda(page)).toHaveCount(dates.filter((date) => date.startsWith('202612')).length);
+  await button(page, 'Mois suivant').click();
+  await expect(agenda(page)).toHaveCount(dates.filter((date) => date.startsWith('202701')).length);
+  expect(new Set(valuesOf('TRIGGER'))).toEqual(new Set(['-P2DT15H']));
+});
+
+test('l’alarme suit le délai choisi dans les Paramètres (FR-32.3)', async ({ page }) => {
+  await openCalendar(page, [netflix]);
+  await openSettings(page);
+  await button(page, '7 jours').click();
+  await page.getByRole('link', { name: 'Calendrier', exact: true }).click();
+  const { valuesOf } = await exportIcs(page);
+  expect(new Set(valuesOf('TRIGGER'))).toEqual(new Set(['-P6DT15H']));
+});
+
+test('le panneau d’export prévient avant le téléchargement (FR-32.6)', async ({ page }) => {
+  await openCalendar(page, [netflix, spotify]);
+  await button(page, 'Exporter vers un agenda').click();
+  await expect(panel(page)).toContainText('vos 2 abonnements actifs et suivis');
+  await expect(panel(page)).toContainText('un rappel à 9 h, 3 jours avant chaque échéance');
+  await expect(panel(page)).toContainText('Il ne se met pas à jour tout seul');
+});
+
+test('sans abonnement actif et suivi, rien n’est à télécharger (FR-32.6)', async ({ page }) => {
+  await openCalendar(page, excluded);
+  await button(page, 'Exporter vers un agenda').click();
+  await expect(panel(page)).toContainText('Aucun abonnement actif et suivi');
+  await expect(panel(page).getByRole('button', { name: 'Télécharger le fichier' })).toBeDisabled();
+});
+
 test('l’adresse directe fonctionne, et la page se charge à la demande', async ({ page }) => {
   await page.goto('/calendar');
   await expect(summary(page)).toHaveText(/^Aucun renouvellement à venir en /);
@@ -223,6 +286,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       }
+      await button(page, 'Exporter vers un agenda').click();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      await page.keyboard.press('Escape');
     }
   });
 }

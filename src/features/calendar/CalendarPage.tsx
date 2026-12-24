@@ -11,6 +11,7 @@ import { useMoney } from '../../i18n/useMoney';
 import { formatCivilDate } from '../../lib/dates';
 import { useToday } from '../../lib/useToday';
 import { DayRenewals } from './DayRenewals';
+import { ExportSection } from './ExportSection';
 import { MonthGrid } from './MonthGrid';
 
 export type CalendarPageProps = {
@@ -110,6 +111,7 @@ export function CalendarPage({ subscriptions, onOpen }: CalendarPageProps) {
           )}
         </div>
       </div>
+      <ExportSection subscriptions={subscriptions} />
     </>
   );
 }
