@@ -54,7 +54,7 @@ Avant le premier `pnpm check`, installer le navigateur de test : `pnpm exec play
 
 ## Mise en ligne
 
-Site : <https://ritmelia.pages.dev>. L'ancienne adresse, <https://easypay-app.pages.dev>, reste en ligne pour récupérer des données déjà saisies. Hébergement sur Cloudflare Pages (D-09), relié au dépôt : chaque push sur `main` déclenche un build et une mise en ligne de chaque site.
+Site : <https://ritmelia.pages.dev>. Hébergement sur Cloudflare Pages (D-09), relié au dépôt : chaque push sur `main` déclenche un build et une mise en ligne.
 
 | Réglage | Valeur |
 |---|---|

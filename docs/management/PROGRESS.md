@@ -13,6 +13,10 @@
 
 ## Journal
 
+### 2026-12-24 — Ancienne adresse supprimée (T-012)
+
+Projet Cloudflare Pages `easypay-app` et adresse `easypay-app.pages.dev` supprimés avec l'accord du PO, qui n'y avait saisi aucun abonnement. Reste un seul site, https://ritmelia.pages.dev, donc un seul build par push.
+
 ### 2026-12-24 — Nouvelle adresse : ritmelia.pages.dev (T-012)
 
 **Décision du PO** : `ritmelia.app` est le domaine retenu, mais son achat est reporté. En attendant, adresse gratuite de Cloudflare Pages au nom du produit.
